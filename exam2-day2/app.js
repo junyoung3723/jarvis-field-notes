@@ -9,7 +9,7 @@
   var K = {
     theme: "ex2d.theme", grad: "ex2d.grad",
     done: "ex2d.done.", ans: "ex2d.ans.", sum: "ex2d.sum.",
-    ctab: "ex2d.cards.tab", chide: "ex2d.cards.hide"
+    ctab: "ex2d.cards.tab", chide: "ex2d.cards.hide", law: "ex2d.law"
   };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -24,6 +24,8 @@
     ctab: lsGet(K.ctab, "tb"),
     chide: lsGet(K.chide, "0") === "1",
     creveal: {},
+    wrev: {},
+    law: lsGet(K.law, "0") === "1",
     q: ""
   };
   if (!state.theme) {
@@ -44,7 +46,7 @@
   }
   function fmtDate(d) { var p = String(d).split("-"); return p[1] + "/" + p[2]; }
   function visibleSubjects() {
-    return D.order.slice();
+    return D.order.filter(function (s) { return s !== "법과사회" || state.law; });
   }
   function notesOf(s) { return N[D.subjects[s].id] || []; }
   function progressOf(s) {
@@ -132,7 +134,22 @@
     try { localStorage.setItem(K.grad, state.grad ? "1" : "0"); } catch (e) {}
   }
   function refreshBrand() {
-    document.getElementById("brandLaw").textContent = "";
+    document.getElementById("brandLaw").textContent = state.law ? " · 법과사회" : "";
+  }
+
+  /* ---------------- 법과사회 옵션 스위치 ---------------- */
+  function lawBarHTML() {
+    var on = state.law, lw = D.subjects["법과사회"] || {}, m = lw.meta || {};
+    var nwords = Object.keys(lw.glossary || {}).length;
+    return '<section class="lawbar' + (on ? " on" : "") + '">' +
+      '<div class="lawtx">' +
+        '<div class="lawtop"><span class="tag' + (on ? " acc" : "") + '">옵션</span><b>법과사회도 보기</b>' +
+          '<span class="lawst">' + (on ? "ON" : "OFF") + "</span></div>" +
+        "<p class=\"lawsub\">같은 2교시 선택 과목 · 법사를 보는 친구는 이 스위치만 켜면 됩니다. 회차 " + (m.lectures || 0) + "개 원문 · 퀴즈 " + (m.quiz || 0) +
+          "문항 · 인포그래픽 10장 · 용어 " + nwords + "개가 회차·퀴즈·범위·총정리·검색에 함께 열립니다.</p>" +
+      "</div>" +
+      '<button class="sw" type="button" id="swLaw" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="법과사회 보기" title="법과사회 켜기 / 끄기"><i aria-hidden="true"></i></button>' +
+    "</section>";
   }
 
   /* ---------------- hero ---------------- */
@@ -248,7 +265,7 @@
       { tab: "top5", n: (C.top5 || []).length, t: "영어 10모 Top5", d: "29 · 21 · 24 · 32 · 34 · 강의노트 이미지" },
       { tab: "gram", n: (C.gram || []).length, t: "영어 문법", d: "Lesson 1~4 POINT · 수일치·가정법·당위성" },
       { tab: "read", n: (C.read || []).length, t: "본문 핵심", d: "Lesson 3 투표 제도 · Lesson 4 전자 폐기물" },
-      { tab: "photo", n: ((window.EXAM2INF && window.EXAM2INF.count) || 0), t: "인포그래픽", d: "정치 10 · 영어Ⅱ 10 · BAZE 10모 5 · 원본 사진 0장" }
+      { tab: "photo", n: infCount(), t: "인포그래픽", d: "정치 10 · 영어Ⅱ 10 · BAZE 10모 5 · 원본 사진 0장" }
     ];
     return '<div class="cband">' + items.map(function (x) {
       return '<button type="button" class="cband-i" data-ctab="' + x.tab + '">' +
@@ -260,10 +277,10 @@
     var subs = visibleSubjects();
     var cards = subs.map(subjectCardHTML).join("");
     var fc = subs.map(forecastHTML).join("");
-    return heroHTML() +
+    return heroHTML() + lawBarHTML() +
         '<section class="sec"><div class="sec-head"><h2>시험 직전 암기 카드</h2><span class="sub">오늘 새로 올린 자료</span></div>' + cardBandHTML() + "</section>" +
         '<section class="sec"><div class="sec-head"><h2>오늘 밤 빠른 복습 루트</h2><span class="sub">시험 직전 30분</span></div>' + routeHTML() + "</section>" +
-        '<section class="sec"><div class="sec-head"><h2>내일의 두 교시</h2><span class="sub">12.08 TUE</span></div>' +
+        '<section class="sec"><div class="sec-head"><h2>' + (state.law ? "내일의 두 교시 + 법과사회" : "내일의 두 교시") + '</h2><span class="sub">12.08 TUE</span></div>' +
           '<div class="subgrid">' + cards + "</div></section>" +
         '<section class="sec">' + subs.map(galleryStripHTML).join("") + "</section>" +
         fc +
@@ -618,7 +635,7 @@
   /* ---------------- search ---------------- */
   function buildIndex() {
     var idx = [];
-    D.order.forEach(function (s) {
+    visibleSubjects().forEach(function (s) {
       D.subjects[s].lectures.forEach(function (l) {
         idx.push({ subj: s, id: l.id, kind: "회차", title: l.title, text: l.body });
         [l.ai.concept || ""].concat(l.ai.points || [], l.ai.traps || [], l.ai.memo || []).forEach(function (t) {
@@ -687,29 +704,39 @@
   var Q = "'";
   function q(s) { return Q + String(s) + Q; }
 
+  /* 답 가리기 — 박스·배경 없이 글자 그대로 단어별 블러. 흐린 단어 하나를 누르면 그 단어만 벗겨진다. */
+  var PARTICLES = /^(은|는|이|가|을|를|의|에|에서|에게|께|께서|와|과|도|만|로|으로|보다|처럼|까지|부터|라고|고|며|나|이나|든지|랑|이랑|하고|한테|이란|란|이라|라)$/;
+  function blurHTML(text, key) {
+    var parts = String(text).match(/[^\s]+|\s+/g) || [];
+    return parts.map(function (tok, i) {
+      if (/^\s+$/.test(tok)) return tok;
+      var core = tok.replace(/[.,·:;!?"'“”‘’()\[\]<>~…—–]/g, "");
+      if (!core || PARTICLES.test(core)) return esc(tok);
+      var k = key + ":" + i;
+      return '<span class="bw' + (state.wrev[k] ? " on" : "") + '" data-bw="' + esc(k) + '">' + esc(tok) + "</span>";
+    }).join("");
+  }
+  function ansHTML(text, key, hide) {
+    return hide ? blurHTML(text, key) : esc(text);
+  }
+
   function handCardHTML(c) {
     var rev = !!state.creveal[c.n];
     var hide = state.chide && !rev;
     var body = "";
     if (c.stmt) {
-      var t = esc(c.stmt);
-      if (hide) {
-        t = t.replace(/입법부|행정부|사법부|제정하는|집행하는|해석·적용하는|삼권 분립/g, function (m) {
-          return '<span class="blank">' + Array(m.length + 1).join("＿") + "</span>";
-        });
-      }
-      body += '<p class="stmt">' + t + "</p>";
+      body += '<p class="stmt">' + ansHTML(c.stmt, c.n + "-s", hide) + "</p>";
     }
     if (c.rows) {
-      body += '<dl class="crows">' + c.rows.map(function (r) {
-        return "<dt>" + esc(r[0]) + "</dt><dd" + (hide ? ' class="masked"' : "") + ">" + esc(r[1]) + "</dd>";
+      body += '<dl class="crows">' + c.rows.map(function (r, i) {
+        return "<dt>" + esc(r[0]) + "</dt><dd>" + ansHTML(r[1], c.n + "-r" + i, hide) + "</dd>";
       }).join("") + "</dl>";
     }
     if (c.table) {
       body += '<table class="tbl ctable"><tr><th></th><th>' + esc(c.table.a) + "</th><th>" + esc(c.table.b) + "</th></tr>" +
-        c.table.rows.map(function (r) {
-          return "<tr><th>" + esc(r[0]) + "</th><td" + (hide ? ' class="masked"' : "") + ">" + esc(r[1]) +
-            "</td><td" + (hide ? ' class="masked"' : "") + ">" + esc(r[2]) + "</td></tr>";
+        c.table.rows.map(function (r, i) {
+          return "<tr><th>" + esc(r[0]) + "</th><td>" + ansHTML(r[1], c.n + "-t" + i + "a", hide) +
+            "</td><td>" + ansHTML(r[2], c.n + "-t" + i + "b", hide) + "</td></tr>";
         }).join("") + "</table>";
     }
     var img = "";
@@ -771,11 +798,24 @@
     }).join("");
   }
 
+  function infGroups() {
+    var I = window.EXAM2INF;
+    if (!I) return [];
+    if (I.visible) return I.visible(state.law);
+    return I.groups || [];
+  }
+  function infCount() {
+    var I = window.EXAM2INF;
+    if (!I) return 0;
+    if (I.countOf) return I.countOf(state.law);
+    return infGroups().reduce(function (a, g) { return a + g.items.length; }, 0);
+  }
+
   function photoHTML() {
-    var inf = window.EXAM2INF || { groups: [], count: 0 };
-    return '<div class="blk"><h3>인포그래픽 ' + inf.count + '장 — 정치 10 · 영어Ⅱ 10 · BAZE 10모 5</h3>' +
+    var groups = infGroups(), total = infCount();
+    return '<div class="blk"><h3>인포그래픽 ' + total + '장 — 정치 10 · 영어Ⅱ 10' + (state.law ? " · 법과사회 10" : "") + ' · BAZE 10모 5</h3>' +
       '<p class="small muted" style="margin:0 0 10px;line-height:1.6">교과서·기출·손글씨 원본 촬영본은 이 공개 페이지에 올리지 않았습니다. 그림을 누르면 확대되고 좌우로 넘길 수 있습니다.</p></div>' +
-      inf.groups.map(function (g) {
+      groups.map(function (g) {
         return '<div class="blk"><h3>' + esc(g.grp) + " (" + g.items.length + '장)</h3><div class="pgrid">' +
           g.items.map(function (p) {
             return '<figure class="pitem"><button type="button" class="cshot" data-shot="' + esc(p.src) + '" data-shotgrp="inf" data-title="' + esc(p.cap) + '">' +
@@ -835,13 +875,13 @@
         : x.id === "top5" ? (C.top5 || []).length
         : x.id === "gram" ? (C.gram || []).length
         : x.id === "read" ? (C.read || []).length
-        : ((window.EXAM2INF && window.EXAM2INF.count) || 0);
+        : infCount();
       return '<button type="button" data-ctab="' + x.id + '" aria-pressed="' + (x.id === tab) + '">' + esc(x.label) + " <i>" + n + "</i></button>";
     }).join("");
     var body = "";
     if (tab === "tb") body = tbHTML();
     else if (tab === "hand") {
-      body = (state.chide ? '<p class="tiny muted" style="margin:0 0 10px">답을 가렸습니다. 카드를 누르면 그 카드만 보입니다.</p>' : "") +
+      body = (state.chide ? '<p class="tiny muted" style="margin:0 0 10px">답을 단어별로 흐리게 가렸습니다. 흐린 단어를 누르면 그 단어만 보이고, 카드 빈 곳을 누르면 카드 전체가 보입니다.</p>' : "") +
         (C.hand || []).map(handCardHTML).join("");
     } else if (tab === "top5") body = top5HTML();
     else if (tab === "gram") body = gramHTML();
@@ -939,7 +979,7 @@
         var grp = shot.getAttribute("data-shotgrp") || "pol";
         var src = shot.getAttribute("data-shot");
         var pool = grp === "top5" ? (C.top5 || []).map(function (q) { return { src: q.img, t: q.no + "번 강의 노트" }; })
-          : grp === "inf" ? ((window.EXAM2INF || { groups: [] }).groups.reduce(function (a, g) { return a.concat(g.items); }, []))
+          : grp === "inf" ? infGroups().reduce(function (a, g) { return a.concat(g.items); }, [])
           : grp === "eng" ? ((C.photo && C.photo.eng) || []).reduce(function (a, g) { return a.concat(g.items); }, [])
           : grp === "hand" ? (C.hand || []).map(function (c) { return { src: c.img, t: c.n + ". " + c.t }; })
           : ((C.photo && C.photo.pol) || []);
@@ -951,8 +991,16 @@
       if (t.closest("#btnHide")) {
         state.chide = !state.chide;
         state.creveal = {};
+        state.wrev = {};
         lsSet(K.chide, state.chide ? "1" : "0");
         render();
+        return;
+      }
+      var bwl = t.closest("[data-bw]");
+      if (bwl && state.chide) {
+        var bk = bwl.getAttribute("data-bw");
+        state.wrev[bk] = !state.wrev[bk];
+        bwl.classList.toggle("on", !!state.wrev[bk]);
         return;
       }
       var hc = t.closest("[data-hcard]");
@@ -1004,7 +1052,14 @@
         btn.textContent = clamped ? "전문 펼치기" : "접기";
         return;
       }
-      if (t.closest("#swLaw")) { return; }
+      if (t.closest("#swLaw")) {
+        state.law = !state.law;
+        state.wrev = {};
+        INDEX = null;
+        lsSet(K.law, state.law ? "1" : "0");
+        render();
+        return;
+      }
       if (t.closest("#wordClear")) { wordFilter = ""; render(); var wi = document.getElementById("wordInput"); if (wi) wi.focus(); return; }
       if (t.closest("#btnReset")) {
         var rb = view.querySelector("#btnReset");
@@ -1055,8 +1110,6 @@
     if (gb) gb.onclick = function () { state.grad = !state.grad; applyGrad(); };
     bindLB();
   }
-
-  function toggleLaw() { render(); }
 
   /* ---------------- lightbox ---------------- */
   var lbEl = document.getElementById("lightbox");

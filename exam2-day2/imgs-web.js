@@ -53,7 +53,30 @@ window.EXAM2INF = {
         { src: "img/top5/t32.jpg", cap: "32번 · 빈칸 — immune to popular pressure" },
         { src: "img/top5/t34.jpg", cap: "34번 · 빈칸 — interconnectedness" }
       ]
+    },
+    {
+      grp: "법과사회 · 시각 노트 (옵션)",
+      law: true,
+      items: [
+        { src: "img/notes/l01.webp", cap: "법과사회 01 · 형법의 두 기능과 죄형법정주의" },
+        { src: "img/notes/l02.webp", cap: "법과사회 02 · 범죄 성립 3단계와 조각사유" },
+        { src: "img/notes/l03.webp", cap: "법과사회 03 · 고의·과실·미수·공범" },
+        { src: "img/notes/l04.webp", cap: "법과사회 04 · 형벌의 종류와 보안처분" },
+        { src: "img/notes/l05.webp", cap: "법과사회 05 · 형사절차의 흐름" },
+        { src: "img/notes/l06.webp", cap: "법과사회 06 · 기소유예 · 선고유예 · 집행유예" },
+        { src: "img/notes/l07.webp", cap: "법과사회 07 · 공판 절차 · 항소·상고 · 구형" },
+        { src: "img/notes/l08.webp", cap: "법과사회 08 · 국민참여재판 · 배상명령 · 형사보상" },
+        { src: "img/notes/l09.webp", cap: "법과사회 09 · 청소년 근로 보호 기준" },
+        { src: "img/notes/l10.webp", cap: "법과사회 10 · 근로시간과 최저임금" }
+      ]
     }
   ]
 };
-window.EXAM2INF.count = window.EXAM2INF.groups.reduce(function (a, g) { return a + g.items.length; }, 0);
+/* 법과사회는 옵션 — 스위치를 켰을 때만 인포그래픽·검색·회차에 함께 나온다 */
+window.EXAM2INF.visible = function (lawOn) {
+  return window.EXAM2INF.groups.filter(function (g) { return !g.law || !!lawOn; });
+};
+window.EXAM2INF.countOf = function (lawOn) {
+  return window.EXAM2INF.visible(lawOn).reduce(function (a, g) { return a + g.items.length; }, 0);
+};
+window.EXAM2INF.count = window.EXAM2INF.countOf(false);
