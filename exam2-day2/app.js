@@ -183,7 +183,7 @@
     var rows = [
       { no: "1", t: "한 장 정리 · " + subs.join(" / "), d: "1~3분 안에 범위 전체 훑기 · 단원 흐름과 절대 숫자", go: "sum", tab: "one" },
       { no: "2", t: "진짜 나올 것 같은 TOP 6", d: "선생님이 반복 강조한 지점 · 근거 회차까지", go: "sum", tab: "hit" },
-      { no: "3", t: "핵심 단어 55개 훑기", d: "용어·콜로케이션·구별 포인트", go: "sum", tab: "word" },
+      { no: "3", t: "핵심 단어 " + subs.reduce(function (a, x) { return a + ((dataOf(x).words || []).length); }, 0) + "개 훑기", d: "용어·콜로케이션·구별 포인트", go: "sum", tab: "word" },
       { no: "4", t: "10장 시각 노트 넘겨 보기", d: "과목별 2K 카드 · 탭해서 확대", go: "scope" },
       { no: "5", t: "오답만 다시 풀기", d: "틀린 문항 집중 모드", go: "quiz", mode: "wrong" }
     ];
