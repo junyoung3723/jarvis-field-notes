@@ -29,8 +29,8 @@
 
 | 버전 | 파일 | 본문 | 분량 | 소제목 | 인용구 | 성격 |
 |---|---|---|---|---|---|---|
-| 기본 | [01_기본.txt](versions/01_%EA%B8%B0%EB%B3%B8.txt) · [.html](versions/01_%EA%B8%B0%EB%B3%B8.html) | 8,240자 | 약 15분 | 8 | 3 | 아침부터 철수까지 시간순 전체 기록 · 현장과 드론의 균형 |
-| 간결 | [02_간결.txt](versions/02_%EA%B0%84%EA%B2%B0.txt) · [.html](versions/02_%EA%B0%84%EA%B2%B0.html) | 7,504자 | 약 14분 | 7 | 3 | 짧은 호흡으로 사실과 장면만 · 담백한 관찰 |
+| 기본 | [01_기본.txt](versions/01_%EA%B8%B0%EB%B3%B8.txt) · [.html](versions/01_%EA%B8%B0%EB%B3%B8.html) | 8,222자 | 약 15분 | 8 | 3 | 아침부터 철수까지 시간순 전체 기록 · 현장과 드론의 균형 |
+| 간결 | [02_간결.txt](versions/02_%EA%B0%84%EA%B2%B0.txt) · [.html](versions/02_%EA%B0%84%EA%B2%B0.html) | 7,536자 | 약 14분 | 7 | 3 | 짧은 호흡으로 사실과 장면만 · 담백한 관찰 |
 | 일기 | [03_일기.txt](versions/03_%EC%9D%BC%EA%B8%B0.txt) · [.html](versions/03_%EC%9D%BC%EA%B8%B0.html) | 7,544자 | 약 14분 | 7 | 3 | 도우미의 눈으로 적은 하루 · 1인칭 일기 |
 | 감상 | [04_감상.txt](versions/04_%EA%B0%90%EC%83%81.txt) · [.html](versions/04_%EA%B0%90%EC%83%81.html) | 7,777자 | 약 14분 | 8 | 3 | 반원 아래의 공기와 사람 · 에세이 |
 | 드론 중심 | [05_드론중심.txt](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.txt) · [.html](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.html) | 7,514자 | 약 14분 | 10 | 1 | 열여섯 번의 이륙 기록 · 촬영자 시점 |
