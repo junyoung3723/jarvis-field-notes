@@ -2,25 +2,28 @@
 (function () {
   "use strict";
 
-  var D = window.EXAM2D, S = window.EXAM2S || {}, N = window.EXAM2N || {};
+  var D = window.EXAM2D, S = window.EXAM2S || {}, N = window.EXAM2N || {}, C = window.EXAM2C || {}, T = window.EXAM2TB || { sections: [] };
   if (!D) { document.getElementById("view").textContent = "데이터를 불러오지 못했습니다."; return; }
 
   /* ---------------- storage ---------------- */
   var K = {
-    theme: "ex2d.theme", grad: "ex2d.grad", law: "ex2d.opt.law",
-    done: "ex2d.done.", ans: "ex2d.ans.", sum: "ex2d.sum."
+    theme: "ex2d.theme", grad: "ex2d.grad",
+    done: "ex2d.done.", ans: "ex2d.ans.", sum: "ex2d.sum.",
+    ctab: "ex2d.cards.tab", chide: "ex2d.cards.hide"
   };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   var state = {
-    law: lsGet(K.law, "0") === "1",
     theme: lsGet(K.theme, ""),
     grad: lsGet(K.grad, "1") === "1",
     route: { name: "home" },
     quiz: { subj: null, i: 0, mode: "all" },
     sumTab: lsGet(K.sum + "tab", "one"),
     sumSubj: "전체",
+    ctab: lsGet(K.ctab, "tb"),
+    chide: lsGet(K.chide, "0") === "1",
+    creveal: {},
     q: ""
   };
   if (!state.theme) {
@@ -35,19 +38,38 @@
     });
   }
   function rich(x) {
-    return esc(x).replace(/&lt;(\/?)(b|strong|i|em|br)(\s*\/?)&gt;/g, function (m, close, tag, slash) {
+    return esc(x).replace(/&lt;(\/?)(b|strong|i|em|br|mark|u|sup|small)(\s*\/?)&gt;/g, function (m, close, tag, slash) {
       return "<" + close + tag + slash + ">";
     });
   }
   function fmtDate(d) { var p = String(d).split("-"); return p[1] + "/" + p[2]; }
   function visibleSubjects() {
-    return D.order.filter(function (s) { return s !== "법과사회" || state.law; });
+    return D.order.slice();
   }
   function notesOf(s) { return N[D.subjects[s].id] || []; }
   function progressOf(s) {
     var lecs = D.subjects[s].lectures, done = 0;
     lecs.forEach(function (l) { if (lsGet(K.done + l.id, "0") === "1") done++; });
     return { done: done, total: lecs.length, pct: lecs.length ? Math.round(done / lecs.length * 100) : 0 };
+  }
+  var IMG = { a: false, b: false };
+  function isrc(k) {
+    var m = window.EXAM2IMG || {};
+    if (m[k]) return m[k];
+    return /^img\//.test(String(k || "")) ? k : "";
+  }
+  function loadImgs() {
+    if (window.EXAM2WEB) return; /* 공개 웹판: 원본 스캔(imgs-a/b) 로드 안 함 */
+    if (window.EXAM2IMG && window.EXAM2IMG.h01 && window.EXAM2IMG["gram-g1"]) return;
+    function add(src) {
+      if (document.querySelector('script[src="' + src + '"]')) return;
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function () { if (state.route.name === "cards") render(); };
+      document.head.appendChild(s);
+    }
+    add("imgs-a.js");
+    setTimeout(function () { add("imgs-b.js"); }, 60);
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function sumSubs() { return visibleSubjects().filter(function (s) { return !!S[s]; }); }
@@ -81,10 +103,11 @@
   var NAV = [
     { id: "home", g: "01", label: "홈" },
     { id: "scope", g: "02", label: "범위" },
-    { id: "sum", g: "03", label: "총정리" },
-    { id: "lect", g: "04", label: "회차" },
-    { id: "quiz", g: "05", label: "퀴즈" },
-    { id: "search", g: "06", label: "검색" }
+    { id: "cards", g: "03", label: "카드" },
+    { id: "sum", g: "04", label: "총정리" },
+    { id: "lect", g: "05", label: "회차" },
+    { id: "quiz", g: "06", label: "퀴즈" },
+    { id: "search", g: "07", label: "검색" }
   ];
   function renderNav() {
     var bar = document.getElementById("tabbar");
@@ -109,7 +132,7 @@
     try { localStorage.setItem(K.grad, state.grad ? "1" : "0"); } catch (e) {}
   }
   function refreshBrand() {
-    document.getElementById("brandLaw").textContent = state.law ? "+ 법과사회" : "";
+    document.getElementById("brandLaw").textContent = "";
   }
 
   /* ---------------- hero ---------------- */
@@ -181,11 +204,12 @@
   function routeHTML() {
     var subs = sumSubs();
     var rows = [
-      { no: "1", t: "한 장 정리 · " + subs.join(" / "), d: "1~3분 안에 범위 전체 훑기 · 단원 흐름과 절대 숫자", go: "sum", tab: "one" },
-      { no: "2", t: "진짜 나올 것 같은 TOP 6", d: "선생님이 반복 강조한 지점 · 근거 회차까지", go: "sum", tab: "hit" },
-      { no: "3", t: "핵심 단어 " + subs.reduce(function (a, x) { return a + ((dataOf(x).words || []).length); }, 0) + "개 훑기", d: "용어·콜로케이션·구별 포인트", go: "sum", tab: "word" },
-      { no: "4", t: "10장 시각 노트 넘겨 보기", d: "과목별 2K 카드 · 탭해서 확대", go: "scope" },
-      { no: "5", t: "오답만 다시 풀기", d: "틀린 문항 집중 모드", go: "quiz", mode: "wrong" }
+      { no: "1", t: "정치 교과서 p.94~129 정리", d: "단원 흐름 · 밑줄·★ 핵심 · 기출 문제까지", go: "cards", tab: "tb" },
+      { no: "2", t: "정치 손글씨 카드 19장", d: "오늘 밤 새로 찍은 핵심 카드 · ★서답 빈칸 연습", go: "cards", tab: "hand" },
+      { no: "3", t: "한 장 정리 · " + subs.join(" / "), d: "1~3분 안에 범위 전체 훑기 · 단원 흐름과 절대 숫자", go: "sum", tab: "one" },
+      { no: "4", t: "진짜 나올 것 같은 TOP 6", d: "선생님이 반복 강조한 지점 · 근거 회차까지", go: "sum", tab: "hit" },
+      { no: "5", t: "영어Ⅱ 10모 오답 Top5", d: "29 · 21 · 24 · 32 · 34 — 오답률 86.5%부터", go: "cards", tab: "top5" },
+      { no: "6", t: "오답만 다시 풀기", d: "틀린 문항 집중 모드", go: "quiz", mode: "wrong" }
     ];
     return '<div class="card route">' + rows.map(function (r) {
       return '<button type="button" data-route="' + r.go + '"' + (r.tab ? ' data-tab="' + r.tab + '"' : "") + (r.mode ? ' data-mode="' + r.mode + '"' : "") + ">" +
@@ -217,21 +241,30 @@
       '<div class="fc-q">' + qs + "</div></div>";
   }
 
+  function cardBandHTML() {
+    var items = [
+      { tab: "tb", n: (T.sections || []).length, t: "정치 교과서", d: "p.94~129 흐름·밑줄·★ + 기출 핵심" },
+      { tab: "hand", n: (C.hand || []).length, t: "정치 손글씨", d: "숙의 민주주의 → 국회의 권한 · ★서답 포함" },
+      { tab: "top5", n: (C.top5 || []).length, t: "영어 10모 Top5", d: "29 · 21 · 24 · 32 · 34 · 강의노트 이미지" },
+      { tab: "gram", n: (C.gram || []).length, t: "영어 문법", d: "Lesson 1~4 POINT · 수일치·가정법·당위성" },
+      { tab: "read", n: (C.read || []).length, t: "본문 핵심", d: "Lesson 3 투표 제도 · Lesson 4 전자 폐기물" },
+      { tab: "photo", n: ((window.EXAM2INF && window.EXAM2INF.count) || 0), t: "인포그래픽", d: "정치 10 · 영어Ⅱ 10 · BAZE 10모 5 · 원본 사진 0장" }
+    ];
+    return '<div class="cband">' + items.map(function (x) {
+      return '<button type="button" class="cband-i" data-ctab="' + x.tab + '">' +
+        '<span class="n">' + x.n + '</span><span class="t"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></span><span class="go">→</span></button>';
+    }).join("") + "</div>";
+  }
+
   function viewHome() {
     var subs = visibleSubjects();
     var cards = subs.map(subjectCardHTML).join("");
-    var lawCard = '' +
-      '<div class="card card-pad"><div class="switch">' +
-        '<div class="grow"><div class="row" style="gap:8px"><b style="font-size:14px">법과사회 함께 보기</b><span class="tag">미응시 · 참고</span></div>' +
-        '<div class="tiny muted" style="margin-top:4px">내일 시험은 정치·영어Ⅱ 두 과목입니다. 법과사회(69~109쪽)는 같은 2교시 선택 과목 자료라 켜면 회차·퀴즈·범위·총정리에 10장까지 함께 나타납니다.</div></div>' +
-        '<button class="sw" type="button" id="swLaw" role="switch" aria-checked="' + (state.law ? "true" : "false") + '" aria-label="법과사회 함께 보기"><i></i></button>' +
-      "</div></div>";
     var fc = subs.map(forecastHTML).join("");
     return heroHTML() +
+        '<section class="sec"><div class="sec-head"><h2>시험 직전 암기 카드</h2><span class="sub">오늘 새로 올린 자료</span></div>' + cardBandHTML() + "</section>" +
         '<section class="sec"><div class="sec-head"><h2>오늘 밤 빠른 복습 루트</h2><span class="sub">시험 직전 30분</span></div>' + routeHTML() + "</section>" +
         '<section class="sec"><div class="sec-head"><h2>내일의 두 교시</h2><span class="sub">12.08 TUE</span></div>' +
           '<div class="subgrid">' + cards + "</div></section>" +
-        '<section class="sec">' + lawCard + "</section>" +
         '<section class="sec">' + subs.map(galleryStripHTML).join("") + "</section>" +
         fc +
         footnoteHTML() +
@@ -244,12 +277,12 @@
 
   /* ---------------- scope ---------------- */
   function graphHTML(s) {
-    var list = notesOf(s), x = D.subjects[s], off = s === "법과사회" && !state.law;
-    return '<section class="gsec' + (off ? " is-off" : "") + '">' +
+    var list = notesOf(s), x = D.subjects[s];
+    return '<section class="gsec">' +
       '<div class="gsec-head"><h2>' + esc(s) + " 핵심 시각 노트</h2><span class=\"sub\">10장 · 2K 16:9</span></div>" +
       '<div class="gal">' + list.map(function (n, i) {
         return '<figure class="gitem"><div class="im"><img src="img/notes/' + n.id + '.webp" alt="' + esc(s + " " + n.t) + '" loading="lazy" data-zoom="' + n.id + '" data-subj="' + esc(s) + '" data-title="' + esc(n.t) + '"></div>' +
-          '<figcaption class="cap"><span class="n">' + pad(i + 1) + '</span><b>' + esc(n.t) + '</b><span class="tag' + (off ? "" : " acc") + '">' + (off ? "옵션" : "확대") + "</span></figcaption></figure>";
+          '<figcaption class="cap"><span class="n">' + pad(i + 1) + '</span><b>' + esc(n.t) + '</b><span class="tag acc">확대</span></figcaption></figure>';
       }).join("") + "</div>" +
       '<div class="gal-note">' + esc(x.scope) + " · 눌러서 확대하고 좌우로 넘겨 보세요.</div>" +
       "</section>";
@@ -416,7 +449,9 @@
       }).join("");
       rows += "</div>";
     });
-    return '<div class="wrap"><div class="dhead"><h1>회차 전체 탐색</h1><div class="dmeta"><span class="tag">정치 18</span><span class="tag">영어Ⅱ 22</span><span class="tag">법과사회 5</span></div></div>' +
+    return '<div class="wrap"><div class="dhead"><h1>회차 전체 탐색</h1><div class="dmeta">' + subs.map(function (s) {
+      return '<span class="tag">' + esc(s) + " " + D.subjects[s].lectures.length + "</span>";
+    }).join("") + "</div></div>" +
       '<div class="chips">' + chips + "</div>" + rows + footnoteHTML() + "</div>";
   }
 
@@ -640,6 +675,186 @@
       out + "</div>";
   }
 
+  /* ---------------- 카드 ---------------- */
+  var CTABS = [
+    { id: "tb", label: "교과서" },
+    { id: "hand", label: "손글씨" },
+    { id: "top5", label: "10모 Top5" },
+    { id: "gram", label: "문법" },
+    { id: "read", label: "본문" },
+    { id: "photo", label: "인포그래픽" }
+  ];
+  var Q = "'";
+  function q(s) { return Q + String(s) + Q; }
+
+  function handCardHTML(c) {
+    var rev = !!state.creveal[c.n];
+    var hide = state.chide && !rev;
+    var body = "";
+    if (c.stmt) {
+      var t = esc(c.stmt);
+      if (hide) {
+        t = t.replace(/입법부|행정부|사법부|제정하는|집행하는|해석·적용하는|삼권 분립/g, function (m) {
+          return '<span class="blank">' + Array(m.length + 1).join("＿") + "</span>";
+        });
+      }
+      body += '<p class="stmt">' + t + "</p>";
+    }
+    if (c.rows) {
+      body += '<dl class="crows">' + c.rows.map(function (r) {
+        return "<dt>" + esc(r[0]) + "</dt><dd" + (hide ? ' class="masked"' : "") + ">" + esc(r[1]) + "</dd>";
+      }).join("") + "</dl>";
+    }
+    if (c.table) {
+      body += '<table class="tbl ctable"><tr><th></th><th>' + esc(c.table.a) + "</th><th>" + esc(c.table.b) + "</th></tr>" +
+        c.table.rows.map(function (r) {
+          return "<tr><th>" + esc(r[0]) + "</th><td" + (hide ? ' class="masked"' : "") + ">" + esc(r[1]) +
+            "</td><td" + (hide ? ' class="masked"' : "") + ">" + esc(r[2]) + "</td></tr>";
+        }).join("") + "</table>";
+    }
+    var img = "";
+    if (c.img && isrc(c.img)) {
+      img = '<button type="button" class="cshot" data-shot="' + esc(c.img) + '" data-shotgrp="hand" data-title="' + esc(c.t) + '">' +
+        '<img src="' + isrc(c.img) + '" alt="' + esc(c.t + " 손글씨 원본") + '" loading="lazy"></button>';
+    }
+    return '<article class="hcard' + (c.star ? " star" : "") + '" data-hcard="' + c.n + '">' +
+      '<div class="hhead">' + (c.star ? '<span class="star">★ 서답</span>' : "") +
+      '<span class="tag">' + esc(c.tag || "") + '</span><span class="hn">' + pad(c.n) + "</span></div>" +
+      "<h3>" + esc(c.t) + "</h3>" + body +
+      (c.memo ? '<p class="memo">' + esc(c.memo) + "</p>" : "") + img + "</article>";
+  }
+
+  function top5HTML() {
+    return '<div class="t5">' + (C.top5 || []).map(function (q1) {
+      return '<article class="t5card">' +
+        '<div class="t5head"><span class="rk">' + q1.rank + '</span><span class="no">' + q1.no + "번</span>" +
+        '<span class="tag acc">' + esc(q1.type) + '</span><span class="spacer"></span>' +
+        '<span class="rate"><b>' + q1.rate + "%</b> 오답률</span></div>" +
+        '<div class="meter big"><i style="width:' + q1.rate + '%"></i></div>' +
+        "<h3>" + esc(q1.title) + "</h3>" +
+        '<div class="t5task">' + esc(q1.task) + "</div>" +
+        '<div class="t5ans"><span class="lab">정답 ' + esc(q1.ans) + (q1.pts ? " · " + esc(q1.pts) : "") + "</span>" +
+        "<b>" + esc(q1.ansText) + "</b></div>" +
+        '<div class="trapbox"><span class="lab">함정</span><p>' + esc(q1.trap) + "</p></div>" +
+        '<div class="pointbox"><span class="lab">내신 포인트</span><p>' + esc(q1.point) + "</p></div>" +
+        (q1.img && isrc(q1.img) ? '<button type="button" class="cshot wide" data-shot="' + esc(q1.img) + '" data-shotgrp="top5" data-title="' + esc(q1.no + "번 강의 노트") + '">' +
+          '<img src="' + isrc(q1.img) + '" alt="' + esc(q1.no + "번 강의 노트") + '" loading="lazy"></button>' : "") +
+        "</article>";
+    }).join("") + "</div>";
+  }
+
+  function gramHTML() {
+    var lessons = [];
+    (C.gram || []).forEach(function (g) {
+      if (lessons.indexOf(g.lesson) < 0) lessons.push(g.lesson);
+    });
+    var out = lessons.map(function (L) {
+      return '<div class="blk"><h3>' + esc(L) + '</h3><div class="ggrid">' +
+        C.gram.filter(function (g) { return g.lesson === L; }).map(function (g) {
+          return '<article class="gcard"><div class="h"><span class="n">' + esc(g.point) + "</span><b>" + esc(g.t) + "</b></div>" +
+            '<dl class="crows">' + g.rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" +
+            (g.trap ? '<div class="trap"><span class="b">!</span><span>' + esc(g.trap) + "</span></div>" : "") + "</article>";
+        }).join("") + "</div></div>";
+    }).join("");
+    return out + '<div class="blk"><h3>프린트 오타 주의</h3><div class="card card-pad">' +
+      (C.typo || []).map(function (t) { return '<div class="pt"><span class="b">·</span><span>' + esc(t) + "</span></div>"; }).join("") + "</div></div>";
+  }
+
+  function readHTML() {
+    return (C.read || []).map(function (r) {
+      return '<div class="blk"><div class="rhead"><span class="tag acc">' + esc(r.lesson) + '</span><span class="tag">' + esc(r.pages) + "</span></div>" +
+        "<h3>" + esc(r.title) + "</h3>" +
+        '<p class="small" style="line-height:1.7;color:var(--ink-2);margin:0 0 10px">' + esc(r.gist) + "</p>" +
+        '<div class="card card-pad"><dl class="crows">' + r.keys.map(function (k) {
+          return "<dt>" + esc(k[0]) + "</dt><dd>" + esc(k[1]) + "</dd>";
+        }).join("") + "</dl></div></div>";
+    }).join("");
+  }
+
+  function photoHTML() {
+    var inf = window.EXAM2INF || { groups: [], count: 0 };
+    return '<div class="blk"><h3>인포그래픽 ' + inf.count + '장 — 정치 10 · 영어Ⅱ 10 · BAZE 10모 5</h3>' +
+      '<p class="small muted" style="margin:0 0 10px;line-height:1.6">교과서·기출·손글씨 원본 촬영본은 이 공개 페이지에 올리지 않았습니다. 그림을 누르면 확대되고 좌우로 넘길 수 있습니다.</p></div>' +
+      inf.groups.map(function (g) {
+        return '<div class="blk"><h3>' + esc(g.grp) + " (" + g.items.length + '장)</h3><div class="pgrid">' +
+          g.items.map(function (p) {
+            return '<figure class="pitem"><button type="button" class="cshot" data-shot="' + esc(p.src) + '" data-shotgrp="inf" data-title="' + esc(p.cap) + '">' +
+              '<img src="' + isrc(p.src) + '" alt="' + esc(p.cap) + '" loading="lazy"></button>' +
+              "<figcaption>" + esc(p.cap) + "</figcaption></figure>";
+          }).join("") + "</div></div>";
+      }).join("");
+  }
+
+  function tbHTML() {
+    var secs = (T.sections || []);
+    if (!secs.length) return '<p class="small muted">교과서 정리를 불러오지 못했습니다.</p>';
+    var top = '<div class="tbtop">' + secs.map(function (s) {
+      return '<button type="button" class="jt" data-tbjump="' + esc(s.id) + '"><b>' + esc(s.no) + '</b>' + esc(s.title.split(" — ")[0].slice(0, 18)) + "</button>";
+    }).join("") + "</div>";
+    var body = secs.map(function (s) {
+      var h = '<div class="tbhead"><span class="tbno">' + esc(s.no) + '</span>' +
+        '<span class="tbunit">' + esc(s.unit) + '</span>' +
+        '<span class="tbpg">' + esc(s.pg) + '</span>' +
+        (s.star ? '<span class="starb">★ 핵심</span>' : "") + "</div>" +
+        "<h3>" + esc(s.title) + "</h3>";
+      var lead = s.lead ? '<p class="tblead">' + rich(s.lead) + "</p>" : "";
+      var rows = s.rows ? '<dl class="crows">' + s.rows.map(function (r) {
+        return "<dt>" + esc(r[0]) + "</dt><dd>" + rich(r[1]) + "</dd>";
+      }).join("") + "</dl>" : "";
+      var table = s.table ? '<table class="tbl ctable"><tr><th></th><th>' + esc(s.table.a) + "</th><th>" + esc(s.table.b) + "</th></tr>" +
+        s.table.rows.map(function (r) {
+          return "<tr><th>" + esc(r[0]) + "</th><td>" + rich(r[1]) + "</td><td>" + rich(r[2]) + "</td></tr>";
+        }).join("") + "</table>" : "";
+      var bul = s.bullets ? '<ul class="tbbul">' + s.bullets.map(function (b) { return "<li>" + rich(b) + "</li>"; }).join("") + "</ul>" : "";
+      var dg = "";
+      if (s.diagram) {
+        dg = '<div class="tbdg">' + s.diagram.nodes.map(function (n) {
+          return '<div class="nd"><b>' + esc(n.k) + "</b><span>" + esc(n.v) + "</span><i>" + esc(n.d) + "</i></div>";
+        }).join("") + "</div>" + '<div class="tbedges">' + s.diagram.edges.map(function (e) {
+          return "<div>" + rich(e) + "</div>";
+        }).join("") + "</div>";
+      }
+      var quiz = s.quiz ? s.quiz.map(function (q) {
+        return '<div class="tbq"><span class="u">' + esc(q.u) + '</span><p class="q">' + rich(q.q) + '</p>' +
+          '<p class="a">' + rich(q.a) + '</p>' + (q.t ? '<p class="t">' + rich(q.t) + "</p>" : "") + "</div>";
+      }).join("") : "";
+      var memo = s.memo ? '<p class="memo">' + rich(s.memo) + "</p>" : "";
+      var blank = s.blank ? '<p class="tbblank">' + esc(s.blank) + "</p>" : "";
+      return '<article class="tbc' + (s.star ? " star" : "") + '" id="' + esc(s.id) + '">' + h + lead + rows + table + bul + dg + quiz + memo + blank + "</article>";
+    }).join("");
+    return top + body + '<p class="footnote">' + esc(T.meta.src) + "<br>" + esc(T.meta.note) + "</p>";
+  }
+
+  function viewCards() {
+    loadImgs();
+    var tab = state.ctab;
+    if (!CTABS.filter(function (x) { return x.id === tab; }).length) tab = "hand";
+    var chips = CTABS.map(function (x) {
+      var n = x.id === "tb" ? (T.sections || []).length
+        : x.id === "hand" ? (C.hand || []).length
+        : x.id === "top5" ? (C.top5 || []).length
+        : x.id === "gram" ? (C.gram || []).length
+        : x.id === "read" ? (C.read || []).length
+        : ((window.EXAM2INF && window.EXAM2INF.count) || 0);
+      return '<button type="button" data-ctab="' + x.id + '" aria-pressed="' + (x.id === tab) + '">' + esc(x.label) + " <i>" + n + "</i></button>";
+    }).join("");
+    var body = "";
+    if (tab === "tb") body = tbHTML();
+    else if (tab === "hand") {
+      body = (state.chide ? '<p class="tiny muted" style="margin:0 0 10px">답을 가렸습니다. 카드를 누르면 그 카드만 보입니다.</p>' : "") +
+        (C.hand || []).map(handCardHTML).join("");
+    } else if (tab === "top5") body = top5HTML();
+    else if (tab === "gram") body = gramHTML();
+    else if (tab === "read") body = readHTML();
+    else body = photoHTML();
+    return '<div class="wrap">' +
+      '<div class="dhead"><h1>오늘의 암기 카드</h1><div class="dmeta"><span class="tag acc">교과서 p.94~129 · 2026-12-08 새벽 정리</span><span class="tag">정치 2교시 · 영어Ⅱ 3교시</span></div></div>' +
+      '<div class="ctabs">' + chips + "</div>" +
+      (tab === "hand" ? '<div class="chidebar"><span class="small muted">손글씨 원본과 정리본을 같이 봅니다.</span><span class="grow"></span>' +
+        '<button class="btn sm" type="button" id="btnHide">' + (state.chide ? "답 보이기" : "답 가리기") + "</button></div>" : "") +
+      body + footnoteHTML() + "</div>";
+  }
+
   /* ---------------- render ---------------- */
   function render() {
     var keepY = window.scrollY;
@@ -650,6 +865,7 @@
     var r = state.route, html = "";
     if (r.name === "home") html = viewHome();
     else if (r.name === "scope") html = viewScope();
+    else if (r.name === "cards") html = viewCards();
     else if (r.name === "sum") html = viewSum();
     else if (r.name === "lect") html = viewLect();
     else if (r.name === "lecture") html = viewLecture(r.id);
@@ -697,9 +913,53 @@
       }
       var rt = t.closest("[data-route]");
       if (rt) {
-        if (rt.getAttribute("data-tab")) state.sumTab = rt.getAttribute("data-tab");
+        var rtab = rt.getAttribute("data-tab");
+        if (rtab && rt.getAttribute("data-route") === "cards") { state.ctab = rtab; lsSet(K.ctab, rtab); }
+        else if (rtab) state.sumTab = rtab;
         if (rt.getAttribute("data-mode")) { state.quiz.mode = rt.getAttribute("data-mode"); state.quiz.i = 0; }
         go(rt.getAttribute("data-route"));
+        return;
+      }
+      var ct = t.closest("[data-ctab]");
+      if (ct) {
+        state.ctab = ct.getAttribute("data-ctab");
+        lsSet(K.ctab, state.ctab);
+        if (state.route.name === "cards") { render(); window.scrollTo(0, 0); }
+        else go("cards");
+        return;
+      }
+      var jt = t.closest("[data-tbjump]");
+      if (jt) {
+        var el = document.getElementById(jt.getAttribute("data-tbjump"));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      var shot = t.closest("[data-shot]");
+      if (shot) {
+        var grp = shot.getAttribute("data-shotgrp") || "pol";
+        var src = shot.getAttribute("data-shot");
+        var pool = grp === "top5" ? (C.top5 || []).map(function (q) { return { src: q.img, t: q.no + "번 강의 노트" }; })
+          : grp === "inf" ? ((window.EXAM2INF || { groups: [] }).groups.reduce(function (a, g) { return a.concat(g.items); }, []))
+          : grp === "eng" ? ((C.photo && C.photo.eng) || []).reduce(function (a, g) { return a.concat(g.items); }, [])
+          : grp === "hand" ? (C.hand || []).map(function (c) { return { src: c.img, t: c.n + ". " + c.t }; })
+          : ((C.photo && C.photo.pol) || []);
+        var idx = 0;
+        pool.forEach(function (x, i) { if (x.src === src) idx = i; });
+        openLBSrcs(pool, idx, shot.getAttribute("data-title"));
+        return;
+      }
+      if (t.closest("#btnHide")) {
+        state.chide = !state.chide;
+        state.creveal = {};
+        lsSet(K.chide, state.chide ? "1" : "0");
+        render();
+        return;
+      }
+      var hc = t.closest("[data-hcard]");
+      if (hc && state.chide) {
+        var hn = hc.getAttribute("data-hcard");
+        state.creveal[hn] = !state.creveal[hn];
+        render();
         return;
       }
       var st = t.closest("[data-sumtab]");
@@ -744,7 +1004,7 @@
         btn.textContent = clamped ? "전문 펼치기" : "접기";
         return;
       }
-      if (t.closest("#swLaw")) { toggleLaw(); return; }
+      if (t.closest("#swLaw")) { return; }
       if (t.closest("#wordClear")) { wordFilter = ""; render(); var wi = document.getElementById("wordInput"); if (wi) wi.focus(); return; }
       if (t.closest("#btnReset")) {
         var rb = view.querySelector("#btnReset");
@@ -796,39 +1056,40 @@
     bindLB();
   }
 
-  function toggleLaw() {
-    state.law = !state.law;
-    lsSet(K.law, state.law ? "1" : "0");
-    if (!state.law && state.lectSubj === "법과사회") delete state.lectSubj;
-    if (!state.law && state.sumSubj === "법과사회") state.sumSubj = "전체";
-    if (!state.law && state.quiz.subj === "법과사회") state.quiz.subj = null;
-    render();
-  }
+  function toggleLaw() { render(); }
 
   /* ---------------- lightbox ---------------- */
   var lbEl = document.getElementById("lightbox");
   var lbList = [], lbIdx = 0;
 
-  function lbSource(subj, id) {
-    return { subj: subj, id: id, src: "img/notes/" + id + ".webp" };
-  }
   function openLB(subj, id, title) {
-    var list = notesOf(subj).map(function (n) { return lbSource(subj, n.id); });
-    lbList = list.length ? list : [lbSource(subj, id)];
-    lbIdx = Math.max(0, lbList.map(function (x) { return x.id; }).indexOf(id));
+    var list = notesOf(subj).map(function (n) { return { src: "img/notes/" + n.id + ".webp", t: n.t }; });
+    lbList = list.length ? list : [{ src: "img/notes/" + id + ".webp", t: title || "시험범위 정리" }];
+    var ids = notesOf(subj).map(function (n) { return n.id; });
+    lbIdx = Math.max(0, ids.indexOf(id));
+    showLB(title);
+    lbEl.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function openLBSrcs(pool, idx, title) {
+    lbList = (pool || []).filter(function (x) { return x && x.src; }).map(function (x) {
+      return { src: isrc(x.src), t: x.t || x.cap || title || "사진" };
+    });
+    if (!lbList.length) return;
+    lbIdx = Math.max(0, Math.min(idx || 0, lbList.length - 1));
     showLB(title);
     lbEl.hidden = false;
     document.body.style.overflow = "hidden";
   }
   function showLB(title) {
-    var cur = lbList[lbIdx], n = notesOf(cur.subj);
-    var meta = n[lbIdx] || { t: title || "시험범위 정리" };
-    document.getElementById("lbTitle").textContent = meta.t || title || "시험범위 정리";
-    document.getElementById("lbNum").textContent = (lbIdx + 1) + " / " + lbList.length + " · " + cur.subj;
+    var cur = lbList[lbIdx];
+    var fname = String(cur.src).split("/").pop();
+    document.getElementById("lbTitle").textContent = cur.t || title || "사진";
+    document.getElementById("lbNum").textContent = (lbIdx + 1) + " / " + lbList.length;
     var save = document.getElementById("lbSave");
     save.setAttribute("href", cur.src);
-    save.setAttribute("download", cur.id + "_exam_note.webp");
-    document.getElementById("lbStage").innerHTML = '<img src="' + cur.src + '" alt="' + esc(meta.t) + '">';
+    save.setAttribute("download", fname.replace(/\.webp$/, ".webp"));
+    document.getElementById("lbStage").innerHTML = '<img src="' + cur.src + '" alt="' + esc(cur.t || "") + '">';
     lbEl.classList.remove("zoom");
     document.getElementById("lbZoom").textContent = "확대";
   }
