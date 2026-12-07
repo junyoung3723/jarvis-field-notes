@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0A0A0C">
+<title>10모 영어 오답 Top5</title>
+<meta name="description" content="2026년 10월 고2 모의고사 영어 오답률 Top 5(29·21·24·32·34번) 완벽 정리 — 원문·직독직해·어법 포인트·내신 변형·퀴즈.">
+<style>
+:root{
+  --serif:"Bodoni Moda","Hahmlet","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","AppleMyungjo",Batang,Georgia,serif;
+  --body:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --gold:#C8A96A; --gold-soft:rgba(200,169,106,.16);
+  --bg:#0A0A0C; --bg2:#0D0D10; --bg3:#121216;
+  --fg:#F2EDE4; --fg2:#CFC7B8; --fg3:#8B8478; --fg4:#615C54;
+  --hair:rgba(242,237,228,.12); --hair2:rgba(242,237,228,.24); --hair3:rgba(242,237,228,.06);
+  --accent:#C8A96A; --wash:rgba(242,237,228,.03);
+  --ok:#7FA37A; --no:#C06A5C;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#F6F2EA; --bg2:#F2EDE3; --bg3:#EDE7DC;
+  --fg:#141311; --fg2:#3B362C; --fg3:#6E6759; --fg4:#948C7C;
+  --hair:rgba(20,19,17,.14); --hair2:rgba(20,19,17,.26); --hair3:rgba(20,19,17,.07);
+  --gold:#8A6A31; --gold-soft:rgba(138,106,49,.13);
+  --accent:#7A241B; --wash:rgba(20,19,17,.035);
+  --ok:#4E7048; --no:#7A241B;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--body);
+  font-size:16px; line-height:1.72; -webkit-text-size-adjust:100%;
+  letter-spacing:-.003em;
+}
+.wrap{max-width:820px; margin:0 auto; padding:0 22px 120px}
+a{color:inherit}
+hr{border:0; border-top:1px solid var(--hair); margin:0}
+
+/* ---------- masthead ---------- */
+.mast{padding:38px 0 0}
+.mast .folio{
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--fg3); border-bottom:1px solid var(--hair2); padding-bottom:11px;
+}
+.mast .folio b{color:var(--gold); font-weight:600; letter-spacing:.18em}
+.mast h1{
+  font-family:var(--serif); font-weight:500; letter-spacing:-.02em; line-height:1.04;
+  font-size:clamp(34px,8.4vw,58px); margin:26px 0 0;
+}
+.mast h1 .thin{display:block; font-size:.42em; letter-spacing:.02em; color:var(--fg3); margin-top:14px; font-style:italic}
+.mast .lede{
+  margin:20px 0 0; padding-top:16px; border-top:1px solid var(--hair);
+  color:var(--fg2); font-size:14.5px; max-width:56ch;
+}
+.mast .lede b{color:var(--fg); font-weight:600}
+
+/* ---------- summary table ---------- */
+.tblwrap{margin:30px 0 0; overflow-x:auto; -webkit-overflow-scrolling:touch}
+table.sum{width:100%; border-collapse:collapse; font-size:13.5px; min-width:330px}
+table.sum th{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--fg3); text-align:left; font-weight:400; padding:0 0 9px; border-bottom:1px solid var(--hair2);
+}
+table.sum td{padding:11px 0; border-bottom:1px solid var(--hair3); vertical-align:middle}
+table.sum td:last-child, table.sum th:last-child{text-align:right}
+table.sum .rk{font-family:var(--mono); font-size:11px; color:var(--fg3); width:28px}
+table.sum .no{font-family:var(--serif); font-size:19px; width:46px; white-space:nowrap}
+table.sum .no span{font-family:var(--mono); font-size:9px; color:var(--fg4); margin-left:4px}
+table.sum .rt{font-family:var(--mono); font-size:13px; color:var(--gold); width:56px}
+table.sum .ans{font-size:15px; width:40px}
+.meter{height:2px; background:var(--hair3); margin-top:5px; width:100%; max-width:96px; overflow:hidden}
+.meter i{display:block; height:100%; background:var(--gold); opacity:.85}
+
+/* ---------- tab bar (app) ---------- */
+.tabs{
+  position:sticky; top:0; z-index:20; background:var(--bg);
+  margin:26px -22px 0; padding:0 22px;
+  border-top:1px solid var(--hair); border-bottom:1px solid var(--hair2);
+  display:flex; gap:0; overflow-x:auto; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  appearance:none; background:none; border:0; border-bottom:1px solid transparent;
+  color:var(--fg3); font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+  padding:13px 12px 11px; cursor:pointer; white-space:nowrap; margin-bottom:-1px;
+}
+.tabs button:first-child{padding-left:0}
+.tabs button[aria-selected="true"]{color:var(--fg); border-bottom-color:var(--gold); box-shadow:inset 0 -2px 0 -1px var(--gold)}
+.tabs button .n{font-family:var(--serif); font-size:14px; letter-spacing:0}
+
+/* ---------- question panel ---------- */
+.panel{display:none; padding:38px 0 0; animation:fade .35s var(--ease,ease)}
+.panel.on{display:block}
+.doc .panel{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.kicker{
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+  display:flex; gap:10px; align-items:center;
+}
+.kicker .sep{color:var(--fg4)}
+.kicker .ord{margin-left:auto; color:var(--fg4); letter-spacing:.12em}
+h2.qtitle{
+  font-family:var(--serif); font-weight:500; font-size:clamp(23px,5.4vw,32px); line-height:1.34;
+  letter-spacing:-.015em; margin:14px 0 0;
+}
+p.task{margin:12px 0 0; color:var(--fg2); font-size:13.5px; padding-left:12px; border-left:1px solid var(--hair2)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); margin:24px 0 0; border-top:1px solid var(--hair2); border-bottom:1px solid var(--hair)}
+.stats>div{padding:13px 0 12px; border-right:1px solid var(--hair3)}
+.stats>div:last-child{border-right:0; padding-right:0}
+.stats>div:not(:first-child){padding-left:16px}
+.stats .lab{display:block; font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--fg4); margin-bottom:5px}
+.stats b{font-family:var(--serif); font-size:22px; font-weight:500; letter-spacing:-.01em}
+.stats b.gold{color:var(--gold)}
+
+.trap{margin:22px 0 0; padding:16px 18px; background:var(--wash); border-left:1px solid var(--gold)}
+.trap .lab{font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:7px}
+.trap p{margin:0; font-size:14px; color:var(--fg2); line-height:1.78}
+.trap b{color:var(--fg); font-weight:600}
+
+.controls{display:flex; gap:8px; margin:30px 0 0; flex-wrap:wrap}
+.controls button{
+  appearance:none; background:none; border:1px solid var(--hair2); color:var(--fg3);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; padding:8px 13px;
+  cursor:pointer; border-radius:2px; transition:.2s;
+}
+.controls button[aria-pressed="true"]{border-color:var(--gold); color:var(--gold); background:var(--gold-soft)}
+
+h3.sec{
+  font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--fg3);
+  margin:38px 0 0; padding-bottom:9px; border-bottom:1px solid var(--hair2); font-weight:400;
+  display:flex; justify-content:space-between; align-items:baseline;
+}
+h3.sec span{color:var(--fg4); letter-spacing:.08em; font-size:9.5px}
+
+/* passage */
+ol.passage{list-style:none; margin:0; padding:0; counter-reset:s}
+ol.passage>li{
+  counter-increment:s; position:relative; padding:15px 0 15px 30px; border-bottom:1px solid var(--hair3);
+}
+ol.passage>li::before{
+  content:counter(s,decimal-leading-zero); position:absolute; left:0; top:19px;
+  font-family:var(--mono); font-size:9.5px; color:var(--fg4); letter-spacing:.06em;
+}
+.en{font-family:var(--serif); font-size:17px; line-height:1.88; letter-spacing:.002em}
+.en .hl{
+  font-style:normal; color:var(--fg); background:var(--gold-soft);
+  border-bottom:1px solid var(--gold); padding:1px 1px 0;
+}
+.no-hl .en .hl{background:none; border-bottom-color:transparent; color:inherit}
+.ko{
+  margin:9px 0 0; color:var(--fg2); font-size:13.5px; line-height:1.7;
+  padding-left:11px; border-left:1px solid var(--hair);
+}
+.no-ko .ko{display:none}
+.note{margin:8px 0 0; color:var(--fg3); font-size:12px; line-height:1.6}
+.note b{color:var(--fg2); font-weight:600}
+
+/* choices */
+ul.choices{list-style:none; margin:0; padding:0}
+ul.choices>li{display:grid; grid-template-columns:26px 1fr; gap:10px; padding:13px 0; border-bottom:1px solid var(--hair3)}
+ul.choices .cn{
+  font-family:var(--mono); font-size:12px; color:var(--fg3); padding-top:2px;
+}
+ul.choices .ct{font-size:14px}
+ul.choices .ct .txt{font-family:var(--serif); font-size:15.5px; line-height:1.6}
+ul.choices .why{margin:6px 0 0; font-size:12.5px; color:var(--fg3); line-height:1.65}
+ul.choices .verdict{
+  display:inline-block; font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase;
+  padding:1px 6px; border:1px solid var(--hair2); color:var(--fg3); margin-left:8px; vertical-align:2px; border-radius:2px;
+}
+ul.choices li.ok .verdict{border-color:var(--gold); color:var(--gold); background:var(--gold-soft)}
+ul.choices li.ok .cn{color:var(--gold)}
+ul.choices li.ok .txt .txt{color:var(--fg)}
+
+/* points */
+.grp{margin:16px 0 0}
+.grp .glab{font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--gold); text-transform:uppercase}
+.grp ul{margin:8px 0 0; padding:0; list-style:none}
+.grp li{position:relative; padding:5px 0 5px 15px; font-size:13.5px; color:var(--fg2); line-height:1.68}
+.grp li::before{content:""; position:absolute; left:0; top:16px; width:5px; height:1px; background:var(--gold); opacity:.8}
+.grp li b{color:var(--fg); font-weight:600}
+
+/* variants */
+.vars{margin:6px 0 0; display:grid; gap:0}
+.var{padding:14px 0; border-bottom:1px solid var(--hair3)}
+.var .vhead{display:flex; gap:9px; align-items:baseline; flex-wrap:wrap}
+.var .chip{
+  font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase;
+  border:1px solid var(--hair2); padding:1px 6px; color:var(--fg3); border-radius:2px; flex:none;
+}
+.var .vq{font-size:14px; color:var(--fg); font-family:var(--serif); font-size:15px; line-height:1.6}
+.var .va{margin:6px 0 0; font-size:13px; color:var(--fg2); line-height:1.7}
+.var .va b{color:var(--gold); font-weight:600}
+
+/* checklist */
+ul.check{list-style:none; margin:8px 0 0; padding:0}
+ul.check li{display:grid; grid-template-columns:22px 1fr; gap:8px; padding:9px 0; border-bottom:1px solid var(--hair3); font-size:13.5px; color:var(--fg2)}
+ul.check li .bx{
+  width:13px; height:13px; border:1px solid var(--hair2); margin-top:5px; border-radius:1px; cursor:pointer; transition:.15s;
+}
+ul.check li.done .bx{background:var(--gold); border-color:var(--gold)}
+ul.check li.done{color:var(--fg4)}
+ul.check li.done .tx{text-decoration:line-through}
+
+/* quiz */
+.qz{margin:0}
+.qzcard{border-bottom:1px solid var(--hair); padding:22px 0}
+.qzmeta{display:flex; gap:9px; align-items:baseline; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--fg4)}
+.qzmeta .n{color:var(--gold)}
+.qzq{font-family:var(--serif); font-size:16.5px; line-height:1.72; margin:9px 0 0}
+.qzopts{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:6px}
+.qzopts button{
+  width:100%; text-align:left; appearance:none; background:none; cursor:pointer;
+  border:1px solid var(--hair); color:var(--fg2); font-family:var(--body); font-size:13.5px;
+  padding:10px 12px; border-radius:2px; line-height:1.55; transition:.15s;
+}
+.qzopts button:hover{border-color:var(--hair2); color:var(--fg)}
+.qzopts button .on{font-family:var(--mono); font-size:10px; color:var(--fg4); margin-right:7px}
+.qzopts button.right{border-color:var(--ok); color:var(--fg); background:color-mix(in srgb, var(--ok) 12%, transparent)}
+.qzopts button.wrong{border-color:var(--no); color:var(--fg); background:color-mix(in srgb, var(--no) 12%, transparent)}
+.qzopts button.right .on{color:var(--ok)}
+.qzopts button.wrong .on{color:var(--no)}
+.qzexp{
+  margin:12px 0 0; padding:11px 14px; border-left:1px solid var(--gold); background:var(--wash);
+  font-size:13px; color:var(--fg2); line-height:1.72; display:none;
+}
+.qzexp.show{display:block}
+.qzexp .lab{font-family:var(--mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:5px}
+.qzbar{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:14px 0; border-bottom:1px solid var(--hair2); position:sticky; top:44px; background:var(--bg); z-index:10;
+}
+.qzbar .score{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--fg3)}
+.qzbar .score b{color:var(--gold); font-size:14px}
+.qzbar button{
+  appearance:none; background:none; border:1px solid var(--hair2); color:var(--fg3);
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; padding:7px 12px; cursor:pointer; border-radius:2px;
+}
+
+/* doc-mode quiz answer */
+.sol{margin:10px 0 0; font-size:13px; color:var(--fg2); line-height:1.7; padding-left:12px; border-left:1px solid var(--hair2)}
+.sol b{color:var(--gold)}
+
+/* note images */
+.noteimg figure{margin:22px 0 0}
+.noteimg img{width:100%; height:auto; display:block; border:1px solid var(--hair)}
+.noteimg figcaption{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--fg4); padding:8px 0 0; text-transform:uppercase}
+.empty{padding:40px 0; color:var(--fg3); font-size:13.5px; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); margin-top:24px}
+
+/* footer */
+footer{margin:56px 0 0; padding-top:18px; border-top:1px solid var(--hair2); font-size:11.5px; color:var(--fg4); line-height:1.8}
+footer b{color:var(--fg3); font-weight:600}
+
+/* theme toggle */
+.themebtn{
+  position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:40;
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--hair2); background:var(--bg2);
+  color:var(--fg2); cursor:pointer; font-size:15px; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 30px -18px rgba(0,0,0,.8);
+}
+@media(min-width:900px){.themebtn{right:28px; bottom:28px}}
+
+/* print */
+@media print{
+  @page{ size:A4; margin:0; }
+  :root{--bg:#fff; --fg:#111; --fg2:#333; --fg3:#666; --fg4:#888; --hair:#ccc; --hair2:#bbb; --hair3:#e5e5e5; --gold:#8A6A31; --gold-soft:#f4eee1; --wash:#faf8f3}
+  html,body{background:#fff !important; color:#111 !important; font-size:10.5pt}
+  .themebtn,.tabs,.controls{display:none !important}
+  .wrap{max-width:none !important; width:auto !important; padding:0 15mm 6mm}
+  .panel{display:block !important; page-break-before:always; break-before:page; padding-top:0}
+  .panel:first-of-type{padding-top:0}
+  .wrap{width:auto !important; max-width:none !important}
+  .stats{border-color:#bbb}
+  .en{font-size:10.5pt}
+  .ko{display:block !important}
+  .no-ko .ko{display:block !important}
+  .noteimg img{max-height:11cm; object-fit:contain}
+  .qzcard{break-inside:avoid; page-break-inside:avoid}
+  ul.check li{padding:6px 0}
+  .stats>div{padding:10px 0 9px}
+  h3.sec{margin-top:26px}
+  a{text-decoration:none}
+  h2.qtitle{page-break-after:avoid}
+}
+</style>
+</head>
+<body class="app">
+<div class="wrap">
+<header class="mast">
+  <div class="folio"><span><b>FOLIO</b> 2026 · English Ⅱ</span><span>10월 모의고사 · Top 5</span></div>
+  <h1>오답률<br>Top 5<span class="thin">2026년 10월 고2 모의고사 영어 · 29 · 21 · 24 · 32 · 34</span></h1>
+  <p class="lede">오늘 3교시(11:50) 영어Ⅱ. <b>86.5%가 틀린 어법 29번</b>부터 61.2%가 틀린 34번까지, 다섯 문항만 다시 세웁니다. 구문 하이라이트와 해석은 켜고 끌 수 있고, 퀴즈는 누르면 바로 채점됩니다.</p>
+</header>
+<div class="tblwrap"><table class="sum">
+<thead><tr><th></th><th>문항 · 유형</th><th>정답</th><th style="text-align:right">오답률</th></tr></thead>
+<tbody><tr><td class="rk">1</td><td class="no">29<span>어법</span></td>
+<td class="ans">⑤</td><td class="rt">86.5%<div class="meter"><i style="width:86.5%"></i></div></td></tr><tr><td class="rk">2</td><td class="no">21<span>함축 의미</span></td>
+<td class="ans">⑤</td><td class="rt">64.9%<div class="meter"><i style="width:64.9%"></i></div></td></tr><tr><td class="rk">3</td><td class="no">24<span>제목</span></td>
+<td class="ans">①</td><td class="rt">63.5%<div class="meter"><i style="width:63.5%"></i></div></td></tr><tr><td class="rk">4</td><td class="no">32<span>빈칸 추론</span></td>
+<td class="ans">①</td><td class="rt">62.6%<div class="meter"><i style="width:62.6%"></i></div></td></tr><tr><td class="rk">5</td><td class="no">34<span>빈칸 추론</span></td>
+<td class="ans">④</td><td class="rt">61.2%<div class="meter"><i style="width:61.2%"></i></div></td></tr></tbody></table></div>
+<nav class="tabs" role="tablist"><button type="button" role="tab" data-tab="29" aria-selected="false">29</button><button type="button" role="tab" data-tab="21" aria-selected="false">21</button><button type="button" role="tab" data-tab="24" aria-selected="false">24</button><button type="button" role="tab" data-tab="32" aria-selected="false">32</button><button type="button" role="tab" data-tab="34" aria-selected="false">34</button><button type="button" role="tab" data-tab="quiz" aria-selected="false">퀴즈</button><button type="button" role="tab" data-tab="check" aria-selected="false">체크</button><button type="button" role="tab" data-tab="notes" aria-selected="false">노트</button></nav>
+<section class="panel" id="p29" data-tab="29">
+  <div class="kicker"><span>Question 29</span><span class="sep">/</span><span>어법</span><span class="ord">1위</span></div>
+  <h2 class="qtitle">자연은 생명을 낭비한다 — 인류도 예외는 아니었다</h2>
+  <p class="task">밑줄 친 부분 중 어법상 틀린 것</p>
+  <div class="stats">
+  <div><span class="lab">오답률</span><b class="gold">86.5%</b><div class="meter"><i style="width:86.5%"></i></div></div>
+  <div><span class="lab">정답</span><b>⑤</b></div>
+  <div><span class="lab">배점</span><b>3점</b></div>
+</div>
+  <div class="trap"><span class="lab">함정 분석</span><p>86.5%가 틀린 이유는 딱 하나입니다. ⑤의 <b>a quarter of them</b>이 너무 자연스럽게 읽히기 때문입니다. 그러나 콤마 하나로는 <b>a quarter of them failed…</b>라는 새 절을 앞 문장에 붙일 수 없습니다. 콤마 뒤에 완전한 절이 시작되면 <b>관계대명사나 접속사</b>가 반드시 있어야 하고, 여기서는 of의 목적어 자리이므로 <b>whom</b>입니다. 반대로 ②는 도치 문장이라 'will … become'이 어색해 보여 오답으로 의심하게 만드는 함정입니다.</p></div>
+  <div class="controls">
+  <button type="button" data-act="hl" aria-pressed="true">구문 하이라이트</button>
+  <button type="button" data-act="ko" aria-pressed="true">한국어 해석</button>
+</div>
+  <h3 class="sec">원문 · 직독직해 <span>Sentence by sentence</span></h3>
+  <ol class="passage"><li>
+  <p class="en">You might think of survival as a race <em class="hl">①in which</em> a hurdle has to be jumped every year.</p>
+  <p class="ko">당신은 생존을, 매년 허들을 하나씩 넘어야 하는 하나의 경주라고 생각할지도 모른다.</p>
+  <p class="note">think of A as B(A를 B로 여기다) · in which = 전치사+관계대명사 → '그 경주 안에서' · has to be jumped 수동.</p>
+</li><li>
+  <p class="en">The early hurdles were once very high, and many people fell before clearing the first few.</p>
+  <p class="ko">초기의 허들은 한때 매우 높았고, 많은 사람들이 처음 몇 개를 넘기도 전에 쓰러졌다.</p>
+  <p class="note">before + 동명사(clearing) · fall-fell-fallen.</p>
+</li><li>
+  <p class="en">Demographically, humankind was living close to a state of nature, and nature is extremely <em class="hl">wasteful of life</em>.</p>
+  <p class="ko">인구통계학적으로 인류는 '자연 상태'에 가까운 삶을 살고 있었고, 자연은 생명을 극도로 낭비한다.</p>
+  <p class="note">close to = 거의 · be wasteful of = ~을 낭비하는 · state of nature(자연 상태)는 정치철학 용어.</p>
+</li><li>
+  <p class="en"><em class="hl">From only a very small number of figs will</em> even one of many seeds <em class="hl">②become</em> a fig tree.</p>
+  <p class="ko">아주 적은 수의 무화과에서만, 많은 씨앗 가운데 단 하나라도 무화과나무가 될 것이다.</p>
+  <p class="note">only가 이끄는 부사구가 문두 → 조동사 will이 주어 앞으로 나가는 <b>강조 도치</b>. 주어는 even one of many seeds(단수), 동사는 원형 become.</p>
+</li><li>
+  <p class="en">Almost a quarter of baboons born in the wild die before they are a year old, <em class="hl">which ③is</em> fairly typical for primates.</p>
+  <p class="ko">야생에서 태어난 개코원숭이의 거의 4분의 1이 한 살이 되기 전에 죽는데, 이는 영장류에게 꽤 전형적인 일이다.</p>
+  <p class="note">born in the wild = 과거분사구가 baboons 수식 · 계속적 which는 <b>앞 절 전체</b>를 선행사로 받으므로 단수 is.</p>
+</li><li>
+  <p class="en">Infant mortality rates for humans in pre-modern agricultural societies were similar to, and sometimes higher than, <em class="hl">④those of apes</em>.</p>
+  <p class="ko">전근대 농경 사회의 인간 영아 사망률은 유인원의 (영아 사망률)과 비슷했고, 때로는 더 높았다.</p>
+  <p class="note">those = 앞의 복수명사 infant mortality rates · similar to A and higher than A의 목적어가 함께 쓰인 구조.</p>
+</li><li>
+  <p class="en">Things were little better for our hunter-gatherer ancestors, a quarter of <em class="hl">⑤them</em> failed to reach their first birthday, while another quarter didn't live long enough to reproduce just about everywhere until the nineteenth century.</p>
+  <p class="ko">우리 수렵채집 조상들의 사정도 별로 나을 게 없어서, 그들 중 4분의 1은 첫 생일을 맞지 못했고, 또 다른 4분의 1은 번식할 만큼 오래 살지 못했다 — 19세기까지 거의 모든 곳에서.</p>
+  <p class="note">little better = 거의 더 낫지 않은(little은 부사) · <b>콤마만으로 두 절을 연결할 수 없음</b> → a quarter of <b>whom</b>(관계대명사). 이것이 이 문항의 유일한 오류.</p>
+</li><li>
+  <p class="en"><em class="hl">Had it been otherwise</em>, the huge recent growth in human population would have occurred much earlier.</p>
+  <p class="ko">만약 그렇지 않았다면, 최근의 엄청난 인구 증가는 훨씬 더 일찍 일어났을 것이다.</p>
+  <p class="note">가정법 과거완료의 도치(If it had been → Had it been) · otherwise = 그렇지 않으면.</p>
+</li></ol>
+  <h3 class="sec">밑줄 판정 <span>Options</span></h3>
+  <ul class="choices"><li class="ok">
+  <div class="cn">①</div>
+  <div class="ct"><div class="txt">in which<span class="verdict">옳음</span></div><p class="why">선행사 a race에 in이 붙은 관계대명사. a race in which(=in the race) a hurdle has to be jumped — '그 경주에서 허들을 넘어야 하는' 수동 구문이 자연스럽습니다.</p></div>
+</li><li class="ok">
+  <div class="cn">②</div>
+  <div class="ct"><div class="txt">become<span class="verdict">옳음</span></div><p class="why">조동사 will 뒤이므로 동사원형. 문두 'From only …' 때문에 will이 주어 앞에 나간 도치이며, 주어 even one of many seeds에 맞춰 원형 become이 맞습니다.</p></div>
+</li><li class="ok">
+  <div class="cn">③</div>
+  <div class="ct"><div class="txt">is<span class="verdict">옳음</span></div><p class="why">계속적 which의 선행사는 '앞 절 전체(거의 1/4이 한 살 전에 죽는다)' → 단수 취급. baboons에 끌려 were를 고르면 오답.</p></div>
+</li><li class="ok">
+  <div class="cn">④</div>
+  <div class="ct"><div class="txt">those<span class="verdict">옳음</span></div><p class="why">앞에 나온 복수명사 infant mortality rates를 대신하는 지시대명사. 단수 that이면 틀립니다.</p></div>
+</li><li class="">
+  <div class="cn">⑤</div>
+  <div class="ct"><div class="txt">them<span class="verdict">틀림 → whom</span></div><p class="why">a quarter of <b>whom</b> failed… — 콤마 뒤에서 of의 목적어로 쓰여 앞 절과 이어 주는 관계대명사가 필요합니다. 대명사 them은 접속사 없이 절을 연결하지 못합니다.</p></div>
+</li></ul>
+  <h3 class="sec">어법 · 어휘 포인트 <span>Grammar &amp; Lexis</span></h3>
+  <div class="grp"><span class="glab">어법</span><ul><li>전치사 + 관계대명사: a race <b>in which</b> / the degree <b>to which</b> / the way <b>in which</b></li><li>강조 도치: <b>Only + 부사구 + 조동사 + 주어 + 동사</b> — From only a very small number of figs <b>will</b> even one of many seeds become ~</li><li>계속적 which = 앞 절 전체 → <b>단수동사</b></li><li>지시대명사 <b>those</b> = the + 복수명사(= infant mortality rates)</li><li>관계대명사 <b>whom</b>: a quarter of whom(전치사 of의 목적어) — 콤마 뒤 '대명사 + 절'은 불가</li><li>가정법 과거완료 도치: <b>Had it been otherwise</b>, … would have occurred</li></ul></div><div class="grp"><span class="glab">어휘·표현</span><ul><li>wasteful of ↔ <i>thrifty / economical</i> (낭비하는 ↔ 절약하는)</li><li>mortality(사망률) ↔ <i>survival</i>(생존) · mortality rate 사망률</li><li>little better = 거의 나을 게 없는 (little = 거의 ~않다, 부사)</li><li>typical for ↔ <i>atypical / unusual for</i></li><li>a quarter = 1/4 · reproduction 번식 · reach one's first birthday = 첫 생일을 맞다(살아남다)</li></ul></div>
+  <h3 class="sec">내신 변형 출제 예상 <span>School-test variants</span></h3>
+  <div class="vars"><div class="var"><div class="vhead"><span class="chip">서술형</span><span class="vq">Had it been otherwise, the huge recent growth in human population would have occurred much earlier.</span></div>
+<p class="va">→ <b>If it had been otherwise,</b> … 로 다시 쓰기(가정법 도치 복원). 반대로 If절을 도치로 바꾸는 문제도 그대로 나옵니다.</p></div><div class="var"><div class="vhead"><span class="chip">어법</span><span class="vq">a quarter of them failed → a quarter of ___ failed</span></div>
+<p class="va">→ <b>whom</b>. 이유까지 쓰라 하면 '콤마 뒤에 접속사 없이 완전한 절이 이어질 수 없고, of의 목적어 자리이므로 관계대명사 whom'.</p></div><div class="var"><div class="vhead"><span class="chip">어법</span><span class="vq">which is → which ___ (were / are / being)</span></div>
+<p class="va">→ <b>is</b>. 선행사가 앞 절 전체라 단수.</p></div><div class="var"><div class="vhead"><span class="chip">요약</span><span class="vq">인류의 영아 사망률은 19세기까지 ①___와 비슷하거나 더 높았고, 그렇지 않았다면 인구 증가는 ②___ 일어났을 것이다.</span></div>
+<p class="va">→ ① 유인원(apes / that of apes, infant mortality rates of apes) ② 훨씬 더 일찍(much earlier)</p></div><div class="var"><div class="vhead"><span class="chip">내용</span><span class="vq">이 글에서 '허들(hurdle)'이 가리키는 것</span></div>
+<p class="va">→ 매년 넘어야 하는 <b>생존의 관문</b>(유아기 사망 등). 비유의 지시 대상을 묻는 표현상 문제로 자주 변형됩니다.</p></div></div>
+  <h3 class="sec">시험 직전 1분 체크 <span>1-minute check</span></h3>
+  <ul class="check"><li data-key="ck-29-0"><span class="bx"></span><span class="tx">콤마 뒤에 절이 새로 시작되면 → 관계대명사/접속사 확인. 이 지문은 ⑤.</span></li><li data-key="ck-29-1"><span class="bx"></span><span class="tx">of + (대)명사 + 절 구조 → of whom / of which.</span></li><li data-key="ck-29-2"><span class="bx"></span><span class="tx">only 문두 → 조동사 도치, 동사는 <b>원형</b>.</span></li><li data-key="ck-29-3"><span class="bx"></span><span class="tx">계속적 which + 단수동사(is).</span></li><li data-key="ck-29-4"><span class="bx"></span><span class="tx">those = 앞의 복수명사(rates), that = 단수.</span></li></ul>
+</section><section class="panel" id="p21" data-tab="21">
+  <div class="kicker"><span>Question 21</span><span class="sep">/</span><span>함축 의미</span><span class="ord">2위</span></div>
+  <h2 class="qtitle">이자율은 '기다림의 값'이다</h2>
+  <p class="task">밑줄 친 a bird in the hand is worth two in the bush가 글에서 의미하는 바로 가장 적절한 것</p>
+  <div class="stats">
+  <div><span class="lab">오답률</span><b class="gold">64.9%</b><div class="meter"><i style="width:64.9%"></i></div></div>
+  <div><span class="lab">정답</span><b>⑤</b></div>
+  <div><span class="lab">배점</span><b>3점</b></div>
+</div>
+  <div class="trap"><span class="lab">함정 분석</span><p>속담을 '지금 쓰는 게 이득'이라는 소비 조언으로 확장하면 ②에 걸립니다. 글의 논지는 소비가 아니라 <b>시간이 돈의 가격을 만든다</b>는 것입니다. 이자율은 ① 상환받지 못할 위험과 ② 그 돈을 내가 지금 쓰지 못하는 기회비용의 값이고, 그래서 <b>지금 손에 있는 돈이 같은 금액의 미래 돈보다 더 값지다</b>는 뜻이 됩니다. ③ 이자율 결정 주체, ④ 신용 손상 위험은 본문에 없습니다.</p></div>
+  <div class="controls">
+  <button type="button" data-act="hl" aria-pressed="true">구문 하이라이트</button>
+  <button type="button" data-act="ko" aria-pressed="true">한국어 해석</button>
+</div>
+  <h3 class="sec">원문 · 직독직해 <span>Sentence by sentence</span></h3>
+  <ol class="passage"><li>
+  <p class="en">To see how borrowing and lending <em class="hl">changes</em> a person's worldview, consider what the rate of interest does to people's perception of time.</p>
+  <p class="ko">빌림과 빌려줌이 한 사람의 세계관을 어떻게 바꾸는지 보려면, 이자율이 사람들의 시간 인식에 무엇을 하는지 생각해 보라.</p>
+  <p class="note">borrowing and lending을 <b>하나의 개념</b>으로 묶어 단수 changes(수일치 함정) · what the rate does to = ~에 무엇을 하는지.</p>
+</li><li>
+  <p class="en">Imagine you are lending to somebody at an interest rate of 10 percent per year for five years.</p>
+  <p class="ko">당신이 누군가에게 연 10퍼센트의 이자율로 5년 동안 돈을 빌려준다고 상상해 보라.</p>
+  <p class="note">lend <b>to</b> somebody · at an interest rate of ~(이자율로) · for five years(기간).</p>
+</li><li>
+  <p class="en">This rate tells us that the money lent has a cost that reflects the risk of <em class="hl">you not being repaid</em> and the opportunity cost of not spending that money yourself.</p>
+  <p class="ko">이 이자율은 빌려준 돈에 비용이 있음을 말해 주는데, 그 비용은 당신이 상환받지 못할 위험과 그 돈을 당신이 직접 쓰지 못하는 기회비용을 반영한다.</p>
+  <p class="note">동명사 의미상 주어(you) + 부정(not) + 수동(being repaid) · the money lent = 빌려준 돈(후치 수식).</p>
+</li><li>
+  <p class="en"><em class="hl">The longer</em> the term of the loan, <em class="hl">the higher</em> the chance you won't be paid back because it is further into the future — which by definition is unknowable — and <em class="hl">the longer</em> you will have to wait before spending the money yourself.</p>
+  <p class="ko">대출 기간이 길수록 상환받지 못할 가능성이 커지고(미래로 더 멀어지기 때문에 — 미래는 정의상 알 수 없다), 그 돈을 당신이 직접 쓰기까지 기다려야 하는 시간도 길어진다.</p>
+  <p class="note">the 비교급 ~, the 비교급 구문이 <b>세 번</b> 이어짐 · it = 상환(시점) · which = the future · by definition 정의상.</p>
+</li><li>
+  <p class="en">In order to make this worthwhile for the lender, money has to have a price — a cost to the borrower and income to the lender.</p>
+  <p class="ko">빌려주는 사람에게 이것이 가치 있게 만들기 위해서는 돈에 가격이 있어야 한다 — 빌리는 사람에게는 비용, 빌려주는 사람에게는 수입.</p>
+  <p class="note">make + 목적어 + <b>형용사 보어</b>(worthwhile) · a cost <b>to</b> / income <b>to</b> 병렬.</p>
+</li><li>
+  <p class="en">This price <em class="hl">factors in</em> the value of time.</p>
+  <p class="ko">이 가격은 시간의 가치를 감안한다.</p>
+  <p class="note">factor in = ~을 계산에 넣다/감안하다(동사구). 각주로 뜻이 주어지는 단어는 어휘 문제로 변형되기 쉽습니다.</p>
+</li><li>
+  <p class="en">To put it another way, <em class="hl">a bird in the hand is worth two in the bush</em>.</p>
+  <p class="ko">달리 말하면, 손 안의 새 한 마리가 덤불 속의 두 마리만큼의 가치가 있다.</p>
+  <p class="note">To put it another way = 달리 말하면 · be worth = ~의 가치가 있다.</p>
+</li></ol>
+  <h3 class="sec">선지 분석 <span>Options</span></h3>
+  <ul class="choices"><li class="">
+  <div class="cn">①</div>
+  <div class="ct"><div class="txt">Lenders and borrowers benefit from each other.<span class="verdict">오답</span></div><p class="why">빌려주는 사람에게 이득이 되려면 돈에 가격이 있어야 한다는 내용은 맞지만, 밑줄 문장 자체의 의미(시간에 따른 가치 차이)가 아닙니다.</p></div>
+</li><li class="">
+  <div class="cn">②</div>
+  <div class="ct"><div class="txt">Spending money now is wiser than keeping it for later.<span class="verdict">오답</span></div><p class="why">가장 많이 걸리는 함정. 글은 '지금 소비하라'고 권하지 않습니다. 미래의 돈은 <b>기다림과 위험</b> 때문에 가치가 할인된다는 원리 설명입니다.</p></div>
+</li><li class="">
+  <div class="cn">③</div>
+  <div class="ct"><div class="txt">The lender decides the interest rate for the borrower.<span class="verdict">오답</span></div><p class="why">이자율을 누가 정하는지는 본문에 없습니다.</p></div>
+</li><li class="">
+  <div class="cn">④</div>
+  <div class="ct"><div class="txt">Borrowing money involves the risk of damaging one's credit.<span class="verdict">오답</span></div><p class="why">신용 훼손 위험은 언급되지 않습니다. 나오는 위험은 '빌려준 돈을 돌려받지 못할 위험'입니다.</p></div>
+</li><li class="ok">
+  <div class="cn">⑤</div>
+  <div class="ct"><div class="txt">Money you have now is more valuable than the same amount later.<span class="verdict">정답</span></div><p class="why">지금 손에 쥔 돈(현재 가치)이 같은 금액의 미래 돈보다 더 가치 있다 — 이자율은 그 차이를 가격으로 나타낸 것입니다.</p></div>
+</li></ul>
+  <h3 class="sec">어법 · 어휘 포인트 <span>Grammar &amp; Lexis</span></h3>
+  <div class="grp"><span class="glab">어법</span><ul><li>borrowing and lending <b>changes</b> — 두 동명사가 하나의 활동 개념 → 단수동사</li><li>the risk of <b>you not being repaid</b> — 동명사 의미상 주어 + 부정 + 수동태</li><li><b>The 비교급 ~, the 비교급</b> 3연속: the longer the term / the higher the chance / the longer you will have to wait</li><li>make this <b>worthwhile</b> for the lender — 5형식 형용사 보어</li><li>관계대명사 which = the future (by definition is unknowable)</li><li>a cost <b>to</b> the borrower and income <b>to</b> the lender — 전치사 병렬</li></ul></div><div class="grp"><span class="glab">어휘·표현</span><ul><li>opportunity cost 기회비용 · perception 인식 · worldview 세계관</li><li>worthwhile ↔ <i>worthless</i> · unknowable ↔ <i>predictable</i></li><li>lender 빌려주는 사람 ↔ borrower 빌리는 사람</li><li>factor in = 감안하다 · put it another way = 달리 말하면</li></ul></div>
+  <h3 class="sec">내신 변형 출제 예상 <span>School-test variants</span></h3>
+  <div class="vars"><div class="var"><div class="vhead"><span class="chip">함축</span><span class="vq">a bird in the hand is worth two in the bush</span></div>
+<p class="va">→ <b>지금 가진 돈이 같은 금액의 나중 돈보다 더 가치 있다</b>(현재 가치 > 미래 가치). 우리 속담 '손에 든 새가 낫다'와 같은 구조.</p></div><div class="var"><div class="vhead"><span class="chip">서술형</span><span class="vq">이자율이 반영하는 두 가지를 우리말로 쓰시오.</span></div>
+<p class="va">→ ① 빌려준 돈을 <b>돌려받지 못할 위험</b> ② 그 돈을 <b>내가 직접 쓰지 못하는 기회비용</b>.</p></div><div class="var"><div class="vhead"><span class="chip">서술형</span><span class="vq">The longer the term of the loan, ___ .</span></div>
+<p class="va">→ the higher the chance you won't be paid back (and the longer you will have to wait before spending the money yourself)</p></div><div class="var"><div class="vhead"><span class="chip">어법</span><span class="vq">how borrowing and lending ___ a person's worldview (change / changes)</span></div>
+<p class="va">→ <b>changes</b>. 주어를 하나의 개념으로 보아 단수.</p></div><div class="var"><div class="vhead"><span class="chip">요약</span><span class="vq">이자율은 돈의 가격이며, 이 가격은 ___ 의 가치를 반영한다.</span></div>
+<p class="va">→ <b>시간</b>(the value of time)</p></div></div>
+  <h3 class="sec">시험 직전 1분 체크 <span>1-minute check</span></h3>
+  <ul class="check"><li data-key="ck-21-0"><span class="bx"></span><span class="tx">밑줄 문장은 문장 <b>하나</b>의 의미 — 글 전체 주제로 확장하지 않기(② 함정).</span></li><li data-key="ck-21-1"><span class="bx"></span><span class="tx">속담은 앞 문장 'This price factors in the value of time'의 다른 표현.</span></li><li data-key="ck-21-2"><span class="bx"></span><span class="tx">수일치: borrowing and lending <b>changes</b>.</span></li><li data-key="ck-21-3"><span class="bx"></span><span class="tx">동명사 의미상 주어 + 수동: you <b>not being repaid</b>.</span></li><li data-key="ck-21-4"><span class="bx"></span><span class="tx">the 비교급 3연타 구조를 한 문장으로 묶어 읽기.</span></li></ul>
+</section><section class="panel" id="p24" data-tab="24">
+  <div class="kicker"><span>Question 24</span><span class="sep">/</span><span>제목</span><span class="ord">3위</span></div>
+  <h2 class="qtitle">아리스토텔레스의 윤리학도 시대와 계층에 갇혀 있다</h2>
+  <p class="task">다음 글의 제목으로 가장 적절한 것</p>
+  <div class="stats">
+  <div><span class="lab">오답률</span><b class="gold">63.5%</b><div class="meter"><i style="width:63.5%"></i></div></div>
+  <div><span class="lab">정답</span><b>①</b></div>
+  <div><span class="lab">유형</span><b>제목</b></div>
+</div>
+  <div class="trap"><span class="lab">함정 분석</span><p>글의 태도가 <b>비판적</b>이라는 점을 놓치면 ③에 걸립니다. '철학자가 인생의 가장 좋은 것을 누릴 가치가 있다'는 문장은 글쓴이가 동조하는 주장이 아니라 <b>묘하게 자기 이익적인(self-serving)</b> 주장으로 소개됩니다. ②는 underprivileged(소외된)로 반대 방향, ⑤는 '행동 없는 사유'라는 말이 본문에 없습니다. 핵심은 마지막 문장 <b>'시대와 계층의 지표' + '깊이 결함이 있다'</b>입니다.</p></div>
+  <div class="controls">
+  <button type="button" data-act="hl" aria-pressed="true">구문 하이라이트</button>
+  <button type="button" data-act="ko" aria-pressed="true">한국어 해석</button>
+</div>
+  <h3 class="sec">원문 · 직독직해 <span>Sentence by sentence</span></h3>
+  <ol class="passage"><li>
+  <p class="en"><em class="hl">Consistent though he may be</em>, some of Aristotle's ideas meet us today as strange.</p>
+  <p class="ko">그가 일관되기는 하지만, 아리스토텔레스의 사상 중 일부는 오늘날 우리에게 낯설게 다가온다.</p>
+  <p class="note">양보 도치: 형용사(Consistent) + though + 주어 + 동사 · meet us as strange = 우리에게 낯설게 다가오다.</p>
+</li><li>
+  <p class="en">He had no difficulty justifying slavery, for example, and in his era, philosophers enjoyed positions of high privilege and influence.</p>
+  <p class="ko">예를 들어 그는 노예제를 정당화하는 데 어려움이 없었고, 그의 시대에 철학자들은 높은 특권과 영향력의 지위를 누렸다.</p>
+  <p class="note">have no difficulty (in) ~ing · positions of high privilege.</p>
+</li><li>
+  <p class="en">Because of their practice of contemplation for the highest human good, philosophers were considered worthy to have all the best things in life.</p>
+  <p class="ko">최고의 인간 선을 위한 사유(관조) 수행 덕분에, 철학자들은 인생의 가장 좋은 것들을 모두 누릴 가치가 있다고 여겨졌다.</p>
+  <p class="note">be considered worthy to do = ~할 가치가 있다고 여겨지다 · contemplation 각주(사유).</p>
+</li><li>
+  <p class="en">Somehow that assertion seems oddly <em class="hl">self-serving</em>.</p>
+  <p class="ko">어쩐지 그 주장은 묘하게 자기 이익을 위한 것처럼 보인다.</p>
+  <p class="note">Somehow = 어쩐지 · oddly = 묘하게 · self-serving 자기 이익적인 → 글쓴이의 <b>비판</b> 신호.</p>
+</li><li>
+  <p class="en"><em class="hl">It serves us to remember</em> that every great thinker is of her own time and speaks to a particular audience, and certainly Aristotle is no exception.</p>
+  <p class="ko">모든 위대한 사상가는 자기 시대의 사람이며 특정한 청중에게 말한다는 것을 기억하는 것이 우리에게 도움이 된다. 그리고 분명히 아리스토텔레스도 예외가 아니다.</p>
+  <p class="note">It serves us to ~ = ~하는 것이 우리에게 유익하다 · be of one's own time = 자기 시대의 사람이다 · is no exception 예외가 아니다.</p>
+</li><li>
+  <p class="en">Human flourishing as he understood it probably would not be nearly as inclusive as we would want it to be today.</p>
+  <p class="ko">그가 이해한 인간의 번영은 아마 오늘날 우리가 바라는 만큼 포괄적이지 못할 것이다.</p>
+  <p class="note">as he understood it = 그가 이해한 대로 · not nearly as ~ as = ~만큼 결코 …하지 않다 · inclusive 포괄적인.</p>
+</li><li>
+  <p class="en">How he understood right and good is best taken to be an indicator of how the privileged elite of ancient Greek society tended to understand right and good.</p>
+  <p class="ko">그가 옳음과 선을 어떻게 이해했는지는 고대 그리스 사회의 특권 엘리트가 옳음과 선을 어떻게 이해하는 경향이 있었는지를 보여 주는 지표로 보는 것이 가장 좋다.</p>
+  <p class="note">How절이 주어 · be taken to be = ~로 여겨지다 · tended to understand ~하는 경향이 있었다.</p>
+</li><li>
+  <p class="en">As a result, <em class="hl">for all it does well</em>, it is also deeply flawed.</p>
+  <p class="ko">결과적으로, 그것이 잘하는 모든 것에도 불구하고, 그것은 또한 깊이 결함이 있다.</p>
+  <p class="note">for all = ~에도 불구하고(양보) · it = 아리스토텔레스의 윤리학 · flawed 결함이 있는.</p>
+</li></ol>
+  <h3 class="sec">선지 분석 <span>Options</span></h3>
+  <ul class="choices"><li class="ok">
+  <div class="cn">①</div>
+  <div class="ct"><div class="txt">Aristotle's Ethics Trapped in His Time and Class<span class="verdict">정답</span></div><p class="why">시대(own time)와 계층(privileged elite)에 갇힌 윤리학 — 마지막 두 문장의 요지와 정확히 일치합니다.</p></div>
+</li><li class="">
+  <div class="cn">②</div>
+  <div class="ct"><div class="txt">Aristotle's Highest Good for the Underprivileged<span class="verdict">오답</span></div><p class="why">underprivileged(소외 계층)는 반대입니다. 그는 특권층의 시각을 대변했습니다.</p></div>
+</li><li class="">
+  <div class="cn">③</div>
+  <div class="ct"><div class="txt">Why Philosophers Deserve the Best Things in Life<span class="verdict">오답</span></div><p class="why">본문이 <b>비판적으로</b> 소개한 주장(self-serving)을 그대로 제목으로 삼은 함정.</p></div>
+</li><li class="">
+  <div class="cn">④</div>
+  <div class="ct"><div class="txt">Aristotle's Lonely Struggle to Build an Inclusive Society<span class="verdict">오답</span></div><p class="why">lonely struggle도 inclusive society도 본문에 없습니다.</p></div>
+</li><li class="">
+  <div class="cn">⑤</div>
+  <div class="ct"><div class="txt">Limits of Greek Philosophers: Thoughts Without Actions<span class="verdict">오답</span></div><p class="why">'사유는 있는데 행동이 없다'는 내용은 나오지 않습니다(contemplation은 사유 수행).</p></div>
+</li></ul>
+  <h3 class="sec">어법 · 어휘 포인트 <span>Grammar &amp; Lexis</span></h3>
+  <div class="grp"><span class="glab">어법</span><ul><li>양보 도치 <b>Consistent though he may be</b> = Though he may be consistent (although는 이 도치 불가)</li><li>have no difficulty <b>(in) justifying</b> — 전치사 생략 + 동명사</li><li>be considered <b>worthy to have</b> — consider A (to be) B의 수동</li><li>be <b>of</b> her own time — of + 명사 = 형용사적 역할</li><li><b>It serves us to remember</b> that ~ — 가주어 it</li><li>not nearly as inclusive <b>as</b> we would want it to be — 비교급 부정 + nearly 강조</li><li>is best <b>taken to be</b> an indicator — take A to be B 수동</li><li><b>for all</b> it does well = ~에도 불구하고 (양보의 전치사구)</li></ul></div><div class="grp"><span class="glab">어휘·표현</span><ul><li>self-serving 자기 이익적인 · assertion 주장 · flourishing 번영</li><li>inclusive 포괄적인 ↔ <i>exclusive</i> · privileged 특권의 ↔ <i>underprivileged</i></li><li>flawed 결함이 있는 ↔ <i>flawless</i> · deeply 크게, 깊이</li><li>indicator 지표 · elite 엘리트 · no exception 예외 없음</li></ul></div>
+  <h3 class="sec">내신 변형 출제 예상 <span>School-test variants</span></h3>
+  <div class="vars"><div class="var"><div class="vhead"><span class="chip">제목</span><span class="vq">제목 ①을 고른 근거 두 가지</span></div>
+<p class="va">→ ① 모든 사상가는 <b>자기 시대</b>와 특정 청중에게 말한다(Aristotle is no exception) ② 그의 옳음·선은 <b>특권 엘리트</b>의 이해를 반영한다.</p></div><div class="var"><div class="vhead"><span class="chip">서술형</span><span class="vq">for all it does well의 의미를 우리말로.</span></div>
+<p class="va">→ <b>그것이 잘하는 모든 것에도 불구하고</b>. for all = 양보(~에도 불구하고).</p></div><div class="var"><div class="vhead"><span class="chip">어법</span><span class="vq">Consistent ___ he may be (though / although / as)</span></div>
+<p class="va">→ <b>though</b>. 형용사가 문두에 나가는 양보 도치에서는 though(또는 as)만 가능하며, as를 쓰면 반드시 '형용사 + as + 주어 + 동사'.</p></div><div class="var"><div class="vhead"><span class="chip">어휘</span><span class="vq">self-serving의 문맥적 의미</span></div>
+<p class="va">→ <b>자기(철학자 집단)에게 유리하게 꾸며진</b>. 글쓴이의 비판적 태도를 드러내는 단어이므로 밑줄 어휘 문제 1순위.</p></div><div class="var"><div class="vhead"><span class="chip">내용</span><span class="vq">아리스토텔레스가 어려움 없이 정당화한 것</span></div>
+<p class="va">→ <b>노예제(slavery)</b>. 짧은 내용 일치로 자주 출제됩니다.</p></div></div>
+  <h3 class="sec">시험 직전 1분 체크 <span>1-minute check</span></h3>
+  <ul class="check"><li data-key="ck-24-0"><span class="bx"></span><span class="tx">글쓴이의 태도는 <b>비판</b> — 본문에서 소개된 주장을 제목으로 고르지 않기(③).</span></li><li data-key="ck-24-1"><span class="bx"></span><span class="tx">마지막 문장 for all ~ = 양보. '결함이 있다'가 결론.</span></li><li data-key="ck-24-2"><span class="bx"></span><span class="tx">'시대(own time) + 계층(privileged elite)' 두 축이 제목 ①의 근거.</span></li><li data-key="ck-24-3"><span class="bx"></span><span class="tx">양보 도치: 형용사 + though/as + 주어 + 동사(although 불가).</span></li><li data-key="ck-24-4"><span class="bx"></span><span class="tx">not nearly as ~ as = ~만큼 결코 …하지 않다.</span></li></ul>
+</section><section class="panel" id="p32" data-tab="32">
+  <div class="kicker"><span>Question 32</span><span class="sep">/</span><span>빈칸 추론</span><span class="ord">4위</span></div>
+  <h2 class="qtitle">법정은 광장의 압력에서 떨어져 있어야 한다</h2>
+  <p class="task">빈칸에 들어갈 말로 가장 적절한 것 (In a democratic state of law, the appropriate place to judge and make justice is the court and in a way that is ___)</p>
+  <div class="stats">
+  <div><span class="lab">오답률</span><b class="gold">62.6%</b><div class="meter"><i style="width:62.6%"></i></div></div>
+  <div><span class="lab">정답</span><b>①</b></div>
+  <div><span class="lab">배점</span><b>3점</b></div>
+</div>
+  <div class="trap"><span class="lab">함정 분석</span><p>⑤ aligned with public expectations(대중의 기대에 부합하는)가 가장 위험합니다. 글에 '대중(popular)'이라는 단어가 반복되어 자연스럽게 연결되는 것처럼 보이지만, 글의 논지는 SNS 여론 압력이 사법을 해친다는 것이므로 정반대입니다. ③ responsive to social change, ④ open to political negotiation은 '정치화된(politicized)'이라는 단어에 끌린 함정입니다. 정답은 Justice must not be done in the public square와 같은 방향, 즉 <b>대중 압력에 면역된</b> 방식입니다.</p></div>
+  <div class="controls">
+  <button type="button" data-act="hl" aria-pressed="true">구문 하이라이트</button>
+  <button type="button" data-act="ko" aria-pressed="true">한국어 해석</button>
+</div>
+  <h3 class="sec">원문 · 직독직해 <span>Sentence by sentence</span></h3>
+  <ol class="passage"><li>
+  <p class="en">If we understand mass culture as a weakening factor of the cultural ties that unite people to their traditions, mass culture weakens the intermediary institutions in society (e.g. the family or the school), <em class="hl">diminishing their role and overlapping these institutions</em>.</p>
+  <p class="ko">만약 우리가 대중문화를 사람들을 전통에 결속시키는 문화적 유대를 약화시키는 요인으로 이해한다면, 대중문화는 사회의 중개 제도(예: 가족, 학교)를 약화시켜 그 역할을 줄이고 이 제도들과 겹쳐진다.</p>
+  <p class="note">분사구문 <b>능동</b>(주어 mass culture가 역할을 줄이는 주체) · intermediary 각주(매개하는) · overlapping 겹쳐지다.</p>
+</li><li>
+  <p class="en">For example, courts are traditional social institutions and important for the normal and harmonious functioning of collective life.</p>
+  <p class="ko">예를 들어 법원은 전통적인 사회 제도이며 집단적 삶의 정상적이고 조화로운 기능에 중요하다.</p>
+  <p class="note">be important <b>for</b> ~ · harmonious 조화로운.</p>
+</li><li>
+  <p class="en">However, when people turn to social networks to put pressure on judicial decisions in certain mediated and politicized processes, this practice is popularized and becomes a habitual form of culture, <em class="hl">which is harmful</em>.</p>
+  <p class="ko">그러나 사람들이 특정한 매개되고 정치화된 과정에서 사법적 결정에 압력을 가하려 소셜 네트워크로 향할 때, 이런 관행은 대중화되어 습관적 문화 형태가 되는데, 이는 해롭다.</p>
+  <p class="note">turn to = ~에 의지하다/향하다 · put pressure <b>on</b> · 계속적 which = 앞 절 내용(관행이 문화가 됨) · habitual 습관적인.</p>
+</li><li>
+  <p class="en">Justice must not be done in the public square, <em class="hl">which today is converted into a virtual dimension</em>, the social networks.</p>
+  <p class="ko">정의는 광장에서 행해져서는 안 되는데, 그 광장은 오늘날 소셜 네트워크라는 가상의 차원으로 바뀌었다.</p>
+  <p class="note">which = the public square · is converted <b>into</b> · the social networks는 a virtual dimension의 동격.</p>
+</li><li>
+  <p class="en">In a democratic state of law, the appropriate place to judge and make justice is the court and in a way that is <em class="hl">immune to popular pressure</em>.</p>
+  <p class="ko">법치 민주주의 국가에서 판단하고 정의를 실현하는 적절한 장소는 법원이며, 그 방식은 대중의 압력에 흔들리지 않는 것이어야 한다.</p>
+  <p class="note">주어 the appropriate place(단수) → is · to judge and (to) make 병렬 · be immune <b>to</b> = ~에 면역인, 영향받지 않는.</p>
+</li></ol>
+  <h3 class="sec">선지 분석 <span>Options</span></h3>
+  <ul class="choices"><li class="ok">
+  <div class="cn">①</div>
+  <div class="ct"><div class="txt">immune to popular pressure<span class="verdict">정답</span></div><p class="why">대중의 압력에 면역된 — '광장(SNS)에서 정의를 행하지 말라'는 앞 문장과 정확히 같은 방향입니다.</p></div>
+</li><li class="">
+  <div class="cn">②</div>
+  <div class="ct"><div class="txt">supportive for the minority<span class="verdict">오답</span></div><p class="why">언급 없는 내용이며, 전치사도 supportive <b>of</b>가 맞습니다.</p></div>
+</li><li class="">
+  <div class="cn">③</div>
+  <div class="ct"><div class="txt">responsive to social change<span class="verdict">오답</span></div><p class="why">사회 변화에 민감한 — 여론 압력에 따르는 쪽이라 논지와 반대입니다.</p></div>
+</li><li class="">
+  <div class="cn">④</div>
+  <div class="ct"><div class="txt">open to political negotiation<span class="verdict">오답</span></div><p class="why">정치화된 과정을 비판하는 글에서 '정치적 협상에 열려 있는'은 정반대입니다.</p></div>
+</li><li class="">
+  <div class="cn">⑤</div>
+  <div class="ct"><div class="txt">aligned with public expectations<span class="verdict">오답</span></div><p class="why">가장 위험한 함정. popular라는 단어에 끌리면 고르게 되지만, 대중 기대에 부합하는 것이 바로 글이 비판하는 태도입니다.</p></div>
+</li></ul>
+  <h3 class="sec">어법 · 어휘 포인트 <span>Grammar &amp; Lexis</span></h3>
+  <div class="grp"><span class="glab">어법</span><ul><li><b>, diminishing ~ and overlapping ~</b> — 능동 분사구문 병렬(주어 mass culture)</li><li>that unite people <b>to</b> their traditions — 주격 관계대명사 + unite A to B</li><li>to put pressure <b>on</b> judicial decisions — 목적을 나타내는 to부정사</li><li>계속적 which는 <b>that으로 바꿀 수 없음</b>(, that is harmful ☓)</li><li>is converted <b>into</b> — 수동태 + 전치사</li><li>the appropriate place … <b>is</b> the court — 주어가 단수 place이므로 is</li><li><b>immune to</b> — to는 전치사(뒤에 명사)</li></ul></div><div class="grp"><span class="glab">어휘·표현</span><ul><li>intermediary 중개하는, 매개하는 · harmonious 조화로운 · collective 집단적인</li><li>habitual 습관적인 ↔ <i>occasional</i> · popularized 대중화된</li><li>immune to ~에 면역인 ↔ <i>vulnerable to / susceptible to</i></li><li>judicial 사법의 · politicized 정치화된 · the public square 광장(여론의 장)</li></ul></div>
+  <h3 class="sec">내신 변형 출제 예상 <span>School-test variants</span></h3>
+  <div class="vars"><div class="var"><div class="vhead"><span class="chip">빈칸</span><span class="vq">in a way that is ___</span></div>
+<p class="va">→ <b>immune to popular pressure</b>. 빈칸 문제는 앞 문장(Justice must not be done in the public square)의 <b>반복 표현</b>을 찾는 것이 원칙.</p></div><div class="var"><div class="vhead"><span class="chip">서술형</span><span class="vq">법원이 정의를 실현해야 하는 장소와 방식을 한 문장으로.</span></div>
+<p class="va">→ Justice should be done <b>in the court, in a way that is free from(immune to) popular pressure</b>.</p></div><div class="var"><div class="vhead"><span class="chip">내용</span><span class="vq">대중문화가 약화시키는 것 두 가지</span></div>
+<p class="va">→ ① 사람들과 <b>전통을 잇는 문화적 유대</b> ② 가족·학교 같은 사회의 <b>중개 제도</b>.</p></div><div class="var"><div class="vhead"><span class="chip">어법</span><span class="vq">mass culture weakens the intermediary institutions, ___ their role (diminished / diminishing)</span></div>
+<p class="va">→ <b>diminishing</b>. 주어 mass culture가 역할을 줄이는 주체이므로 능동.</p></div><div class="var"><div class="vhead"><span class="chip">어휘</span><span class="vq">immune to의 반의어로 본문 흐름과 반대되는 표현</span></div>
+<p class="va">→ <b>vulnerable to / open to / responsive to</b>(대중 압력에 흔들리는).</p></div></div>
+  <h3 class="sec">시험 직전 1분 체크 <span>1-minute check</span></h3>
+  <ul class="check"><li data-key="ck-32-0"><span class="bx"></span><span class="tx">빈칸 앞뒤에 반복되는 표현 찾기 — 3문장과 5문장이 같은 말(public square ↔ popular pressure).</span></li><li data-key="ck-32-1"><span class="bx"></span><span class="tx">popular가 나온다고 ⑤를 고르지 않기: 글은 대중 압력을 <b>비판</b>.</span></li><li data-key="ck-32-2"><span class="bx"></span><span class="tx">정의는 '광장'이 아니라 <b>법원</b>에서 — 장소와 방식을 함께 제시.</span></li><li data-key="ck-32-3"><span class="bx"></span><span class="tx">분사구문은 주어와의 관계로 능동/수동 결정(diminishing).</span></li><li data-key="ck-32-4"><span class="bx"></span><span class="tx">계속적 which → that 교체 불가.</span></li></ul>
+</section><section class="panel" id="p34" data-tab="34">
+  <div class="kicker"><span>Question 34</span><span class="sep">/</span><span>빈칸 추론</span><span class="ord">5위</span></div>
+  <h2 class="qtitle">연결이 촘촘할수록 작은 실패는 순식간에 번진다</h2>
+  <p class="task">빈칸에 들어갈 말로 가장 적절한 것 (Information technology creates new vulnerabilities because ___)</p>
+  <div class="stats">
+  <div><span class="lab">오답률</span><b class="gold">61.2%</b><div class="meter"><i style="width:61.2%"></i></div></div>
+  <div><span class="lab">정답</span><b>④</b></div>
+  <div><span class="lab">배점</span><b>3점</b></div>
+</div>
+  <div class="trap"><span class="lab">함정 분석</span><p>빈칸 문장 바로 앞 문장이 정답의 근거입니다. <b>This interdependence is a breeding ground for complex failure</b> + 인용문 '서로 부딪히면 다음 일을 예측하기가 훨씬 어려워진다' → 연결성이 작은 실패의 영향을 <b>즉시 퍼뜨린다</b>는 ④. ⑤는 computing cost가 <b>증가</b>한다고 뒤집었고(본문은 decreased), ③은 digitalization ↔ information gap으로 왜곡했습니다.</p></div>
+  <div class="controls">
+  <button type="button" data-act="hl" aria-pressed="true">구문 하이라이트</button>
+  <button type="button" data-act="ko" aria-pressed="true">한국어 해석</button>
+</div>
+  <h3 class="sec">원문 · 직독직해 <span>Sentence by sentence</span></h3>
+  <ol class="passage"><li>
+  <p class="en">Social media has altered business, politics, and friendships, <em class="hl">making going viral a household term</em>.</p>
+  <p class="ko">소셜 미디어는 비즈니스, 정치, 우정을 바꾸어, '입소문이 퍼지다(going viral)'를 누구나 아는 말로 만들었다.</p>
+  <p class="note">make + 목적어(going viral: 동명사구) + 목적격보어(a household term) 5형식 · household term 누구나 아는 말.</p>
+</li><li>
+  <p class="en">The global financial industry links every bank and countless households in every country, <em class="hl">making us vulnerable to</em> human error taking place on the other side of the world.</p>
+  <p class="ko">세계 금융 산업은 모든 국가의 모든 은행과 수많은 가정을 연결하여, 우리를 지구 반대편에서 일어나는 인간의 실수에 취약하게 만든다.</p>
+  <p class="note">be vulnerable <b>to</b> · taking place = human error를 수식하는 현재분사구.</p>
+</li><li>
+  <p class="en">As Columbia University strategy professor Rita McGrath explains, years ago most of our institutions were separate and thereby <em class="hl">buffered from</em> the effects of errors outside their walls.</p>
+  <p class="ko">컬럼비아 대학 전략 교수 리타 맥그래스가 설명하듯이, 몇 년 전만 해도 우리 제도의 대부분은 분리되어 있어서 그 벽 밖의 오류의 영향으로부터 완충되었다.</p>
+  <p class="note">be buffered <b>from</b> = ~로부터 완충되다 · thereby 그리하여.</p>
+</li><li>
+  <p class="en"><em class="hl">That is no longer the case.</em></p>
+  <p class="ko">이제는 더 이상 그렇지 않다.</p>
+  <p class="note">문장 삽입 1순위 표현. '과거(separate) ↔ 현재(interconnected)'의 전환점.</p>
+</li><li>
+  <p class="en">The digitization of massive amounts of information has continued to grow enormously as the cost of computing power has decreased.</p>
+  <p class="ko">막대한 양의 정보의 디지털화는 컴퓨팅 파워의 비용이 감소함에 따라 엄청나게 계속 성장해 왔다.</p>
+  <p class="note">as = ~함에 따라 · <b>has decreased</b>(비용은 감소) — ⑤의 반대 근거.</p>
+</li><li>
+  <p class="en">The development of smart systems <em class="hl">that communicate autonomously</em> gave rise to an infinite variety of potential breakdowns.</p>
+  <p class="ko">자율적으로 통신하는 스마트 시스템의 발전은 무한히 다양한 잠재적 고장을 낳았다.</p>
+  <p class="note">give rise to = ~을 야기하다 · that절은 smart systems 수식.</p>
+</li><li>
+  <p class="en"><em class="hl">This interdependence is a breeding ground for</em> complex failure.</p>
+  <p class="ko">이 상호의존성은 복잡한 실패의 온상이다.</p>
+  <p class="note">a breeding ground for = ~의 온상 · interdependence 상호의존성 = interconnectedness.</p>
+</li><li>
+  <p class="en">As Rita puts it, when 'things that <em class="hl">used to be kept separate</em> bump up against each other, it becomes far more difficult to predict what's going to happen next.'</p>
+  <p class="ko">리타가 말하듯이, '분리되어 유지되던 것들이 서로 부딪히면, 다음에 무슨 일이 일어날지 예측하는 것이 훨씬 더 어려워진다.'</p>
+  <p class="note">used to be kept separate = used to + 수동부정사 · bump up against 서로 부딪히다 · far = 비교급 강조.</p>
+</li><li>
+  <p class="en">Information technology creates new vulnerabilities because <em class="hl">interconnectedness instantly spreads the impact of small failures</em>.</p>
+  <p class="ko">정보 기술이 새로운 취약점을 만드는 이유는, 상호 연결성이 작은 실패의 영향을 즉시 퍼뜨리기 때문이다.</p>
+  <p class="note">빈칸 문장 — 바로 앞의 interdependence/예측 불가능성과 같은 말로 마무리.</p>
+</li></ol>
+  <h3 class="sec">선지 분석 <span>Options</span></h3>
+  <ul class="choices"><li class="">
+  <div class="cn">①</div>
+  <div class="ct"><div class="txt">complex issues involving smart systems are oversimplified<span class="verdict">오답</span></div><p class="why">스마트 시스템이 문제를 단순화한다는 내용은 없습니다.</p></div>
+</li><li class="">
+  <div class="cn">②</div>
+  <div class="ct"><div class="txt">vast amounts of online information destroy social hierarchy<span class="verdict">오답</span></div><p class="why">사회 위계(hierarchy)는 언급되지 않습니다.</p></div>
+</li><li class="">
+  <div class="cn">③</div>
+  <div class="ct"><div class="txt">digitization widens the information gap between institutions<span class="verdict">오답</span></div><p class="why">정보 격차라는 말이 없습니다. 글의 초점은 '연결'과 '전염'입니다.</p></div>
+</li><li class="ok">
+  <div class="cn">④</div>
+  <div class="ct"><div class="txt">interconnectedness instantly spreads the impact of small failures<span class="verdict">정답</span></div><p class="why">interdependence → 연결성, a breeding ground for complex failure → 작은 실패가 즉시 번짐. 본문 표현의 바꿔 쓰기입니다.</p></div>
+</li><li class="">
+  <div class="cn">⑤</div>
+  <div class="ct"><div class="txt">digital networks fall like dominoes due to increasing computing costs<span class="verdict">오답</span></div><p class="why">computing cost는 본문에서 <b>감소</b>(has decreased)했습니다. 인과가 뒤집힌 함정.</p></div>
+</li></ul>
+  <h3 class="sec">어법 · 어휘 포인트 <span>Grammar &amp; Lexis</span></h3>
+  <div class="grp"><span class="glab">어법</span><ul><li>make + 목적어 + 목적격보어: making <b>going viral</b> a household term (to go viral ☓)</li><li>be vulnerable <b>to</b> / be buffered <b>from</b> — 전치사 짝</li><li>As ~ explains / As Rita puts it — 인용 도입</li><li><b>has continued to grow</b> enormously <b>as</b> the cost has decreased — as = ~함에 따라</li><li>give rise <b>to</b> · a breeding ground <b>for</b></li><li><b>used to be kept</b> separate — used to + be + p.p.</li><li><b>it</b> becomes far more difficult <b>to predict</b> ~ — 가주어/진주어, far = 비교급 강조</li></ul></div><div class="grp"><span class="glab">어휘·표현</span><ul><li>go viral 입소문이 퍼지다 · household term 누구나 아는 말</li><li>vulnerable to ↔ <i>immune to</i> · separate ↔ <i>interconnected</i></li><li>breakdown 고장 · breeding ground 온상 · interdependence = interconnectedness</li><li>digitization 디지털화 · computing power 컴퓨팅 파워</li></ul></div>
+  <h3 class="sec">내신 변형 출제 예상 <span>School-test variants</span></h3>
+  <div class="vars"><div class="var"><div class="vhead"><span class="chip">빈칸</span><span class="vq">Information technology creates new vulnerabilities because ___</span></div>
+<p class="va">→ <b>interconnectedness instantly spreads the impact of small failures</b>. 근거는 앞 문장의 interdependence + breeding ground.</p></div><div class="var"><div class="vhead"><span class="chip">서술형</span><span class="vq">과거의 제도가 오류의 영향에서 안전했던 이유</span></div>
+<p class="va">→ 제도들이 서로 <b>분리(separate)</b>되어 있어 <b>벽 밖의 오류로부터 완충(buffered)</b>되었기 때문.</p></div><div class="var"><div class="vhead"><span class="chip">서술형</span><span class="vq">리타 맥그래스 인용문의 요지를 우리말로.</span></div>
+<p class="va">→ 분리되어 있던 것들이 서로 부딪히면 <b>다음에 일어날 일을 예측하기가 훨씬 어려워진다</b>.</p></div><div class="var"><div class="vhead"><span class="chip">어법</span><span class="vq">making ___ viral a household term (go / to go / going)</span></div>
+<p class="va">→ <b>going</b>. make의 목적어 자리이므로 동명사(전치사 없이 동명사구가 목적어).</p></div><div class="var"><div class="vhead"><span class="chip">문장삽입</span><span class="vq">That is no longer the case.</span></div>
+<p class="va">→ '과거 separate → 현재 연결'이 바뀌는 지점, 즉 마지막 과거 서술 문장 바로 뒤.</p></div></div>
+  <h3 class="sec">시험 직전 1분 체크 <span>1-minute check</span></h3>
+  <ul class="check"><li data-key="ck-34-0"><span class="bx"></span><span class="tx">빈칸 근거는 <b>바로 앞 1~2문장</b>: interdependence / breeding ground / 예측 불가.</span></li><li data-key="ck-34-1"><span class="bx"></span><span class="tx">숫자·방향 뒤집기 함정: computing cost는 <b>감소</b>(⑤ 오답).</span></li><li data-key="ck-34-2"><span class="bx"></span><span class="tx">본문에 없는 개념(hierarchy, information gap)은 오답(②③).</span></li><li data-key="ck-34-3"><span class="bx"></span><span class="tx">make + 동명사(going viral) 구문.</span></li><li data-key="ck-34-4"><span class="bx"></span><span class="tx">used to be kept separate — used to 뒤 be + p.p.</span></li></ul>
+</section>
+<section class="panel" id="pquiz" data-tab="quiz">
+  <div class="kicker"><span>Practice</span><span class="sep">/</span><span>내신 변형 대비</span><span class="ord">20문항</span></div>
+  <h2 class="qtitle">어법 · 어휘 · 내용, 스무 문항</h2>
+  <p class="task">눌러서 바로 채점 · 해설이 함께 열립니다. 틀린 문항은 해당 번호 탭에서 원문을 다시 확인하세요.</p>
+  <div class="qzbar"><span class="score">SCORE <b id="score">0</b> / 20</span><button type="button" id="reset">다시 풀기</button></div>
+<div class="qz"><div class="qzcard" data-qi="0">
+  <div class="qzmeta"><span class="n">Q01</span><span>29번</span><span>어법</span></div>
+  <p class="qzq">Things were little better for our hunter-gatherer ancestors, a quarter of ___ failed to reach their first birthday.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="1"><span class="on">A</span>them</button><button type="button" data-i="1" data-a="1"><span class="on">B</span>whom</button><button type="button" data-i="2" data-a="1"><span class="on">C</span>which</button><button type="button" data-i="3" data-a="1"><span class="on">D</span>who</button></div>
+  <div class="qzexp"><span class="lab">해설</span>콤마 하나로 'a quarter of them failed ~'라는 완전한 절을 앞 문장에 붙일 수 없습니다. of의 목적어 자리에서 절을 이어 주는 관계대명사 whom이 필요합니다. (정답률이 가장 낮은 지점)</div>
+</div><div class="qzcard" data-qi="1">
+  <div class="qzmeta"><span class="n">Q02</span><span>29번</span><span>어법</span></div>
+  <p class="qzq">Almost a quarter of baboons die before they are a year old, which ___ fairly typical for primates.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>is</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>are</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>were</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>being</button></div>
+  <div class="qzexp"><span class="lab">해설</span>계속적 which의 선행사는 '앞 절 전체 내용'이므로 단수 취급합니다. baboons에 끌려 are/were를 고르는 것이 대표 오답.</div>
+</div><div class="qzcard" data-qi="2">
+  <div class="qzmeta"><span class="n">Q03</span><span>29번</span><span>어법</span></div>
+  <p class="qzq">From only a very small number of figs ___ even one of many seeds become a fig tree.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>will</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>does</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>is</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>has</button></div>
+  <div class="qzexp"><span class="lab">해설</span>'only + 부사구'가 문두에 오면 조동사가 주어 앞으로 도치됩니다. 뒤에 동사원형 become이 있으므로 조동사 will이 맞습니다.</div>
+</div><div class="qzcard" data-qi="3">
+  <div class="qzmeta"><span class="n">Q04</span><span>29번</span><span>어휘</span></div>
+  <p class="qzq">nature is extremely ___ of life — 빈칸에 들어갈 말로 알맞은 것은?</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>wasteful</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>mindful</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>careful</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>hopeful</button></div>
+  <div class="qzexp"><span class="lab">해설</span>be wasteful of ~ = ~을 낭비하는. 뒤에서 무화과 씨앗과 개코원숭이의 높은 사망률로 '자연의 낭비'를 예시합니다.</div>
+</div><div class="qzcard" data-qi="4">
+  <div class="qzmeta"><span class="n">Q05</span><span>21번</span><span>함축</span></div>
+  <p class="qzq">a bird in the hand is worth two in the bush가 글에서 의미하는 바로 가장 적절한 것은?</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>지금 가진 돈이 같은 금액의 나중 돈보다 더 가치 있다.</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>지금 돈을 쓰는 것이 나중을 위해 모으는 것보다 현명하다.</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>빌려주는 사람과 빌리는 사람은 서로 이득을 본다.</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>이자율은 빌려주는 사람이 정한다.</button></div>
+  <div class="qzexp"><span class="lab">해설</span>이자율은 '기다림(위험 + 기회비용)의 값' → 현재 가치 > 미래 가치. '지금 소비하라'는 권유(2번)로 확장하면 함정입니다.</div>
+</div><div class="qzcard" data-qi="5">
+  <div class="qzmeta"><span class="n">Q06</span><span>21번</span><span>어법</span></div>
+  <p class="qzq">To see how borrowing and lending ___ a person's worldview, consider what the rate of interest does to people's perception of time.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="1"><span class="on">A</span>change</button><button type="button" data-i="1" data-a="1"><span class="on">B</span>changes</button><button type="button" data-i="2" data-a="1"><span class="on">C</span>changed</button><button type="button" data-i="3" data-a="1"><span class="on">D</span>is changing</button></div>
+  <div class="qzexp"><span class="lab">해설</span>borrowing and lending은 하나의 활동 개념으로 묶여 단수 취급 → changes. 수일치 함정 1순위.</div>
+</div><div class="qzcard" data-qi="6">
+  <div class="qzmeta"><span class="n">Q07</span><span>21번</span><span>어법</span></div>
+  <p class="qzq">the risk of you ___ repaid</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>not being</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>not to be</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>not be</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>being not</button></div>
+  <div class="qzexp"><span class="lab">해설</span>전치사 of 뒤 동명사 + 의미상 주어(you) + 부정(not) + 수동(being repaid) 순서. 'you not being repaid'.</div>
+</div><div class="qzcard" data-qi="7">
+  <div class="qzmeta"><span class="n">Q08</span><span>21번</span><span>어휘</span></div>
+  <p class="qzq">이 글에서 opportunity cost의 의미로 가장 가까운 것은?</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>그 돈을 직접 쓰지 못해 포기한 이득</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>돈을 빌려주며 생기는 세금</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>상환받지 못할 위험의 크기</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>이자율이 오르며 생기는 이익</button></div>
+  <div class="qzexp"><span class="lab">해설</span>기회비용 = 그 돈을 지금 자신이 쓰지 못함으로써 포기하는 것. 위험(risk)과 함께 이자율을 구성하는 두 요소입니다.</div>
+</div><div class="qzcard" data-qi="8">
+  <div class="qzmeta"><span class="n">Q09</span><span>24번</span><span>제목</span></div>
+  <p class="qzq">이 글의 제목으로 가장 적절한 것은?</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>Aristotle's Ethics Trapped in His Time and Class</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>Aristotle's Highest Good for the Underprivileged</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>Why Philosophers Deserve the Best Things in Life</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>Limits of Greek Philosophers: Thoughts Without Actions</button></div>
+  <div class="qzexp"><span class="lab">해설</span>'모든 사상가는 자기 시대의 사람(Aristotle is no exception)' + '특권 엘리트의 이해를 반영' → 시대와 계층에 갇힌 윤리학.</div>
+</div><div class="qzcard" data-qi="9">
+  <div class="qzmeta"><span class="n">Q10</span><span>24번</span><span>어법</span></div>
+  <p class="qzq">___ he may be, some of Aristotle's ideas meet us today as strange.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>Consistent though</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>Consistent although</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>Though consistent may</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>Although consistent is</button></div>
+  <div class="qzexp"><span class="lab">해설</span>형용사 + though + 주어 + 동사 순서의 양보 도치. although로는 이 도치를 만들 수 없고, as를 쓰려면 'Consistent as he may be'.</div>
+</div><div class="qzcard" data-qi="10">
+  <div class="qzmeta"><span class="n">Q11</span><span>24번</span><span>어휘</span></div>
+  <p class="qzq">for all it does well, it is also deeply flawed — for all의 의미는?</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>~에도 불구하고</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>~때문에</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>~에 대해서 모두</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>~하는 한</button></div>
+  <div class="qzexp"><span class="lab">해설</span>for all + 명사/절 = 양보(~에도 불구하고). '잘하는 모든 것에도 불구하고 깊이 결함이 있다'가 마지막 결론입니다.</div>
+</div><div class="qzcard" data-qi="11">
+  <div class="qzmeta"><span class="n">Q12</span><span>24번</span><span>내용</span></div>
+  <p class="qzq">아리스토텔레스가 어려움 없이 정당화했다고 언급된 것은?</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>노예제</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>민주정</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>여성의 참정권</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>상업 활동</button></div>
+  <div class="qzexp"><span class="lab">해설</span>He had no difficulty justifying slavery, for example. 글쓴이가 그를 비판하는 근거로 든 첫 사례입니다.</div>
+</div><div class="qzcard" data-qi="12">
+  <div class="qzmeta"><span class="n">Q13</span><span>32번</span><span>빈칸</span></div>
+  <p class="qzq">In a democratic state of law, the appropriate place to judge and make justice is the court and in a way that is ___.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>immune to popular pressure</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>aligned with public expectations</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>open to political negotiation</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>responsive to social change</button></div>
+  <div class="qzexp"><span class="lab">해설</span>앞 문장 'Justice must not be done in the public square(=SNS)'와 같은 방향 → 대중 압력에 면역된. popular라는 단어에 끌린 2번이 최대 함정.</div>
+</div><div class="qzcard" data-qi="13">
+  <div class="qzmeta"><span class="n">Q14</span><span>32번</span><span>어법</span></div>
+  <p class="qzq">mass culture weakens the intermediary institutions, ___ their role and overlapping these institutions.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>diminishing</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>diminished</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>to diminish</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>being diminished</button></div>
+  <div class="qzexp"><span class="lab">해설</span>분사구문의 주어는 mass culture로, 역할을 줄이는 주체이므로 능동 diminishing. and overlapping과 병렬입니다.</div>
+</div><div class="qzcard" data-qi="14">
+  <div class="qzmeta"><span class="n">Q15</span><span>32번</span><span>어법</span></div>
+  <p class="qzq">the appropriate place to judge and make justice ___ the court.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>is</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>are</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>were</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>be</button></div>
+  <div class="qzexp"><span class="lab">해설</span>주어는 the appropriate place(단수) → is. to judge and (to) make는 place를 꾸미는 부정사입니다.</div>
+</div><div class="qzcard" data-qi="15">
+  <div class="qzmeta"><span class="n">Q16</span><span>34번</span><span>빈칸</span></div>
+  <p class="qzq">Information technology creates new vulnerabilities because ___.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>interconnectedness instantly spreads the impact of small failures</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>digital networks fall like dominoes due to increasing computing costs</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>digitization widens the information gap between institutions</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>complex issues involving smart systems are oversimplified</button></div>
+  <div class="qzexp"><span class="lab">해설</span>앞 문장 This interdependence is a breeding ground for complex failure + '예측이 어려워진다'의 바꿔 쓰기. computing cost는 본문에서 감소(2번 오답).</div>
+</div><div class="qzcard" data-qi="16">
+  <div class="qzmeta"><span class="n">Q17</span><span>34번</span><span>어법</span></div>
+  <p class="qzq">years ago most of our institutions were separate and thereby ___ the effects of errors outside their walls.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>buffered from</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>buffered to</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>buffer with</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>buffering for</button></div>
+  <div class="qzexp"><span class="lab">해설</span>be buffered from ~ = ~로부터 완충되다. 과거에는 분리되어 있어 외부 오류의 영향을 덜 받았다는 뜻입니다.</div>
+</div><div class="qzcard" data-qi="17">
+  <div class="qzmeta"><span class="n">Q18</span><span>34번</span><span>어법</span></div>
+  <p class="qzq">things that ___ separate bump up against each other</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>used to be kept</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>used to keeping</button><button type="button" data-i="2" data-a="0"><span class="on">C</span>used to keep</button><button type="button" data-i="3" data-a="0"><span class="on">D</span>are used to keep</button></div>
+  <div class="qzexp"><span class="lab">해설</span>used to + 동사원형(~하곤 했다)에 수동이 결합 → used to be kept. things가 '분리되어 유지되는' 대상이므로 수동.</div>
+</div><div class="qzcard" data-qi="18">
+  <div class="qzmeta"><span class="n">Q19</span><span>종합번</span><span>O/X</span></div>
+  <p class="qzq">29번 글에서 '허들(hurdle)'은 매년 넘어야 하는 위기나 관문을 비유한 것이다.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="0"><span class="on">A</span>O</button><button type="button" data-i="1" data-a="0"><span class="on">B</span>X</button></div>
+  <div class="qzexp"><span class="lab">해설</span>O. Someone might think of survival as a race in which a hurdle has to be jumped every year — 생존을 매년 허들을 넘는 경주에 비유했습니다.</div>
+</div><div class="qzcard" data-qi="19">
+  <div class="qzmeta"><span class="n">Q20</span><span>종합번</span><span>O/X</span></div>
+  <p class="qzq">21번 글에 따르면 이자율이 높을수록 빌리는 사람에게 유리하다.</p>
+  <div class="qzopts"><button type="button" data-i="0" data-a="1"><span class="on">A</span>O</button><button type="button" data-i="1" data-a="1"><span class="on">B</span>X</button></div>
+  <div class="qzexp"><span class="lab">해설</span>X. 이자율은 빌리는 사람에게 <b>비용</b>, 빌려주는 사람에게 <b>수입</b>입니다. 기다림과 위험이 클수록 가격(이자율)이 높아집니다.</div>
+</div></div>
+</section>
+<section class="panel" id="pcheck" data-tab="check">
+  <div class="kicker"><span>Speed check</span><span class="sep">/</span><span>시험 직전</span><span class="ord">11:50 영어Ⅱ</span></div>
+  <h2 class="qtitle">1분 스피드 체크</h2>
+  <p class="task">체크 상태는 이 기기에 저장됩니다. 시험장에 들어가기 전 마지막 1분.</p>
+  <div class="qzmeta" style="margin-top:20px"><span class="n">29</span></div><ul class="check"><li data-key="sk-0"><span class="bx"></span><span class="tx">콤마 뒤에 절이 새로 시작되면 관계대명사/접속사부터 확인 (a quarter of whom)</span></li></ul><ul class="check"><li data-key="sk-1"><span class="bx"></span><span class="tx">only 부사구 문두 → 조동사 도치 + 동사원형 (will … become)</span></li></ul><ul class="check"><li data-key="sk-2"><span class="bx"></span><span class="tx">계속적 which = 앞 절 전체 → 단수동사 is</span></li></ul><ul class="check"><li data-key="sk-3"><span class="bx"></span><span class="tx">those = the + 복수명사(infant mortality rates)</span></li></ul><ul class="check"><li data-key="sk-4"><span class="bx"></span><span class="tx">Had it been otherwise = If it had been otherwise (가정법 도치)</span></li></ul><div class="qzmeta" style="margin-top:20px"><span class="n">21</span></div><ul class="check"><li data-key="sk-5"><span class="bx"></span><span class="tx">밑줄 속담은 '현재 가치 > 미래 가치' — 소비 권유로 확장 금지</span></li></ul><ul class="check"><li data-key="sk-6"><span class="bx"></span><span class="tx">borrowing and lending changes — 단수 수일치</span></li></ul><ul class="check"><li data-key="sk-7"><span class="bx"></span><span class="tx">you not being repaid — 의미상 주어 + 부정 + 수동 순서</span></li></ul><div class="qzmeta" style="margin-top:20px"><span class="n">24</span></div><ul class="check"><li data-key="sk-8"><span class="bx"></span><span class="tx">글쓴이 태도는 비판 — 본문이 소개한 주장(③)을 제목으로 고르지 않기</span></li></ul><ul class="check"><li data-key="sk-9"><span class="bx"></span><span class="tx">for all it does well = ~에도 불구하고</span></li></ul><ul class="check"><li data-key="sk-10"><span class="bx"></span><span class="tx">양보 도치: 형용사 + though + 주어 + 동사 (although 불가)</span></li></ul><div class="qzmeta" style="margin-top:20px"><span class="n">32</span></div><ul class="check"><li data-key="sk-11"><span class="bx"></span><span class="tx">정의는 광장(SNS)이 아니라 법원 — 장소 + 방식 모두 제시</span></li></ul><ul class="check"><li data-key="sk-12"><span class="bx"></span><span class="tx">immune to popular pressure ↔ aligned with public expectations(함정)</span></li></ul><ul class="check"><li data-key="sk-13"><span class="bx"></span><span class="tx">the appropriate place … is the court — 주어 단수</span></li></ul><div class="qzmeta" style="margin-top:20px"><span class="n">34</span></div><ul class="check"><li data-key="sk-14"><span class="bx"></span><span class="tx">빈칸 근거는 바로 앞 문장(interdependence / breeding ground)</span></li></ul><ul class="check"><li data-key="sk-15"><span class="bx"></span><span class="tx">computing cost는 감소(has decreased) — 증가로 뒤집은 선지 금지</span></li></ul><ul class="check"><li data-key="sk-16"><span class="bx"></span><span class="tx">make going viral a household term — make + 동명사</span></li></ul><div class="qzmeta" style="margin-top:20px"><span class="n">공통</span></div><ul class="check"><li data-key="sk-17"><span class="bx"></span><span class="tx">선택지의 '방향(찬성/반대)'을 먼저 판단하고, 본문에 없는 개념어(hierarchy, gap 등)는 즉시 제외</span></li></ul>
+</section>
+<section class="panel" id="pnotes" data-tab="notes">
+  <div class="kicker"><span>Lecture notes</span><span class="sep">/</span><span>강의 노트 이미지</span><span class="ord">5/5</span></div>
+  <h2 class="qtitle">한 장으로 보는 다섯 문항</h2>
+  <p class="task">이미지를 탭하면 크게 볼 수 있습니다.</p>
+  <div class="noteimg"><figure><img src="notes/note-29.jpg" alt="29번 강의 노트" loading="lazy"><figcaption>29번 강의 노트</figcaption></figure><figure><img src="notes/note-21.jpg" alt="21번 강의 노트" loading="lazy"><figcaption>21번 강의 노트</figcaption></figure><figure><img src="notes/note-24.jpg" alt="24번 강의 노트" loading="lazy"><figcaption>24번 강의 노트</figcaption></figure><figure><img src="notes/note-32.jpg" alt="32번 강의 노트" loading="lazy"><figcaption>32번 강의 노트</figcaption></figure><figure><img src="notes/note-34.jpg" alt="34번 강의 노트" loading="lazy"><figcaption>34번 강의 노트</figcaption></figure></div>
+</section>
+<footer>
+<b>원문</b> 2026학년도 10월 고2 전국연합학력평가 영어 영역 29 · 21 · 24 · 32 · 34번 (사용자 제공 시험지 사진 대조)<br>
+<b>오답률: EBSi 채점 41,970건 기준(2026-10-30 08:00 집계)</b><br>
+<b>FOLIO 2026</b> · 정리 Pickle · 2026.12.08
+</footer>
+</div>
+<button class="themebtn" id="themebtn" type="button" aria-label="테마 전환">◐</button>
+<script>
+(function(){
+  var K='folio-eng-top5-theme';
+  var h=document.documentElement;
+  try{var t=localStorage.getItem(K); if(t) h.setAttribute('data-theme',t);}catch(e){}
+  var b=document.getElementById('themebtn');
+  function paint(){ b.textContent = h.getAttribute('data-theme')==='light' ? '◑' : '◐'; }
+  b.addEventListener('click',function(){
+    var n = h.getAttribute('data-theme')==='light' ? 'dark' : 'light';
+    h.setAttribute('data-theme',n); try{localStorage.setItem(K,n);}catch(e){} paint();
+  });
+  paint();
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  function show(id){
+    tabs.forEach(function(b){b.setAttribute('aria-selected', b.dataset.tab===id?'true':'false');});
+    panels.forEach(function(p){p.classList.toggle('on', p.dataset.tab===id);});
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab);});});
+  var start=(location.hash||'').replace('#','')||'29';
+  show(document.getElementById('p'+start)?start:'29');
+
+  // highlight / translation toggles
+  document.querySelectorAll('.controls button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var panel=btn.closest('.panel');
+      var on = btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed', on?'false':'true');
+      var cls = btn.dataset.act==='hl' ? 'no-hl' : 'no-ko';
+      panel.classList.toggle(cls, on);
+      var key='view-'+btn.dataset.act+'-'+panel.dataset.tab;
+      try{sessionStorage.setItem(key, on?'0':'1');}catch(e){}
+    });
+  });
+
+  // quiz
+  var score=0, answered={};
+  var sEl=document.getElementById('score');
+  document.querySelectorAll('.qzcard').forEach(function(card){
+    var qi=card.dataset.qi;
+    card.querySelectorAll('.qzopts button').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(answered[qi]) return;
+        answered[qi]=1;
+        var correct = Number(b.dataset.i)===Number(b.dataset.a);
+        card.querySelectorAll('.qzopts button').forEach(function(x){
+          if(Number(x.dataset.i)===Number(x.dataset.a)) x.classList.add('right');
+        });
+        if(!correct) b.classList.add('wrong'); else score++;
+        sEl.textContent=score;
+        card.querySelector('.qzexp').classList.add('show');
+        try{localStorage.setItem('qz-'+qi, correct?'1':'0');}catch(e){}
+      });
+    });
+  });
+  var rb=document.getElementById('reset');
+  if(rb) rb.addEventListener('click',function(){
+    score=0; answered={}; sEl.textContent='0';
+    document.querySelectorAll('.qzcard').forEach(function(card){
+      card.querySelectorAll('.qzopts button').forEach(function(x){x.classList.remove('right','wrong');});
+      card.querySelector('.qzexp').classList.remove('show');
+    });
+    try{localStorage.removeItem('qz-progress');}catch(e){}
+  });
+
+  // checklist persistence
+  function key(li){return 'ck|'+li.dataset.key;}
+  document.querySelectorAll('ul.check li').forEach(function(li){
+    var v=null; try{v=localStorage.getItem(key(li));}catch(e){}
+    if(v==='1') li.classList.add('done');
+    li.addEventListener('click',function(){
+      li.classList.toggle('done');
+      try{localStorage.setItem(key(li), li.classList.contains('done')?'1':'0');}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
