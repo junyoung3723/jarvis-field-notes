@@ -23,6 +23,23 @@
 - 사진은 문단 흐름이 끝나는 지점마다 1~2장, 캡션은 한 줄
 
 ## 3. 원고 파일
+
+### 5가지 버전 (하나를 골라 발행 · 2026-12-08 추가)
+같은 하루를 다섯 가지 결로 쓴 원고입니다. 모두 **가운데 정렬·이모티콘 없음·마침표 최소·사진 25장·영상 9편 전부 배치** 조건을 같게 지켰습니다.
+
+| 버전 | 파일 | 본문 | 분량 | 성격 |
+|---|---|---|---|---|
+| 기본 | [01_기본.txt](versions/01_%EA%B8%B0%EB%B3%B8.txt) · [.html](versions/01_%EA%B8%B0%EB%B3%B8.html) | 10,596자 | 약 19분 | 시간순 전체 기록, 경기·현장·드론 균형 |
+| 간결 | [02_간결.txt](versions/02_%EA%B0%84%EA%B2%B0.txt) [.html](versions/02_%EA%B0%84%EA%B2%B0.html) | 7,814자 | 약 14분 | 군더더기 없이 시간과 사실만, 직설 간결체 |
+| 일기 | [03_일기.txt](versions/03_%EC%9D%BC%EA%B8%B0.txt) · [.html](versions/03_%EC%9D%BC%EA%B8%B0.html) | 7,709자 | 약 14분 | 내가 움직인 하루 일과, 1인칭 |
+| 감상 | [04_감상.txt](versions/04_%EA%B0%90%EC%83%81.txt) · [.html](versions/04_%EA%B0%90%EC%83%81.html) | 7,629자 | 약 14분 | 경기 밖의 공기와 사람, 에세이 |
+| 드론 중심 | [05_드론중심.txt](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.txt) · [.html](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.html) | 7,678자 | 약 14분 | 시간대별 비행 기록, 촬영자 시점 |
+
+- **비교 화면**: [preview.html](preview.html) — 상단 탭(기본 / 간결 / 일기 / 감상 / 드론 중심)으로 전환하며 글자 수·분량·전문·사진 배치를 바로 비교
+- **묶음 내려받기**: [futsal_1128_5versions_manuscripts.zip](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/futsal_1128_5versions_manuscripts.zip) (10개 파일)
+- 분량은 1분 550자 기준입니다. 다섯 버전 모두 7,500자 이상으로, 10~20분 분량입니다
+
+### 원본 원고(1편)
 - [00_블로그_원고_복사용.html](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/00_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9B%90%EA%B3%A0_%EB%B3%B5%EC%82%AC%EC%9A%A9.html) — 가운데 정렬·구분선·인용구 서식 포함. 브라우저에서 열고 "본문 전체 복사" 후 네이버 스마트에디터에 붙여넣기
 - [00_블로그_원고_텍스트.txt](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/00_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9B%90%EA%B3%A0_%ED%85%8D%EC%8A%A4%ED%8A%B8.txt) — `[사진 추가: ...]`, `[동영상 추가: ...]`로 삽입 위치가 표시된 작업용 원고 (본문 7,878자)
 - 릴리즈에도 같은 파일이 `futsal_blog_manuscript.html` / `futsal_blog_manuscript.txt` 이름으로 있습니다 (GitHub이 한글 자산명을 점으로 바꾸기 때문)
