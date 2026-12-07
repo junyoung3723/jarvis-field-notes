@@ -30,10 +30,10 @@
 | 버전 | 파일 | 본문 | 분량 | 성격 |
 |---|---|---|---|---|
 | 기본 | [01_기본.txt](versions/01_%EA%B8%B0%EB%B3%B8.txt) · [.html](versions/01_%EA%B8%B0%EB%B3%B8.html) | 10,597자 | 약 19분 | 시간순 전체 기록, 경기·현장·드론 균형 |
-| 간결 | [02_간결.txt](versions/02_%EA%B0%84%EA%B2%B0.txt) [.html](versions/02_%EA%B0%84%EA%B2%B0.html) | 7,814자 | 약 14분 | 군더더기 없이 시간과 사실만, 직설 간결체 |
+| 간결 | [02_간결.txt](versions/02_%EA%B0%84%EA%B2%B0.txt) [.html](versions/02_%EA%B0%84%EA%B2%B0.html) | 7,833자 | 약 14분 | 군더더기 없이 시간과 사실만, 직설 간결체 |
 | 일기 | [03_일기.txt](versions/03_%EC%9D%BC%EA%B8%B0.txt) · [.html](versions/03_%EC%9D%BC%EA%B8%B0.html) | 7,709자 | 약 14분 | 내가 움직인 하루 일과, 1인칭 |
 | 감상 | [04_감상.txt](versions/04_%EA%B0%90%EC%83%81.txt) · [.html](versions/04_%EA%B0%90%EC%83%81.html) | 7,629자 | 약 14분 | 경기 밖의 공기와 사람, 에세이 |
-| 드론 중심 | [05_드론중심.txt](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.txt) · [.html](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.html) | 7,677자 | 약 14분 | 시간대별 비행 기록, 촬영자 시점 |
+| 드론 중심 | [05_드론중심.txt](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.txt) · [.html](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.html) | 7,745자 | 약 14분 | 시간대별 비행 기록, 촬영자 시점 |
 
 - **비교 화면**: [preview.html](preview.html) — 상단 탭(기본 / 간결 / 일기 / 감상 / 드론 중심)으로 전환하며 글자 수·분량·전문·사진 배치를 바로 비교
 - **묶음 내려받기**: [futsal_1128_5versions_manuscripts.zip](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/futsal_1128_5versions_manuscripts.zip) (10개 파일)
