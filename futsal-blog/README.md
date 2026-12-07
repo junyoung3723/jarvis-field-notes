@@ -33,7 +33,7 @@
 | 간결 | [02_간결.txt](versions/02_%EA%B0%84%EA%B2%B0.txt) · [.html](versions/02_%EA%B0%84%EA%B2%B0.html) | 7,536자 | 약 14분 | 7 | 3 | 짧은 호흡으로 사실과 장면만 · 담백한 관찰 |
 | 일기 | [03_일기.txt](versions/03_%EC%9D%BC%EA%B8%B0.txt) · [.html](versions/03_%EC%9D%BC%EA%B8%B0.html) | 7,544자 | 약 14분 | 7 | 3 | 도우미의 눈으로 적은 하루 · 1인칭 일기 |
 | 감상 | [04_감상.txt](versions/04_%EA%B0%90%EC%83%81.txt) · [.html](versions/04_%EA%B0%90%EC%83%81.html) | 7,777자 | 약 14분 | 8 | 3 | 반원 아래의 공기와 사람 · 에세이 |
-| 드론 중심 | [05_드론중심.txt](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.txt) · [.html](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.html) | 7,513자 | 약 14분 | 10 | 1 | 열여섯 번의 이륙 기록 · 촬영자 시점 |
+| 드론 중심 | [05_드론중심.txt](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.txt) · [.html](versions/05_%EB%93%9C%EB%A1%A0%EC%A4%91%EC%8B%AC.html) | 7,509자 | 약 14분 | 10 | 1 | 열여섯 번의 이륙 기록 · 촬영자 시점 |
 
 - **비교 화면**: [preview.html](preview.html) — 상단 탭(기본 / 간결 / 일기 / 감상 / 드론 중심)으로 전환하며 본문·사진 배치·글자 수를 바로 비교
 - **묶음 내려받기**: [futsal_1128_5versions_manuscripts.zip](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/futsal_1128_5versions_manuscripts.zip) (txt 5 + html 5 = 10개 파일)
