@@ -850,7 +850,7 @@
     return '<div class="wrap">' +
       '<div class="dhead"><h1>오늘의 암기 카드</h1><div class="dmeta"><span class="tag acc">교과서 p.94~129 · 2026-12-08 새벽 정리</span><span class="tag">정치 2교시 · 영어Ⅱ 3교시</span></div></div>' +
       '<div class="ctabs">' + chips + "</div>" +
-      (tab === "hand" ? '<div class="chidebar"><span class="small muted">손글씨 원본과 정리본을 같이 봅니다.</span><span class="grow"></span>' +
+      (tab === "hand" ? '<div class="chidebar"><span class="small muted">정리본만 봅니다 — 교과서·손글씨 촬영 원본은 이 공개 페이지에 올리지 않았습니다.</span><span class="grow"></span>' +
         '<button class="btn sm" type="button" id="btnHide">' + (state.chide ? "답 보이기" : "답 가리기") + "</button></div>" : "") +
       body + footnoteHTML() + "</div>";
   }
