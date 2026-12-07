@@ -17,14 +17,15 @@
 
 분석 요약
 - 한 줄에 한 호흡씩 끊어 쓰고, 연과 연 사이는 빈 줄로 띄움 (한 문단 3~6행)
-- 문장 끝 마침표를 거의 쓰지 않고, 쉼표도 최소. 강조는 줄바꿈과 여백으로
-- 소제목은 짧은 명사형, 인용구는 시상(時相)을 담은 4행 내외
+- 문장 끝 마침표를 거의 쓰지 않고 쉼표도 최소. 강조는 줄바꿈과 여백으로
+- 소제목은 짧은 명사형, 인용구는 4행 내외
 - 마무리는 `날짜 / 장소 / 조용히 ~하며` 형태의 짧은 종결
-- 사진은 한 문단 흐름이 끝나는 지점마다 1~2장, 캡션은 한 줄
+- 사진은 문단 흐름이 끝나는 지점마다 1~2장, 캡션은 한 줄
 
 ## 3. 원고 파일
 - [00_블로그_원고_복사용.html](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/00_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9B%90%EA%B3%A0_%EB%B3%B5%EC%82%AC%EC%9A%A9.html) — 가운데 정렬·구분선·인용구 서식 포함. 브라우저에서 열고 "본문 전체 복사" 후 네이버 스마트에디터에 붙여넣기
-- [00_블로그_원고_텍스트.txt](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/00_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9B%90%EA%B3%A0_%ED%85%8D%EC%8A%A4%ED%8A%B8.txt) — 사진·동영상 삽입 위치가 `[사진 추가: ...]`, `[동영상 추가: ...]`로 표시된 작업용 원고 (본문 7,878자)
+- [00_블로그_원고_텍스트.txt](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/00_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9B%90%EA%B3%A0_%ED%85%8D%EC%8A%A4%ED%8A%B8.txt) — `[사진 추가: ...]`, `[동영상 추가: ...]`로 삽입 위치가 표시된 작업용 원고 (본문 7,878자)
+- 릴리즈에도 같은 파일이 `futsal_blog_manuscript.html` / `futsal_blog_manuscript.txt` 이름으로 있습니다 (GitHub이 한글 자산명을 점으로 바꾸기 때문)
 - [photos_list.txt](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/photos_list.txt) · [videos_list.txt](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/videos_list.txt)
 
 ## 4. 사진 25장 (원본 화질, 중복 없음)
@@ -54,20 +55,38 @@
 - 24. [24_마무리_선수단_단체사진.jpg](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/photos/24_%EB%A7%88%EB%AC%B4%EB%A6%AC_%EC%84%A0%EC%88%98%EB%8B%A8_%EB%8B%A8%EC%B2%B4%EC%82%AC%EC%A7%84.jpg) — 16:00 무렵 / 선수단과 운영진 단체 기념 사진
 - 25. [25_대회_종료_후_철수.jpg](https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/futsal-blog/photos/25_%EB%8C%80%ED%9A%8C_%EC%A2%85%EB%A3%8C_%ED%9B%84_%EC%B2%A0%EC%88%98.jpg) — 16:20 무렵 / 대회 종료 후 철수 작업
 
-한꺼번에 받기: `futsal_1128_photos_original.zip` — https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/futsal_1128_photos_original.zip
+한꺼번에 받기: [futsal_1128_photos_original.zip](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/futsal_1128_photos_original.zip) (25장, 11.6MB)
 
-## 5. 동영상 9편 (원본 MP4 무편집)
-- 01. [DJI_20261128104431_0597_D.MP4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104431_0597_D.MP4) — 10:44 / 첫 이륙, 하프돔 전체 전경과 예선 초반 / 101.6MB
-- 02. [DJI_20261128104824_0605_D.MP4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104824_0605_D.MP4) — 10:48 / A B C 세 코트 동시 진행 항공 영상 / 105.6MB
-- 03. [DJI_20261128113547_0597_D_1.mp4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128113547_0597_D_1.mp4) — 11:35 / 오전 예선 후반부 드론 클립 / 18.0MB
-- 04. [20261128_115744.mp4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/20261128_115744.mp4) — 11:57 / 지상에서 찍은 현장 영상 / 26.7MB
-- 05. [DJI_20261128131236_0607_D.MP4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128131236_0607_D.MP4) — 13:12 / 점심 이후, 오후 재개 직전 구장 전경 / 91.9MB
-- 06. [DJI_20261128131744_0620_D_1.mp4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128131744_0620_D_1.mp4) — 13:17 / 본선을 앞두고 천막 앞에 모인 선수들 / 6.9MB
-- 07. [DJI_20261128144312_0639_D_1.mp4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128144312_0639_D_1.mp4) — 14:43 / 오후 경기장 전경, 두 코트와 천막 / 54.3MB
-- 08. [DJI_20261128153607_0647_D_1.mp4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128153607_0647_D_1.mp4) — 15:36 / 시상식 대기, 하루의 마무리를 담은 마지막 드론 비행 / 9.5MB
-- 09. [DJI_20261128153839_0654_D_1.mp4](https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128153839_0654_D_1.mp4) — 15:38 / 시상식 직전 천막 앞 현장 / 23.8MB
+## 5. 동영상 9편 (원본 MP4, 재인코딩 없음)
+| # | 파일 | 촬영 | 용량 | 길이 | 배포 | md5 |
+|---|---|---|---|---|---|---|
+| 01 | `DJI_20261128104431_0597_D.MP4` | 10:44 | 101.6MB | 14.6초 | 분할 3개 | `f1bc861b37c2da5c247e7b298cd19f11` |
+| 02 | `DJI_20261128104824_0605_D.MP4` | 10:48 | 105.6MB | 15.2초 | 분할 3개 | `8a98889dc21d663c33fdc22e4079c4af` |
+| 03 | `DJI_20261128113547_0597_D_1.mp4` | 11:35 | 18.0MB | 6.4초 | 단일 | `112f68f4040c38acb950967b2b3577fe` |
+| 04 | `20261128_115744.mp4` | 11:57 | 26.7MB | 2.3초 | 단일 | `d94b54ed7a5d660bb9884c280d7ed971` |
+| 05 | `DJI_20261128131236_0607_D.MP4` | 13:12 | 91.9MB | 17.0초 | 분할 3개 | `09073905943f03e18835a51ba101759b` |
+| 06 | `DJI_20261128131744_0620_D_1.mp4` | 13:17 | 6.9MB | 3.2초 | 단일 | `a51ee767fc8a512e809fa9f76a8214bc` |
+| 07 | `DJI_20261128144312_0639_D_1.mp4` | 14:43 | 54.3MB | 15.2초 | 단일 | `84dd64f63935797834eda441886f2e0e` |
+| 08 | `DJI_20261128153607_0647_D_1.mp4` | 15:36 | 9.5MB | 4.5초 | 단일 | `0ede72851570e054e0af67aca6d16102` |
+| 09 | `DJI_20261128153839_0654_D_1.mp4` | 15:38 | 23.8MB | 11.3초 | 단일 | `f7d9f22f0e78241c0ad6bdca280d2ca7` |
 
-## 6. 본문 삽입 순서
+### 대용량 3편은 40MB 단위로 나누어 올렸습니다
+이 환경의 업로드 경로가 한 번에 64MB를 넘기면 413으로 거부해,
+96MB·107MB·111MB 원본 3편만 40MB씩 3조각으로 나누어 올렸습니다.
+조각을 이어 붙이면 원본과 **바이트 단위로 같습니다** (아래 md5로 확인).
+
+```
+cat DJI_20261128104431_0597_D.MP4.part0* > DJI_20261128104431_0597_D.MP4   # md5 f1bc861b37c2da5c247e7b298cd19f11
+cat DJI_20261128104824_0605_D.MP4.part0* > DJI_20261128104824_0605_D.MP4   # md5 8a98889dc21d663c33fdc22e4079c4af
+cat DJI_20261128131236_0607_D.MP4.part0* > DJI_20261128131236_0607_D.MP4   # md5 09073905943f03e18835a51ba101759b
+```
+
+조각 파일 주소
+- `https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104431_0597_D.MP4.part01` · `...part02` · `...part03`
+- `https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104824_0605_D.MP4.part01` · `...part02` · `...part03`
+- `https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128131236_0607_D.MP4.part01` · `...part02` · `...part03`
+
+## 6. 본문 삽입 순서 (사진 25 + 영상 9 = 34개)
 | 순서 | 종류 | 파일 | 위치 |
 |---|---|---|---|
 | 1 | 사진 | 01_아침_하프돔_몸풀기.jpg | 도입부 |
@@ -104,3 +123,32 @@
 | 32 | 영상 | DJI_20261128153839_0654_D_1.mp4 | 6장 시상식 직전 |
 | 33 | 사진 | 24_마무리_선수단_단체사진.jpg | 6장 단체 사진 |
 | 34 | 사진 | 25_대회_종료_후_철수.jpg | 7장 철수 |
+
+## 7. 영상별 상세
+- 01. `DJI_20261128104431_0597_D.MP4` — 10:44 / 첫 이륙, 하프돔 전체 전경과 예선 초반 / 101.6MB / 14.6초 / md5 `f1bc861b37c2da5c247e7b298cd19f11`
+    - part01 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104431_0597_D.MP4.part01 · part02 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104431_0597_D.MP4.part02 · part03 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104431_0597_D.MP4.part03
+    - 분할 3개 — 받은 뒤 `cat DJI_20261128104431_0597_D.MP4.part0* > DJI_20261128104431_0597_D.MP4` 으로 합치기
+- 02. `DJI_20261128104824_0605_D.MP4` — 10:48 / A B C 세 코트 동시 진행 항공 영상 / 105.6MB / 15.2초 / md5 `8a98889dc21d663c33fdc22e4079c4af`
+    - part01 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104824_0605_D.MP4.part01 · part02 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104824_0605_D.MP4.part02 · part03 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128104824_0605_D.MP4.part03
+    - 분할 3개 — 받은 뒤 `cat DJI_20261128104824_0605_D.MP4.part0* > DJI_20261128104824_0605_D.MP4` 으로 합치기
+- 03. `DJI_20261128113547_0597_D_1.mp4` — 11:35 / 오전 예선 후반부 드론 클립 / 18.0MB / 6.4초 / md5 `112f68f4040c38acb950967b2b3577fe`
+    - https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128113547_0597_D_1.mp4
+    - 단일 파일
+- 04. `20261128_115744.mp4` — 11:57 / 지상에서 찍은 현장 영상 / 26.7MB / 2.3초 / md5 `d94b54ed7a5d660bb9884c280d7ed971`
+    - https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/20261128_115744.mp4
+    - 단일 파일
+- 05. `DJI_20261128131236_0607_D.MP4` — 13:12 / 점심 이후, 오후 재개 직전 구장 전경 / 91.9MB / 17.0초 / md5 `09073905943f03e18835a51ba101759b`
+    - part01 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128131236_0607_D.MP4.part01 · part02 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128131236_0607_D.MP4.part02 · part03 https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128131236_0607_D.MP4.part03
+    - 분할 3개 — 받은 뒤 `cat DJI_20261128131236_0607_D.MP4.part0* > DJI_20261128131236_0607_D.MP4` 으로 합치기
+- 06. `DJI_20261128131744_0620_D_1.mp4` — 13:17 / 본선을 앞두고 천막 앞에 모인 선수들 / 6.9MB / 3.2초 / md5 `a51ee767fc8a512e809fa9f76a8214bc`
+    - https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128131744_0620_D_1.mp4
+    - 단일 파일
+- 07. `DJI_20261128144312_0639_D_1.mp4` — 14:43 / 오후 경기장 전경, 두 코트와 천막 / 54.3MB / 15.2초 / md5 `84dd64f63935797834eda441886f2e0e`
+    - https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128144312_0639_D_1.mp4
+    - 단일 파일
+- 08. `DJI_20261128153607_0647_D_1.mp4` — 15:36 / 시상식 대기, 하루의 마무리를 담은 마지막 드론 비행 / 9.5MB / 4.5초 / md5 `0ede72851570e054e0af67aca6d16102`
+    - https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128153607_0647_D_1.mp4
+    - 단일 파일
+- 09. `DJI_20261128153839_0654_D_1.mp4` — 15:38 / 시상식 직전 천막 앞 현장 / 23.8MB / 11.3초 / md5 `f7d9f22f0e78241c0ad6bdca280d2ca7`
+    - https://github.com/junyoung3723/jarvis-field-notes/releases/download/futsal-1128-media-v2/DJI_20261128153839_0654_D_1.mp4
+    - 단일 파일
