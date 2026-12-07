@@ -235,8 +235,15 @@
       '<section class="sec"><div class="sec-head"><h2>나란히 비교</h2><span class="sub">좌우로 밀기</span></div>' +
         '<div class="cmp">' + cmp + "</div></section>" +
       '<section class="sec"><div class="sec-head"><h2>시험 직전 30초</h2><span class="sub">치트시트</span></div>' +
-        visibleSubjects().map(cheatHTML).join("") + "</section>" +
+        visibleSubjects().map(function (s) { return cheatHTML(s) + glossaryHTML(s); }).join("") + "</section>" +
       footnoteHTML() + "</div>";
+  }
+
+  function glossaryHTML(s) {
+    var g = D.subjects[s].glossary || {}, keys = Object.keys(g);
+    if (!keys.length) return "";
+    return '<details class="gloss"><summary>키워드 한 줄 뜻 · ' + keys.length + "개</summary><div class=\"gloss-grid\">" +
+      keys.map(function (k) { return "<div><b>" + esc(k) + "</b><span>" + rich(g[k]) + "</span></div>"; }).join("") + "</div></details>";
   }
 
   function cheatHTML(s) {
@@ -331,11 +338,12 @@
       '<div class="dmeta">' +
         '<span class="tag acc">' + esc(subj) + "</span>" +
         '<span class="tag">' + fmtDate(lec.date) + (lec.period ? " · " + lec.period + "교시" : "") + "</span>" +
+        (lec.chapter ? '<span class="tag">' + esc(lec.chapter) + "</span>" : "") +
         '<span class="tag">원문 ' + (lec.chars || 0).toLocaleString() + "자</span>" +
         '<button class="done-btn" type="button" id="btnDone" aria-pressed="' + done + '">' + (done ? "✓ 완료" : "완료 표시") + "</button>" +
       "</div></div>" +
       (ai.line ? '<div class="blk"><div class="line-quote">' + esc(ai.line) + "</div></div>" : "") +
-      (ai.concept ? '<div class="blk"><h3>핵심 개념</h3><p class="small" style="line-height:1.78">' + rich(ai.concept) + "</p></div>" : "") +
+      (ai.concept ? '<div class="blk"><h3>핵심 개념</h3><p class="small" style="line-height:1.78;white-space:pre-wrap">' + rich(ai.concept) + "</p></div>" : "") +
       (points ? '<div class="blk"><h3>포인트</h3>' + points + "</div>" : "") +
       (traps ? '<div class="blk"><h3>함정 · 감점</h3>' + traps + "</div>" : "") +
       (memo ? '<div class="blk"><h3>암기 메모</h3>' + memo + "</div>" : "") +
@@ -343,6 +351,7 @@
       (cmts ? '<div class="blk"><h3>선생님 코멘트 ' + lec.comments.length + "</h3>" + cmts + "</div>" : "") +
       '<div class="blk"><h3>원문 전사본</h3><div class="card card-pad"><div class="body-text clamp" id="bodyText">' + esc(lec.body) + '</div>' +
         '<button class="btn sm" type="button" id="btnMore" style="margin-top:10px">전문 펼치기</button></div></div>' +
+      (lec.prompt ? '<details class="gloss"><summary>수업 녹음 첫 질문(원문)</summary><div class="body-text" style="margin-top:8px;font-size:12.5px">' + esc(lec.prompt) + "</div></details>" : "") +
       (links ? '<p class="src">원본 세션: ' + links + "</p>" : "") +
       footnoteHTML() + "</div>";
   }
