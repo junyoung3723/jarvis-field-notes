@@ -473,3 +473,7 @@ html[data-grad="on"] .sec-head h2{background:linear-gradient(92deg,var(--ink) 18
 @media (min-width:720px){.gal{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1080px){.gal{grid-template-columns:repeat(3,1fr)}}
 .spine .tick .tl{background:var(--bg);padding-top:3px;position:relative;z-index:1}
+
+/* 라이트박스 불투명 배경 (뒤 화면 비침 방지) */
+.lb{background:#06090E;isolation:isolate}
+.lb .stage{position:relative;z-index:2}
