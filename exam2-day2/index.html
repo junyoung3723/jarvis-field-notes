@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>정치·영어Ⅱ · 2일차</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand">
+        <span class="eyebrow">12.08 화 · 2일차</span>
+        <span class="ttl">정치 · 영어Ⅱ <span class="muted" id="brandLaw"></span></span>
+      </div>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="btnSearchTop" aria-label="검색" title="검색">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+      <button class="icon-btn" id="btnTheme" aria-label="테마 전환" title="다크 / 라이트">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="화면 이동"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<div class="lb" id="lightbox" hidden>
+  <div class="bar">
+    <b id="lbTitle">시험범위 정리</b>
+    <a id="lbSave" download>저장</a>
+    <button id="lbZoom" type="button">확대</button>
+    <button id="lbClose" type="button">닫기</button>
+  </div>
+  <div class="stage" id="lbStage"></div>
+  <div class="hint">두 번 눌러 확대 · 확대 상태에서 스크롤해 이동</div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
