@@ -249,6 +249,12 @@ ul.check li.done .tx{text-decoration:line-through}
 /* note images */
 .noteimg figure{margin:22px 0 0}
 .noteimg img{width:100%; height:auto; display:block; border:1px solid var(--hair)}
+.noteimg figure img{cursor:zoom-in}
+.lb{position:fixed; inset:0; z-index:60; background:rgba(6,6,8,.95); overflow:auto; padding:12px; -webkit-overflow-scrolling:touch}
+.lb[hidden]{display:none}
+.lb img{width:100%; height:auto; display:block; border:1px solid rgba(255,255,255,.16); max-width:none}
+@media(max-width:600px){.lb img{width:170%}}
+.lb .hint{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.5); text-align:center; padding:10px 0 2px}
 .noteimg figcaption{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--fg4); padding:8px 0 0; text-transform:uppercase}
 .empty{padding:40px 0; color:var(--fg3); font-size:13.5px; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); margin-top:24px}
 
@@ -270,7 +276,7 @@ footer b{color:var(--fg3); font-weight:600}
   @page{ size:A4; margin:0; }
   :root{--bg:#fff; --fg:#111; --fg2:#333; --fg3:#666; --fg4:#888; --hair:#ccc; --hair2:#bbb; --hair3:#e5e5e5; --gold:#8A6A31; --gold-soft:#f4eee1; --wash:#faf8f3}
   html,body{background:#fff !important; color:#111 !important; font-size:10.5pt}
-  .themebtn,.tabs,.controls{display:none !important}
+  .themebtn,.tabs,.controls,.lb{display:none !important}
   .wrap{max-width:none !important; width:auto !important; padding:0 15mm 6mm}
   .panel{display:block !important; page-break-before:always; break-before:page; padding-top:0}
   .panel:first-of-type{padding-top:0}
