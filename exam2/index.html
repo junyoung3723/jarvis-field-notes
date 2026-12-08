@@ -11063,7 +11063,7 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
       const sc = store.get('v67.scope', {}) || {};
       COURSE.forEach(c => {
         if (DONE_DAY_SUBJECTS.indexOf(c.subj) < 0) return;
-        (c.chapters || []).forEach(ch => { if ((ch.lectures || []).length) sc[ch.id] = 2; });
+        (c.chapters || []).forEach(ch => { if ((ch.lectures || []).length) sc[c.subj + '|' + ch.id] = 2; });
       });
       store.set('v67.scope', sc);
       const rn = store.get('rounds', {}) || {};
@@ -13291,20 +13291,26 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
   /* ========== 5) 과목별 남은 범위 체크 ========== */
   const scopeAll = () => store.get('v67.scope', {}) || {};
   const SCOPE_LAB = ['남음', '1회독', '완벽'];
+  /* v133 — 단원 id 가 과목 사이에서 겹치는 곳(extra_baze 등)이 있어 과목|단원 키를 우선 쓰고,
+     예전에 저장한 단원 id 값은 그대로 읽는다(기록 보존). */
+  const scopeKey = (subj, ch) => subj + '|' + ch.id;
+  const scopeVal = (subj, ch) => {
+    const sc = scopeAll(); const k = scopeKey(subj, ch);
+    return +(k in sc ? sc[k] : sc[ch.id]) || 0;
+  };
   function scopeStat(subj) {
     const chs = ((COURSE.find(c => c.subj === subj) || {}).chapters || []).filter(ch => ch.lectures.length);
-    const sc = scopeAll(); let done = 0, perfect = 0, leftLec = 0;
-    chs.forEach(ch => { const v = +sc[ch.id] || 0; if (v >= 1) done++; if (v >= 2) perfect++; if (!v) leftLec += ch.lectures.length; });
+    let done = 0, perfect = 0, leftLec = 0;
+    chs.forEach(ch => { const v = scopeVal(subj, ch); if (v >= 1) done++; if (v >= 2) perfect++; if (!v) leftLec += ch.lectures.length; });
     return { chs, n: chs.length, done, perfect, leftLec };
   }
   function scopeHTML(only) {
-    const sc = scopeAll();
     return ORDER.filter(s => !only || s === only).map(subj => {
       const S = scopeStat(subj); const ex = subjExamOf(subj);
       return `<div class="v67-scope" style="--g:${G[subj]}">
         <div class="v67-scope-hd"><b>${esc(subj)}</b><span class="small muted">${ex ? esc(ex.day.lab + ' ' + ex.slot.p + '교시') : ''} · 남은 단원 ${S.n - S.done}/${S.n}${S.leftLec ? ' · 강의 ' + S.leftLec + '개' : ''}</span>
           <span class="v67-meter"><i style="width:${pct(S.done, S.n)}%"></i></span></div>
-        ${S.chs.map(ch => { const v = +sc[ch.id] || 0; return `<button class="v67-ch s${v}" data-v67-scope="${esc(ch.id)}" aria-label="${esc((ch.unit || '') + ' ' + ch.title)} — ${SCOPE_LAB[v]} (눌러서 바꾸기)"><span class="u">${esc(ch.unit || '')}</span><span class="t">${esc(ch.title)}</span><span class="v">${SCOPE_LAB[v]}</span></button>`; }).join('')}
+        ${S.chs.map(ch => { const v = scopeVal(subj, ch); return `<button class="v67-ch s${v}" data-v67-scope="${esc(ch.id)}" data-v67-scope-subj="${esc(subj)}" aria-label="${esc((ch.unit || '') + ' ' + ch.title)} — ${SCOPE_LAB[v]} (눌러서 바꾸기)"><span class="u">${esc(ch.unit || '')}</span><span class="t">${esc(ch.title)}</span><span class="v">${SCOPE_LAB[v]}</span></button>`; }).join('')}
       </div>`;
     }).join('');
   }
@@ -13500,7 +13506,7 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
     return { blocks, len, brk, until, why };
   }
   function nextTaskFor(subj) {
-    const sc = scopeAll(); const ch = ((COURSE.find(c => c.subj === subj) || {}).chapters || []).find(ch => ch.lectures.length && !(+sc[ch.id]));
+    const ch = ((COURSE.find(c => c.subj === subj) || {}).chapters || []).find(ch => ch.lectures.length && !scopeVal(subj, ch));
     if (ch) return { t: `${ch.unit || ''} ${ch.title}`.trim(), go: '#/course/' + encodeURIComponent(subj) };
     const ma = mockAcc(subj); if (!ma || !ma.done) return { t: '실전 20문항 풀기', go: '#/mock' };
     return { t: '오답 복습 · 치트시트', go: '#/review' };
@@ -14031,7 +14037,7 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
     const ss = c('[data-v67-srs-self]'); if (ss && srsUI.cur) { srsGrade(srsUI.cur, ss.getAttribute('data-v67-srs-self') === '1'); srsUI.reveal = false; srsUI.cur = null; $('#v67srs').innerHTML = srsCardHTML(); return; }
     const sj = c('[data-v67-srs-subj]'); if (sj) { srsUI.subj = sj.getAttribute('data-v67-srs-subj'); srsUI.cur = null; srsUI.pick = null; route(); return; }
     const sc = c('[data-v67-scope]');
-    if (sc) { const id = sc.getAttribute('data-v67-scope'); const all = scopeAll(); all[id] = ((+all[id] || 0) + 1) % 3; if (!all[id]) delete all[id]; store.set('v67.scope', all); const v = all[id] || 0; sc.className = 'v67-ch s' + v; sc.querySelector('.v').textContent = SCOPE_LAB[v]; const hd = sc.parentElement.querySelector('.v67-scope-hd'); if (hd) { const subj = sc.parentElement.querySelector('b').textContent; const S = scopeStat(subj); const m = hd.querySelector('.v67-meter i'); if (m) m.style.width = pct(S.done, S.n) + '%'; } return; }
+    if (sc) { const id = sc.getAttribute('data-v67-scope'); const ssubj = sc.getAttribute('data-v67-scope-subj'); const sKey = ssubj ? ssubj + '|' + id : id; const all = scopeAll(); all[sKey] = ((+all[sKey] || 0) + 1) % 3; if (!all[sKey]) delete all[sKey]; store.set('v67.scope', all); const v = all[sKey] || 0; sc.className = 'v67-ch s' + v; sc.querySelector('.v').textContent = SCOPE_LAB[v]; const hd = sc.parentElement.querySelector('.v67-scope-hd'); if (hd) { const subj = sc.parentElement.querySelector('b').textContent; const S = scopeStat(subj); const m = hd.querySelector('.v67-meter i'); if (m) m.style.width = pct(S.done, S.n) + '%'; } return; }
     const md = c('[data-v67-mood]'); if (md) { const all = store.get('v67.cond', {}) || {}; const d = todayIso(); all[d] = Object.assign({}, all[d], { mood: +md.getAttribute('data-v67-mood') }); store.set('v67.cond', all); const h = $('#v67sleep') || $('#toolBody'); if (h) h.innerHTML = sleepHTML(); const a = $('#v67auto'); if (a) a.innerHTML = autoHTML(); return; }
   });
   document.addEventListener('change', (e) => {
