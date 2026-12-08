@@ -63,7 +63,7 @@
     return /^img\//.test(String(k || "")) ? k : "";
   }
   function loadImgs() {
-    if (window.EXAM2WEB) return; /* 공개 웹판: 원본 스캔(imgs-a/b) 로드 안 함 */
+    if (window.EXAM2WEB || window.EXAM2MINI) return; /* 공개 웹판·미니앱: 외부 이미지 로드 안 함 */
     if (window.EXAM2IMG && window.EXAM2IMG.h01 && window.EXAM2IMG["gram-g1"]) return;
     function add(src) {
       if (document.querySelector('script[src="' + src + '"]')) return;
@@ -227,6 +227,7 @@
   }
 
   function galleryStripHTML(s) {
+    if (window.EXAM2MINI) return "";
     var x = D.subjects[s], list = notesOf(s).slice(0, 4);
     return '<div class="gsec"><div class="gsec-head"><h2>' + esc(s) + ' 시각 노트</h2>' +
       '<button class="tag acc" type="button" data-open="scope" data-subj="' + esc(s) + '">10장 전체 →</button></div>' +
@@ -257,6 +258,7 @@
       { tab: "read", n: (C.read || []).length, t: "유형 풀이", d: "넓이 3유형 · 양변 미분 · 속도와 거리" },
       { tab: "photo", n: infCount(), t: "인포그래픽", d: "생명 10 · 미적분 10 · 원본 사진 0장" }
     ];
+    if (window.EXAM2MINI) items = items.filter(function (x) { return x.tab !== "photo"; });
     return '<div class="cband">' + items.map(function (x) {
       return '<button type="button" class="cband-i" data-ctab="' + x.tab + '">' +
         '<span class="n">' + x.n + '</span><span class="t"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></span><span class="go">→</span></button>';
@@ -284,6 +286,7 @@
 
   /* ---------------- scope ---------------- */
   function graphHTML(s) {
+    if (window.EXAM2MINI) return "";
     var list = notesOf(s), x = D.subjects[s];
     return '<section class="gsec">' +
       '<div class="gsec-head"><h2>' + esc(s) + " 핵심 시각 노트</h2><span class=\"sub\">10장</span></div>" +
@@ -299,14 +302,9 @@
     var subs = visibleSubjects();
     return '<div class="wrap">' +
       '<div class="dhead"><h1>시험범위 · 시각 노트</h1><div class="dmeta"><span class="tag acc">수업 인포그래픽</span><span class="tag">과목별 10장</span><span class="tag">원본 스캔 0장</span></div></div>' +
-      '<p class="small muted" style="margin:-6px 0 6px">수업에서 만든 개념 그림 10장씩입니다. 눌러서 크게 보고 좌우로 넘겨 보세요.</p>' +
+      '<p class="small muted" style="margin:-6px 0 6px">' + (window.EXAM2MINI ? '범위와 치트시트·용어를 한 화면에 모았습니다.' : '수업에서 만든 개념 그림 10장씩입니다. 눌러서 크게 보고 좌우로 넘겨 보세요.') + '</p>' +
       subs.map(graphHTML).join("") +
-      '<section class="sec"><div class="sec-head"><h2>나란히 비교</h2><span class="sub">좌우로 밀기</span></div>' +
-        '<div class="cmp">' + visibleSubjects().map(function (s) {
-          var n = notesOf(s)[0];
-          if (!n) return "";
-          return '<figure><img src="img/notes/' + n.id + '.jpg" alt="' + esc(s) + ' 정리" loading="lazy" data-zoom="' + n.id + '" data-subj="' + esc(s) + '" data-title="' + esc(s + " · " + n.t) + '"><figcaption>' + esc(s) + " · " + esc(n.t) + "</figcaption></figure>";
-        }).join("") + "</div></section>" +
+      (window.EXAM2MINI ? "" : '<section class="sec"><div class="sec-head"><h2>나란히 비교</h2><span class="sub">좌우로 밀기</span></div><div class="cmp">' + visibleSubjects().map(function (s) { var n = notesOf(s)[0]; if (!n) return ""; return '<figure><img src="img/notes/' + n.id + '.jpg" alt="' + esc(s) + ' 정리" loading="lazy" data-zoom="' + n.id + '" data-subj="' + esc(s) + '" data-title="' + esc(s + " · " + n.t) + '"><figcaption>' + esc(s) + " · " + esc(n.t) + "</figcaption></figure>"; }).join("") + "</div></section>") +
       '<section class="sec"><div class="sec-head"><h2>시험 직전 30초</h2><span class="sub">치트시트</span></div>' +
         visibleSubjects().map(function (s) { return cheatHTML(s) + glossaryHTML(s); }).join("") + "</section>" +
       footnoteHTML() + "</div>";
@@ -691,6 +689,7 @@
     { id: "read", label: "유형" },
     { id: "photo", label: "인포그래픽" }
   ];
+  if (window.EXAM2MINI) CTABS = CTABS.filter(function (x) { return x.id !== "photo"; });
   var Q = "'";
   function q(s) { return Q + String(s) + Q; }
 
