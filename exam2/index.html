@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="v110 · 2026-12-07 · 신규 7회차·11/04 생명과학 보완(119회차) · 표지·8단 3D 112장">
+<meta name="app-version" content="v130 · 2026-12-07 · 6과목 검수 반영(O/X 채점 수정·정치 탄핵 정족수·생명 범위·교과서 탭)">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0C10">
 <title>태인고등학교 2학년 2학기 · 2차고사 공부앱</title>
-<meta name="description" content="태인고등학교 2학년 2학기 2차고사(12/07~12/09) 공부앱 — 나노바나나 프로 실사 인포그래픽 39장 + 손필기 6장(1교시 독서와작문·2교시 물리학Ⅰ) 크게 보기, D-1 실전 센터 10가지, 실전 OMR 160문항, 6과목 강의 107회차·시험 신호 306건·과목별 AI 블로그·강의 영상 7편·교과서 7개·20가지 도구.">
+<meta name="description" content="태인고등학교 2학년 2학기 2차고사(12/07~12/09) 공부앱 — 나노바나나 프로 실사 인포그래픽 39장 + 손필기 6장(1교시 독서와작문·2교시 물리학) 크게 보기, D-1 실전 센터 10가지, 실전 OMR 160문항, 6과목 강의 107회차·시험 신호 306건·과목별 AI 블로그·강의 영상 7편·교과서 7개·20가지 도구.">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    ROUND — v96 (2026-12-06, pickle-letsgo)
@@ -7748,6 +7748,37 @@ html[data-fsize] .post .pd{font-size:calc(12px * var(--fscale))}
 html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
 }
 
+/* ─────────────────────────────────────────────────────────────
+   V129 (2026-12-07, pickle-letsgo)
+   ① 상단 바 높이를 내용에 맞춤 — 메뉴 줄이 둘째 줄로 내려갈 때
+      헤더 높이가 60px 로 고정돼 있어 D-DAY 띠 위로 겹쳐 보이던 현상 수정
+      (1280px 크롬 웹·태블릿·1920px 모두 해당)
+   ② 폰용 보기의 .wrap 하단 여백(96px)이 헤더·D-DAY 띠까지 밀어 넣던 문제
+      → 본문(main)에만 적용
+   ③ 폰(≤860px) 상단 한 줄 — 폰용 보기·전체 메뉴 버튼은 하단 탭 「전체」로 대신하고,
+      웹용 보기 상태일 때만 폰용 보기 버튼을 남긴다
+   ───────────────────────────────────────────────────────────── */
+
+/* ① 헤더 높이 = 내용 높이 (메뉴가 둘째 줄로 내려가면 헤더도 그만큼 늘어난다) */
+.hdr-in{height:auto;min-height:60px}
+@media(max-width:860px){
+  .hdr-in{min-height:56px}
+}
+
+/* ② 폰용 보기 — 하단 여백은 본문에만. 헤더·D-DAY 띠는 제 높이를 지킨다. */
+html[data-view="phone"] .wrap{padding-bottom:0}
+html[data-view="phone"] main.wrap{padding-bottom:96px}
+html[data-view="phone"] .d3bar-in{padding-bottom:6px}
+
+/* ③ 폰 상단 바 — 한 줄 유지 */
+@media(max-width:860px){
+  .hdr-act{flex-wrap:nowrap;gap:6px}
+  .hdr-act .v111-allbtn{display:none}
+  .hdr-act .v111-viewbtn{display:none}
+  /* 웹용 보기 상태(html[data-view="web"])에서만 폰용 보기로 되돌리는 버튼을 보여 준다 */
+  html[data-view="web"] .hdr-act .v111-viewbtn{display:inline-flex}
+}
+
 </style>
 </head>
 <body>
@@ -7755,12 +7786,12 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
 <div id="wp" aria-hidden="true"></div>
 <div id="app"></div>
 <noscript><div style="padding:40px;text-align:center;font-family:sans-serif">이 앱은 JavaScript가 필요합니다.</div></noscript>
-<script src="covers.js?v=v110"></script>
-<script src="d1.js?v=v110"></script>
-<script src="d2.js?v=v110"></script>
-<script src="d3.js?v=v110"></script>
-<script src="d4.js?v=v110"></script>
-<script src="d5.js?v=v110"></script>
+<script src="covers.js?v=v132"></script>
+<script src="d1.js?v=v132"></script>
+<script src="d2.js?v=v132"></script>
+<script src="d3.js?v=v132"></script>
+<script src="d4.js?v=v132"></script>
+<script src="d5.js?v=v132"></script>
 <script>
 /* =========================================================================
    v6 — 메가스터디형 강의 뷰 · 블로그형 날짜 블록 · 퍼플렉시티/베이즈 원본 연동
@@ -7769,11 +7800,11 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
 (function () {
   'use strict';
 
-  const ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회'];
-  const SHORT = { '독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미', '법과사회': '법' };
-  const G = { '독서와작문': 'var(--g-kor)', '물리학Ⅰ': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)', '법과사회': 'var(--g-law)' };
+  const ORDER = ['독서와작문', '물리학', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회'];
+  const SHORT = { '독서와작문': '독', '물리학': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미', '법과사회': '법' };
+  const G = { '독서와작문': 'var(--g-kor)', '물리학': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)', '법과사회': 'var(--g-law)' };
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
-  const C = { '독서와작문': '#A85A2A', '물리학Ⅰ': '#3E5FA8', '정치': '#6E4FA0', '영어Ⅱ': '#2C7A85', '생명과학': '#39733F', '미적분Ⅰ': '#A0454E', '법과사회': '#8A6A2A' };
+  const C = { '독서와작문': '#A85A2A', '물리학': '#3E5FA8', '정치': '#6E4FA0', '영어Ⅱ': '#2C7A85', '생명과학': '#39733F', '미적분Ⅰ': '#A0454E', '법과사회': '#8A6A2A' };
   const LS = 'v6.';
   // 세션별 웹 주소 — 회차 하나 = 이 앱의 플레이어 딥링크 하나.
   // 배포본(deed.page)은 경고·광고 화면 없이 바로 열린다. 예전의 공개 미러·프록시 주소는 더 쓰지 않는다.
@@ -7808,7 +7839,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
   const if4 = (id) => IF4[id] || null;
   const IF4_LECS = Object.keys(IF4).length;
   const IF4_CARDS = Object.keys(IF4).reduce((n, k) => n + (IF4[k] ? IF4[k].length : 0), 0);
-  const IF4_ICON = { '독서와작문': 'book', '물리학Ⅰ': 'atom', '정치': 'gov', '영어Ⅱ': 'chat', '생명과학': 'dna', '미적분Ⅰ': 'curve', '법과사회': 'scale' };
+  const IF4_ICON = { '독서와작문': 'book', '물리학': 'atom', '정치': 'gov', '영어Ⅱ': 'chat', '생명과학': 'dna', '미적분Ⅰ': 'curve', '법과사회': 'scale' };
   const IF4_Q = [['Q1', '기초 · 정의 확인'], ['Q2', '적용 · 사례 판별'], ['Q3', '함정 · 오답 유형'], ['Q4', '서술 · 비교']];
   // 8단 인포그래픽 106회차 × 8장 = 848장 (data/infographics8.json → const INFO8)
   const IF8 = (typeof INFO8 !== 'undefined' && INFO8 && INFO8.cards) ? INFO8.cards : {};
@@ -8173,7 +8204,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v126 · 2026-12-06 · 나노바나나 실사 인포그래픽 + 손필기 8장 · 시간 팽창·길이 수축 추가)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v132 · 2026-12-08 · 실제 교과서 대조 — 출판사·저자·단원·쪽수 정정, 과목명 물리학·생명과학 통일)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br><a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">베이즈 136건 지메일 DB 아카이브 (baze136.deed.page)</a><br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -8428,7 +8459,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
   //     10/08 6교시 생명과학처럼 창 밖(이전) 기록과 교시 미상(period=0) 13건은
   //     아래 '교시 미상·기타 일정' 카드에서 따로 모두 보여 준다.
   const CAL_START = '2026-10-19', CAL_END = '2026-12-03';
-  const CAL_TODAY = '2026-12-05';                   // 앱 기준 오늘(데이터 마감 12/03)
+  const CAL_TODAY = (() => { const _d = new Date(); return _d.getFullYear() + '-' + pad(_d.getMonth() + 1) + '-' + pad(_d.getDate()); })();   // v131 — 실제 오늘
   const CELL = {};                                  // "date|period" -> [{type,data}]
   ALL_LEC.forEach(l => {
     const k = l.date + '|' + l.period;
@@ -8862,7 +8893,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
     </div>${bioxBody(l)}`;
   }
 
-  /* ------------- 생명과학Ⅰ 파이널 심화 카드 (PR #96 · manus-q · 13개 앱 × 4장) -------------
+  /* ------------- 생명과학 파이널 심화 카드 (PR #96 · manus-q · 13개 앱 × 4장) -------------
      기존 105회차 4단 인포그래픽은 그대로 두고, 해당 회차에만 아래에 덧붙인다. */
   const BIOX_CARDS = (typeof BIOX !== 'undefined' && BIOX && BIOX.cards) ? BIOX.cards : {};
   const BIOX_META = (typeof BIOX !== 'undefined' && BIOX && BIOX.meta) ? BIOX.meta : {};
@@ -8871,10 +8902,10 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
     const b = BIOX_CARDS[l.id];
     if (!b) return '';
     const cs = b.cards, c1 = cs[0], c2 = cs[1], c3 = cs[2], c4 = cs[3];
-    return `<section class="if4 if4x" style="--g:${G[l.subject]}" aria-label="생명과학Ⅰ 파이널 심화 카드">
+    return `<section class="if4 if4x" style="--g:${G[l.subject]}" aria-label="생명과학 파이널 심화 카드">
       <div class="if4-hd">
         <span class="if4-mark">${ic('dna')}</span>
-        <div class="if4-hd-t"><b>생명과학Ⅰ 파이널 심화 카드</b>
+        <div class="if4-hd-t"><b>생명과학 파이널 심화 카드</b>
           <span>manus-q PR #96 · ${esc(b.app_title || '')} · 카드 4장</span></div>
         <span class="if4-count">${BIOX_N}개 앱 × 4장 · 52장</span>
       </div>
@@ -8910,7 +8941,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
       <section class="course-head"><span class="eyebrow">4단 인포그래픽</span>
         <h1 class="course-title">회차마다 <em>4장</em> — ${nf(IF4_CARDS)}장</h1>
         <p class="lead muted" style="margin-top:8px">개념 정의 및 핵심 심볼 · 3단계 인과 메커니즘 · 시험 출제 4분면 매트릭스 · 함정 방지 체크리스트. 수업 전사본과 선생님 코멘트를 재료로 회차마다 다르게 썼습니다.</p></section>
-      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info4" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 4단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
+      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info4" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 4단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
       ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
         <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}회차 · ${bySubj[s].length * 4}장</p></div></div>
         <div class="grid g-3">${bySubj[s].map(l => {
@@ -9077,7 +9108,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
         <div class="if8-badges"><span>총 <b>${nf(IF8_CARDS)}</b>장</span><span><b>${IF8_LECS}</b>회차 × 8장</span><span>유형 <b>8</b>종</span><span>3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장</span>${(typeof NBMETA !== 'undefined' && NBMETA.cards) ? `<span>실사 인포그래픽 <b>${nf(NBMETA.cards)}</b>장</span>` : ''}</div>
         ${IF8_WEB() ? `<p class="if8-webnote">이 화면(피클 앱)에서는 3D 그림이 보이지 않을 수 있습니다. <a href="${esc(IF8_WEB())}">크롬 웹에서 1,680장 크게 보기</a></p>` : ''}
       </section>
-      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info8" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 8단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
+      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info8" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 8단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
       <section class="sec if8-filters">
         <div class="if8-fr"><span class="if8-fl">과목</span><div class="row" id="if8Subs">
           <button class="btn btn-sm btn-pri" data-if8sub="">전체 ${nLec}</button>
@@ -9824,12 +9855,12 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
       </section>
       <section class="pl-card" style="margin-top:16px"><h4>베이즈 136건 지메일 DB 아카이브</h4><div class="focus-list">
         <div class="fi"><b>baze136.deed.page</b> — 베이즈 A계정 지메일에 1건=1메일로 쌓인 <b>136통</b> 기록(수업 전사·정밀분석·학습앱·위치·교회·생활)을 넘겨 보는 외부 아카이브입니다. 이 앱은 그중 <b>2차고사 6과목 시험범위</b>에 해당하는 내용만 골라 담았습니다.</div>
-        <div class="fi">2026-12-06 대조 결과 — 후보 21건 중 중복 5건을 빼고 <b>11/18 1교시 미적분(삼차함수·속도와 가속도·정적분)</b> 1회차를 새로 넣고, 11/23 물리학Ⅰ은 기존 회차 해설에 보강했습니다.</div>
+        <div class="fi">2026-12-06 대조 결과 — 후보 21건 중 중복 5건을 빼고 <b>11/18 1교시 미적분(삼차함수·속도와 가속도·정적분)</b> 1회차를 새로 넣고, 11/23 물리학은 기존 회차 해설에 보강했습니다.</div>
         <div class="row" style="margin-top:8px"><a class="btn btn-pri btn-sm" href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">baze136.deed.page 열기 ${ic('upRight')}</a></div>
       </div></section>
       <section class="pl-card" style="margin-top:16px"><h4>나노바나나 프로 · 시험정리 갤러리 824장</h4><div class="focus-list">
         <div class="fi"><b>exam2-nb-gallery.deed.page</b> — 2차고사 대비 인포그래픽 <b>824장</b>(회차 103개 × 8종 카드)을 모아 보는 전용 갤러리입니다. 아직 생성 전인 슬롯은 <b>생성 대기</b>로 표시되고, 완성된 카드는 크게 보기·저장이 됩니다.</div>
-        <div class="fi">과목 탭(생명과학·영어Ⅱ·독서와작문·물리학Ⅰ·정치·미적분Ⅰ·법과사회)과 키워드 검색, 회차별 그룹, 라이트박스(←/→ 이동·확대·수업 포인트)를 제공합니다.</div>
+        <div class="fi">과목 탭(생명과학·영어Ⅱ·독서와작문·물리학·정치·미적분Ⅰ·법과사회)과 키워드 검색, 회차별 그룹, 라이트박스(←/→ 이동·확대·수업 포인트)를 제공합니다.</div>
         <div class="row" style="margin-top:8px"><a class="btn btn-pri btn-sm" href="https://exam2-nb-gallery.deed.page/" target="_blank" rel="noopener noreferrer">나노바나나 갤러리 열기 ${ic('upRight')}</a></div>
       </div></section>
       ${ORDER.map(s => {
@@ -9878,8 +9909,12 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
-        <div class="pl-card" style="margin-top:16px"><h4>v110 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차)</h4><div class="focus-list">
-          <div class="fi"><b>새 회차 7개</b> — 영어Ⅱ 2(백일해 백신·Despite/farther·further / 콜로케이션 urgent·run·launch) · 생명과학 2(물질대사·6대 영양소·ATP / 기관계 통합·흡수·배설) · 정치 2(학급·풀뿌리 민주주의 / 선거구제·사표·게리맨더링) · 물리학Ⅰ 1(핵심 12문장 심화 정리). 날짜를 특정할 수 없는 자료는 제목에 ‘날짜 미상’으로 표시했습니다.</div>
+        <div class="pl-card" style="margin-top:16px"><h4>v132 · 2026-12-08 (실제 교과서 전수 대조 — 출판사·단원·쪽수 정정)</h4><div class="focus-list"><div class="fi"><b>출판사·저자</b><span>앱이 「교과서 7개」 표에 적어 두었던 출판사가 실제 채택본과 달라 바로잡았습니다. <b>물리학</b> 비상교육 → <b>천재교과서(최혁준 외)</b>, <b>생명과학</b> 비상교육 → <b>미래엔(오현선 외)</b>, <b>미적분Ⅰ</b> 비상교육 → <b>미래엔(황선욱 외)</b>, <b>영어Ⅱ</b> 능률교육 → <b>NE능률(오선영 외)</b>, <b>독서와 작문</b> 천재교육 → <b>천재교과서(천경록 외)</b>.</span></div><div class="fi"><b>과목명</b><span>2022 개정 교과서명에 맞춰 표기를 <b>물리학·생명과학</b>으로 통일했습니다(기존 물리학Ⅰ·생명과학Ⅰ은 2015 개정 이름). 학교 시간표·공식 범위의 표기와 같아집니다.</span></div><div class="fi"><b>생명과학 쪽수</b><span>미래엔 실제 차례로 정정 — 병원체와 방어 작용 121~127 · 항원항체반응과 혈액형 128~131 · 백신 132~137 · 염색체, DNA, 유전자 149~153 · 생식세포 형성 154~161 · 진화 165~171 · 분류체계 172~177 · 식물 178~183 · 동물 184~190 · 대단원 마무리 196. 기존 136~150·151~164·173~180은 2015 개정(비상) 쪽수였습니다.</span></div><div class="fi"><b>미적분Ⅰ 쪽수·단원</b><span>미래엔 차례로 정정 — 증가·감소·극대·극소 87~93 · 함수의 그래프 94~98 · 방정식·부등식 99~101 · 속도와 가속도 102~104 · 부정적분 118~124 · 정적분 125~134 · 넓이 140~144 · 속도와 거리 145~149. 치트시트에 빠져 있던 「도함수의 활용」 절을 새로 넣었습니다.</span></div><div class="fi"><b>독서와 작문·물리학·영어Ⅱ</b><span>독서 「로봇, 마음 그리고 우리」를 4단원에서 <b>5단원</b>으로, 6-(1) 세 번째 지문 「우리는 기술에 희망을 걸 수 있다」를 보강. 물리학은 Ⅱ-1-3 축전기의 활용 ~ Ⅲ-2-3 시간 팽창·길이 수축(98~194쪽)으로 단원 번호를 교과서 표기(Ⅰ·Ⅱ·Ⅲ)에 맞췄고, 영어Ⅱ Lesson 3 표기를 <b>Life Is a Sum of Choices</b>로 바로잡았습니다.</span></div><div class="fi"><b>정치·법과사회</b><span>사진에 없는 두 과목은 출판사를 단정하지 않고 <b>학교 채택본 확인 필요</b>로 표시했습니다(기존 법과사회 비상교육 표기는 근거 없음). 정치 Ⅲ단원 94~129쪽만 보내 주신 교과서 사진으로 확인했습니다.</span></div></div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v131 · 2026-12-07 (날짜 문구 자동화 · 오류 수정)</h4><div class="focus-list"><div class="fi"><b>D-1 실전 센터</b><span>'내일 09:10부터 3일간 6과목'처럼 날짜를 손으로 박아 두던 안내문을 시험 시간표에서 계산하도록 바꿨습니다. 시험 당일·지난 뒤에도 '내일'이 남지 않습니다.</span></div><div class="fi"><b>배지·손필기</b><span>홈 카드 배지('D-1 · 내일 09:10 첫 교시')와 손필기 머리말('2026-12-06 밤 · 내일 1·2교시')도 실제 다음 교시·날짜로 표시합니다.</span></div><div class="fi"><b>실전 모의고사</b><span>과목 카드 버튼에 과목명을 붙여(예: '물리학 기본 20문항 · 40분') 위치만으로 구분하던 혼동을 없앴습니다.</span></div><div class="fi"><b>캘린더·전사 데이터</b><span>캘린더 '오늘' 표시를 실제 오늘로 계산하고, 수업 전사 원문에 섞여 있던 깨진 문자 3곳을 정리했습니다.</span></div></div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v130 · 2026-12-07 (6과목 검수 반영 — O/X 오채점 수정)</h4><div class="focus-list"><div class="fi"><b>O/X·스피드 퀴즈</b><span>‘함정’ 문장을 기계적으로 전부 X로 채점하던 오류 수정 — 보정 문장이 없는 항목은 문제에서 제외, AI 해설 함정 문장은 올바른 지적이면 O로 채점.</span></div><div class="fi"><b>정치</b><span>탄핵 소추 정족수에 대통령 예외(재적 과반 발의·2/3 찬성) 추가 · 재의결 101명 · 실질적 법치주의(인권주의) 서술 · 위헌법률심판 제청 주체(법원) · 교과서 탭을 2022 개정 「정치」로(NGO 삭제).</span></div><div class="fi"><b>생명과학</b><span>감염·면역(121~135쪽)·세포분열(159쪽)을 범위 안으로 — ‘범위 밖’ 표시 철회, 과목 카드 6줄·교과서 탭(분류 173~180쪽) 정정 · 트로코포라(절지 제외)·중추신경계·병원체 4종.</span></div><div class="fi"><b>독서와작문·물리학</b><span>독서 5번 발문 ‘만’ 삭제·전건 부정 · 물리 교과서 탭에서 광전효과(195~210)를 범위 밖으로 옮기고 특수 상대성 추가 · 작품명 「로봇, 마음 그리고 우리」·「안테나를 안으로도 향하게 하라」.</span></div><div class="fi"><b>미적분Ⅰ·영어Ⅱ</b><span>교과서 탭 단원 기호·쪽수(Ⅲ 적분, 87~159쪽)·부피·삼각함수 극한 삭제 · whichever 복합관계형용사 설명 · 재의결·STV 서술 정정.</span></div></div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v129 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차 · 상단 겹침 수정)</h4><div class="focus-list">
+          <div class="fi"><b>상단 겹침 수정</b> — 1280px 크롬 웹에서 메뉴 줄이 D-DAY 띠 위로 살짝 겹쳐 보이던 문제를 고쳤습니다. 메뉴가 둘째 줄로 내려가면 상단 바가 그만큼 늘어나 겹치지 않고, 폰에서는 상단을 한 줄로 유지합니다(폰용 보기·전체 메뉴는 하단 탭 「전체」가 대신합니다).</div>
+          <div class="fi"><b>새 회차 7개</b> — 영어Ⅱ 2(백일해 백신·Despite/farther·further / 콜로케이션 urgent·run·launch) · 생명과학 2(물질대사·6대 영양소·ATP / 기관계 통합·흡수·배설) · 정치 2(학급·풀뿌리 민주주의 / 선거구제·사표·게리맨더링) · 물리학 1(핵심 12문장 심화 정리). 날짜를 특정할 수 없는 자료는 제목에 ‘날짜 미상’으로 표시했습니다.</div>
           <div class="fi"><b>11/04 2교시 생명과학 보완</b> — 기존 회차는 그대로 두고, 빠져 있던 보조 T·세포독성 T·형질세포·기억세포와 1·2차 면역 반응·히스타민 설명을 본문·AI 해설·인포그래픽에 병합했습니다.</div>
           <div class="fi"><b>세는 값</b> — 강의 <b>${ALL_LEC.length}</b>회차 · 표지 <b>${Object.keys(COVERS).length}</b>장 · 4/8단 <b>${nf(IF4_CARDS)}</b>/${nf(IF8_CARDS)}장 · 3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장. 새 회차 그림 112장은 크롬 웹에서 불러옵니다.</div>
         </div></div>
@@ -9901,7 +9936,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
         <div class="pl-card" style="margin-top:16px"><h4>v102 · 2026-12-06 (베이즈 136건 대조 — 11/18 미적분 1회차 추가 · 아카이브 링크)</h4><div class="focus-list">
           <div class="fi"><b>베이즈 136건 시험범위 대조</b> — baze136.deed.page 의 136통을 6과목 시험범위 기준으로 훑어 후보 21건을 골랐고, 6-gram 대조로 중복 5건(11/18 2교시 생명과학·11/23 1교시 물리 전사·11/20 5교시 국어 3건)을 뺐습니다.</div>
           <div class="fi"><b>새 회차 — 11/18 1교시 미적분Ⅰ</b> — 삼차함수 개형(증감표·극대 (−1,7)·극소 (2,−20)·실근 3개), 위치·속도·가속도(v(t)=3t²−8t, a(t)=6t−8), 정적분 2문항과 기함수 대칭 조건. 전사본 ${nf(RAW.transcripts.find(t => t.id === 'zb1118calc') ? RAW.transcripts.find(t => t.id === 'zb1118calc').chars : 0)}자 · AI 해설 · 선생님 코멘트 5건 · 4단 4장 · 8단 8장 · 내장 학습앱 1개.</div>
-          <div class="fi"><b>11/23 물리학Ⅰ 보강</b> — 베이즈 DB 113·114의 시험 대비 요약(v=fλ·T×f=1·진폭 2A 함정·우주 소리 '매질'·18문항 축소)을 기존 회차 AI 해설에 넣었습니다.</div>
+          <div class="fi"><b>11/23 물리학 보강</b> — 베이즈 DB 113·114의 시험 대비 요약(v=fλ·T×f=1·진폭 2A 함정·우주 소리 '매질'·18문항 축소)을 기존 회차 AI 해설에 넣었습니다.</div>
           <div class="fi"><b>아카이브 링크</b> — 이 화면 위 카드와 모든 화면 푸터에서 <a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">baze136.deed.page</a>를 바로 열 수 있습니다. 앱 용량은 늘지 않습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v101 · 2026-12-06 (10/13 4교시 생명과학 추가 — 106회차)</h4><div class="focus-list">
@@ -9938,7 +9973,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v89 · 2026-12-05 (배경화면 10종 · PR #96 심화 카드 · PR #66 접근성)</h4><div class="focus-list">
           <div class="fi"><b>배경화면 10종</b> — 테마 8종은 그대로 두고 배경만 바꿉니다. 캔버스 3종(다면체·웨이브·스타필드)은 기기에서 직접 그리고, 선택은 <code>localStorage</code>에 저장됩니다.</div>
-          <div class="fi"><b>생명과학Ⅰ 파이널 심화 카드 52장</b> — PR #96(manus-q)의 13개 앱 카드 4장씩을 해당 회차 <a href="#/info4">4단 인포그래픽</a> 아래에 덧붙였습니다(기존 420장 유지).</div>
+          <div class="fi"><b>생명과학 파이널 심화 카드 52장</b> — PR #96(manus-q)의 13개 앱 카드 4장씩을 해당 회차 <a href="#/info4">4단 인포그래픽</a> 아래에 덧붙였습니다(기존 420장 유지).</div>
           <div class="fi"><b>실전 OMR 접근성</b> — PR #66의 키보드 포커스 복구·44×44px·<code>aria-pressed</code>·<code>aria-current</code>·라이브 공지를 반영했습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>화면 · 배경화면 10종</h4><div class="focus-list">
@@ -10135,8 +10170,8 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
       <b>${s.ready ? s.count + '문항 · 기본 40분' : '실전 20문항 준비 중'}</b>
       <span class="small muted">${esc(s.ready ? '5지선다 · 왼쪽 OMR · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
       ${s.ready
-        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
-           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 ${s.count}문항 · 30분</button></div>
+        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-mock-start="${esc(s.subj)}">${esc(s.subj)} ${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
+           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">${esc(s.subj)} 심화 ${s.count}문항 · 30분</button></div>
            ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
         : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}
     </div>`;
@@ -10980,13 +11015,13 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
      ══════════════════════════════════════════════════════════════════════ */
 
   /* ---------- 시험 일정 (공식 시간표 12/07~12/09 · 응시 6과목) ---------- */
-  // 응시 6과목: 독서와작문 · 물리학Ⅰ · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ (2026-12-01 본인 확정)
+  // 응시 6과목: 독서와작문 · 물리학 · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ (2026-12-01 본인 확정)
   // 비응시(옆반 기록·앱 학습자료로만 수록): 지구과학 · 법과사회 — 시간표에는 공식 표기를 alt 로만 병기한다.
   // 교시 기호는 학교 공식 시간표(2026-11-17 공지) 그대로: 1교시 09:10–10:00 · 2교시 10:30–11:20 · 3교시 11:50–12:40
   const EXAM_DAYS = [
     { d: '2026-12-07', wd: '월', lab: '12/07 (월)', note: '1일차', slots: [
       { p: 1, time: '09:10–10:00', subjs: ['독서와작문'], alt: '', label: '독서와작문' },
-      { p: 2, time: '10:30–11:20', subjs: ['물리학Ⅰ'], alt: '지구과학', label: '물리학/지구과학' }] },
+      { p: 2, time: '10:30–11:20', subjs: ['물리학'], alt: '지구과학', label: '물리학/지구과학' }] },
     { d: '2026-12-08', wd: '화', lab: '12/08 (화)', note: '2일차', slots: [
       { p: 2, time: '10:30–11:20', subjs: ['정치'], alt: '법과사회', label: '정치/법과사회' },
       { p: 3, time: '11:50–12:40', subjs: ['영어Ⅱ'], alt: '', label: '영어Ⅱ' }] },
@@ -11031,13 +11066,13 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
      체크는 이 브라우저에 저장(localStorage 키 d3plan 유지 — 예전 체크와 호환). */
   const PLAN_SRC = [
     {
-      key: 'd2', date: '2026-12-05', tag: '토 · 1일차 과목 먼저', focus: '독서와작문 · 물리학Ⅰ',
+      key: 'd2', date: '2026-12-05', tag: '토 · 1일차 과목 먼저', focus: '독서와작문 · 물리학',
       tasks: [
         { s: '독서와작문 4·5·6단원(134~221쪽) + 학습지 5단원', t: '강의 21개 · AI 해설로 단원 구조 잡기', min: 80, go: '#/course/독서와작문' },
         { s: '독서와작문 선생님 코멘트 · 출제 유추', t: '시험 신호 12건 + 유추 랭킹 확인', min: 25, go: '#/comments' },
-        { s: '물리학Ⅰ 2-1-3 축전기 ~ 3-2-3 시간 팽창', t: '16강의 · 공식·그래프 위주', min: 90, go: '#/course/물리학Ⅰ' },
+        { s: '물리학 2-1-3 축전기 ~ 3-2-3 시간 팽창', t: '16강의 · 공식·그래프 위주', min: 90, go: '#/course/물리학' },
         { s: '독서와작문 실전 20문항 · 40분', t: 'OMR로 풀고 오답 노트까지', min: 50, go: '#/mock' },
-        { s: '물리학Ⅰ 실전 20문항 · 40분', t: '틀린 문항은 시각 힌트로 복기', min: 50, go: '#/mock' },
+        { s: '물리학 실전 20문항 · 40분', t: '틀린 문항은 시각 힌트로 복기', min: 50, go: '#/mock' },
         { s: '내일 과목 30분 예고편 — 정치 Ⅰ~Ⅲ 훑기', t: '단원 제목과 코멘트만 눈에 익히기', min: 30, go: '#/course/정치' },
       ],
     },
@@ -11055,10 +11090,10 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
       ],
     },
     {
-      key: 'x07', date: '2026-12-07', tag: '시험 1일차', focus: '독서와작문 · 물리학Ⅰ',
+      key: 'x07', date: '2026-12-07', tag: '시험 1일차', focus: '독서와작문 · 물리학',
       tasks: [
         { s: '독서와작문 치트시트 10분', t: '시험 직전 마지막 요약', min: 10, go: '#/cheat' },
-        { s: '물리학Ⅰ 공식·그래프 한 장', t: '축전기~상대성 공식만', min: 10, go: '#/cheat' },
+        { s: '물리학 공식·그래프 한 장', t: '축전기~상대성 공식만', min: 10, go: '#/cheat' },
       ],
     },
     {
@@ -11144,7 +11179,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
     { k: 'c3', t: '휴대전화·스마트워치 전원 끄고 가방에', d: '시험 중 소지 시 부정행위로 처리될 수 있음' },
     { k: 'c4', t: '답안지 수험번호·성명 기재 확인', d: '첫 장과 OMR 모두. 오기재는 0점 처리 위험' },
     { k: 'c5', t: '시험 시작 10분 전 입실', d: '입실 시각은 학교 공지 확인 — 여기 값은 일반적 안내' },
-    { k: 'c6', t: '과목별 범위·교시 다시 확인', d: '12/07 독서와작문·물리학Ⅰ / 12/08 정치·법과사회·영어Ⅱ / 12/09 생명과학·미적분Ⅰ' },
+    { k: 'c6', t: '과목별 범위·교시 다시 확인', d: '12/07 독서와작문·물리학 / 12/08 정치·법과사회·영어Ⅱ / 12/09 생명과학·미적분Ⅰ' },
     { k: 'c7', t: '오답 노트 10문항만 훑기', d: '새 문제보다 이미 틀린 것' },
     { k: 'c8', t: '치트시트 10분 · 물 마시기', d: '시험 직전 과목 하나만' },
     { k: 'c9', t: '시험 중 질문은 손 들고 감독관에게', d: '옆 사람에게 묻지 않기' },
@@ -11393,9 +11428,16 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
         if (q.type === 'ox') out.push({ subj: s, q: q.q, a: !!q.a, why: q.why || '기존 OX 문항' });
       });
     });
+    // v130 — AI 해설의 ‘함정’ 문장은 대부분 “이렇게 하면 틀린다”는 올바른 조언이라 a:false로 내면
+    //   맞는 문장을 X로 채점한다. 틀린 행동을 지적하는 어미가 분명한 문장만 O로 내고,
+    //   판정 근거가 없는 문장은 문제로 쓰지 않는다.
+    const TRAP_CUE = /안 된다|말 것|틀린다|아니다|오답|감점|위반|넣기|착각|뒤집|혼동|헷갈|확대 해석|단정하면|주의/;
     ORDER.forEach(s => {
       const notes = Object.entries(AINOTE || {}).filter(([id]) => (T[id] || {}).subject === s);
-      notes.forEach(([id, n]) => (n.traps || []).forEach(tr => out.push({ subj: s, q: tr, a: false, why: 'AI 해설 ‘함정’ 문장 — 그대로 믿으면 틀립니다. ' + (n.line || '') })));
+      notes.forEach(([id, n]) => (n.traps || []).forEach(tr => {
+        if (!TRAP_CUE.test(tr)) return;
+        out.push({ subj: s, q: tr, a: true, why: 'AI 해설 ‘함정’ 안내 — 문장 자체는 맞는 지적입니다. ' + (n.line || '') });
+      }));
     });
     ORDER.forEach(s => ((EXTRA.guard || {}).mis || []).forEach(m => { if (m.s === s) out.push({ subj: s, q: m.t, a: false, why: m.why }); }));
     return out;
@@ -11615,7 +11657,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
   /* ---------- 2. 장식 ---------- */
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
   const FOLIO_INK = {
-    '독서와작문': '#B4674A', '물리학Ⅰ': '#4B6A8A', '정치': '#97764F', '영어Ⅱ': '#4E7268',
+    '독서와작문': '#B4674A', '물리학': '#4B6A8A', '정치': '#97764F', '영어Ⅱ': '#4E7268',
     '생명과학': '#6B7A4E', '미적분Ⅰ': '#8E3B2E', '법과사회': '#7A6A3A',
   };
   const isFolio = () => String(document.documentElement.getAttribute('data-skin') || '').indexOf('folio') === 0;
@@ -13567,7 +13609,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
   const JK_BASE = 'https://jellykit.site/tools/';
   const JK_GRP = { calc: '계산기', unit: '단위 변환', stat: '통계·그래프', time: '시간·집중', pdf: 'PDF', img: '이미지', write: '글쓰기', note: '노트·암기', audio: '녹음·듣기' };
   const JK_SUBJ = { mij: '미적분', phy: '물리', bio: '생명과학', pol: '정치', eng: '영어', dok: '독서와 작문', all: '공통' };
-  const JK_SUBJ_KEY = { mij: '미적분Ⅰ', phy: '물리학Ⅰ', bio: '생명과학', pol: '정치', eng: '영어Ⅱ', dok: '독서와작문' };
+  const JK_SUBJ_KEY = { mij: '미적분Ⅰ', phy: '물리학', bio: '생명과학', pol: '정치', eng: '영어Ⅱ', dok: '독서와작문' };
   const JK_TOOLS = (() => {
     const seen = new Set(); const out = [];
     [
@@ -14988,7 +15030,7 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
       const v = vals[i], len = Math.max(1, track * v / max), y = top + i * rowH;
       const share = Math.round(v / total * 1000) / 10;
       const tip = esc(r.subj + ' · ' + nf(v) + M.unit + ' · 전체의 ' + share + '% · ' + r.n + '회차');
-      const lab = nar ? (r.subj.length > 5 ? SHORT[r.subj] + ' ' : '') + r.subj.replace('독서와작문', '독서').replace('생명과학', '생명').replace('물리학Ⅰ', '물리').replace('미적분Ⅰ', '미적분').replace('법과사회', '법과').replace('영어Ⅱ', '영어').replace('정치', '정치') : r.subj;
+      const lab = nar ? (r.subj.length > 5 ? SHORT[r.subj] + ' ' : '') + r.subj.replace('독서와작문', '독서').replace('생명과학', '생명').replace('물리학', '물리').replace('미적분Ⅰ', '미적분').replace('법과사회', '법과').replace('영어Ⅱ', '영어').replace('정치', '정치') : r.subj;
       return `<g class="v95-c1-row">
         <text class="lb" x="${left - 8}" y="${y + (rowH - 10) / 2 + 10}" text-anchor="end">${esc(lab)}</text>
         <rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}" data-tip="${tip}"></rect>
@@ -15772,6 +15814,15 @@ function v99MinText(ms) {
   return h ? `${h}시간 ${r}분` : `${r}분`;
 }
 function v99Dday() { try { return examInfo().label; } catch (e) { return 'D-1'; } }
+/* v131 — 배지도 실제 다음 교시로 만든다('내일 09:10 첫 교시' 고정 금지) */
+function v99D1Badge() {
+  try {
+    const n = (typeof d1Next === 'function') ? d1Next() : null;
+    if (!n || !n.slot) return v99Dday() + ' · 시험 종료';
+    const t = String(n.slot.time).split(/[–~-]/)[0].trim();
+    return v99Dday() + ' · ' + d1RelDay(n.slot.d) + ' ' + t + ' ' + n.slot.p + '교시';
+  } catch (e) { return 'D-1 · 실전 센터'; }
+}
 
 /* ───────────────────────────── ① 배너 10개 ───────────────────────────── */
 function v99BannerData() {
@@ -15786,9 +15837,9 @@ function v99BannerData() {
       go: '시험범위 보드 →', href: '#/scope', i: '01'
     },
     {
-      id: 'phy', badge: '2교시 · 물리학Ⅰ', b: ['#0C2A4A', '#155E75', '#7DD3FC'],
+      id: 'phy', badge: '2교시 · 물리학', b: ['#0C2A4A', '#155E75', '#7DD3FC'],
       title: '축전기 · 특수상대성 치트시트',
-      desc: `${V7CHEAT.subjects.includes('물리학Ⅰ') ? 'C=Q/V · U=½CV² · 시간 팽창·길이 수축까지 한 페이지' : '치트시트에서 핵심 공식만 모아 봅니다.'}`,
+      desc: `${V7CHEAT.subjects.includes('물리학') ? 'C=Q/V · U=½CV² · 시간 팽창·길이 수축까지 한 페이지' : '치트시트에서 핵심 공식만 모아 봅니다.'}`,
       go: '10분 치트시트 →', href: '#/cheat', i: '02'
     },
     {
@@ -15822,7 +15873,7 @@ function v99BannerData() {
       go: '시험 신호 보기 →', href: '#/comments', i: '07'
     },
     {
-      id: 'd1x', badge: 'D-1 · 내일 09:10 첫 교시', b: ['#0A3A3F', '#0E7490', '#34D399'],
+      id: 'd1x', badge: v99D1Badge(), b: ['#0A3A3F', '#0E7490', '#34D399'],
       title: 'D-1 실전 센터 — 10가지',
       desc: '15분 압축팩 · 실시간 카운트다운 · 함정 모아보기 · 암기 소거 토글 · 스프린트 타이머 · 30초 훑기 · O/X 퀴즈 · 밤/아침 분배.',
       go: '실전 센터 열기 →', href: '#/d1', i: '08'
@@ -17089,6 +17140,26 @@ document.addEventListener('focusin', (e) => {
   };
 
   /* ---------------------------------- 시간 계산 ---------------------------------- */
+  /* v131 — 하드코딩된 '내일' 대신 실제 날짜로 상대 표기를 계산한다. */
+  function d1RelDay(dstr) {
+    try {
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const d = new Date(String(dstr) + 'T00:00:00');
+      const diff = Math.round((d.getTime() - t.getTime()) / 86400000);
+      if (diff === 0) return '오늘';
+      if (diff === 1) return '내일';
+      if (diff === 2) return '모레';
+      return String(dstr).slice(5).replace('-', '/');
+    } catch (e) { return '시험'; }
+  }
+  /* 압축팩·손필기 대상 = 다음 시험일(시험이 끝났으면 1일차) */
+  function d1PackDay() {
+    try {
+      const n = d1Next();
+      if (n && n.slot && n.slot.day) return n.slot.day;
+    } catch (e) { }
+    return EXAM_DAYS[0];
+  }
   const d1Pad = (n) => String(n).padStart(2, '0');
   const d1Key = (d) => d.getFullYear() + '-' + d1Pad(d.getMonth() + 1) + '-' + d1Pad(d.getDate());
   const d1HM = (t) => d1Pad(t.getHours()) + ':' + d1Pad(t.getMinutes());
@@ -17140,7 +17211,7 @@ document.addEventListener('focusin', (e) => {
     const d0 = EXAM_DAYS[0] || { slots: [] };
     const out = [];
     (d0.slots || []).slice(0, 2).forEach((s) => (s.subjs || []).forEach((x) => out.push(x)));
-    return out.length ? out : ['독서와작문', '물리학Ⅰ'];
+    return out.length ? out : ['독서와작문', '물리학'];
   }
 
   /* ---------------------------------- 데이터: 함정 ---------------------------------- */
@@ -17198,7 +17269,10 @@ document.addEventListener('focusin', (e) => {
           const q = d1Claim(raw);
           if (q.length < 8) return;
           const fix = d1Fix(raw);
-          bank[t.subject].push({ q: q, ans: false, why: fix || 'AI 해설의 함정 포인트 — 정확한 표현으로 다시 확인하세요.', unit: t.title || '', id: id, i: i });
+          // v130 — 보정 문장(‘ — ’ 뒤)이 없는 함정 항목은 실제로는 올바른 암기·조언 문장이라
+          //   X로 내면 오채점이 된다(독서 16·물리 15건). 보정이 없는 항목은 문제로 쓰지 않는다.
+          if (!fix) return;
+          bank[t.subject].push({ q: q, ans: false, why: fix, unit: t.title || '', id: id, i: i });
         }
       });
     });
@@ -17276,9 +17350,23 @@ document.addEventListener('focusin', (e) => {
   }
 
   /* ============================ 01 · 15분 압축팩 ============================ */
+  /* v131 — 안내문도 날짜에서 만든다(고정 '내일 09:10부터 3일간 6과목' 금지) */
+  function d1Lede() {
+    try {
+      const d0 = d1PackDay();
+      const rest = EXAM_DAYS.filter((d) => d.d >= d0.d);
+      const first = (d0.slots || [])[0];
+      const start = first ? String(first.time).split(/[–~-]/)[0].trim() : '09:10';
+      const days = rest.length || 1;
+      const subjN = rest.reduce((a, d) => a + (d.slots || []).reduce((b, s) => b + (s.subjs || []).length, 0), 0);
+      const tail = days > 1 ? `${days}일간 ${subjN}과목` : `${subjN}과목`;
+      return `${d1RelDay(d0.d)} ${start}부터 ${tail}. 지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.`;
+    } catch (e) { return '지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.'; }
+  }
   function d1F1() {
-    const subs = d1FirstDaySubjects();
-    const d0 = EXAM_DAYS[0] || { lab: '12/07 (월)' };
+    const d0 = d1PackDay() || EXAM_DAYS[0] || { lab: '12/07 (월)' };
+    const subs = ((d0.slots || []).slice(0, 2).reduce((a, s) => a.concat(s.subjs || []), [])).filter(Boolean);
+    if (!subs.length) subs.push(...d1FirstDaySubjects());
     const cols = subs.map((s) => {
       const c = (V7CHEAT.items || {})[s] || {};
       const rows = (c.secs || []).slice(0, 3).map((sec) => `<div class="d1x-mini">
@@ -17293,7 +17381,7 @@ document.addEventListener('focusin', (e) => {
         ${traps ? `<div class="d1x-traps"><h4>함정</h4><ul>${traps}</ul></div>` : ''}
       </article>`;
     }).join('');
-    return d1Card(1, '내일 1·2교시 <em>15분 압축팩</em>',
+    return d1Card(1, `${d1RelDay(d0.d)} ${esc((d0.slots || []).map((s) => s.p).join('·'))}교시 <em>15분 압축팩</em>`,
       `<b>${esc(d0.lab)}</b> ${esc((d0.slots || []).map((s) => s.p + '교시 ' + (s.subjs || []).join('·')).join(' / '))} — 시험 직전 15분에 볼 것만 모았습니다.`,
       `<div class="d1x-packbar">
         <button class="btn btn-pri btn-sm" data-d1-timer="15">15분 압축 시작</button>
@@ -17430,10 +17518,10 @@ document.addEventListener('focusin', (e) => {
     { t: 'OMR 마킹은 문항 번호를 소리 없이 짚고 한 칸씩 — 밀림이 가장 흔한 감점', g: '공통' },
     { t: '답안지 옮겨 적기: 마지막 5분은 새 문제 대신 옮긴 답 검산', g: '공통' },
     { t: '모르는 문항은 표시만 하고 넘기기 — 1문항에 3분 이상 쓰지 않기', g: '공통' },
-    { t: 'v = fλ 는 f·λ가 반비례 — 파장이 길면 진동수가 작다', g: '물리학Ⅰ' },
-    { t: '진폭은 2A로 쓰는 자리가 있다 — A(최댓값)와 진폭을 바꿔 쓰지 않기', g: '물리학Ⅰ' },
-    { t: 'E = hc/λ — 파장이 길수록 에너지는 작다(방향·부호 확인)', g: '물리학Ⅰ' },
-    { t: 'C = εS/d — d는 분모, 간격이 커지면 C는 작아진다', g: '물리학Ⅰ' },
+    { t: 'v = fλ 는 f·λ가 반비례 — 파장이 길면 진동수가 작다', g: '물리학' },
+    { t: '진폭은 2A로 쓰는 자리가 있다 — A(최댓값)와 진폭을 바꿔 쓰지 않기', g: '물리학' },
+    { t: 'E = hc/λ — 파장이 길수록 에너지는 작다(방향·부호 확인)', g: '물리학' },
+    { t: 'C = εS/d — d는 분모, 간격이 커지면 C는 작아진다', g: '물리학' },
     { t: '정적분 넓이는 절댓값 — 교점을 먼저 찾아 구간을 나눈다', g: '미적분Ⅰ' },
     { t: '기함수 대칭이면 ∫₋ₐᵃ f = 0 — 우함수는 2∫₀ᵃ로 바꿔 계산', g: '미적분Ⅰ' },
     { t: '적분 계산은 마지막에 부호·계수를 한 번 더 확인', g: '미적분Ⅰ' },
@@ -17476,7 +17564,7 @@ document.addEventListener('focusin', (e) => {
     if (done) {
       const pct = Math.round(q.score / list.length * 100);
       body = `<div class="d1x-score"><b>${q.score}<span>/${list.length}</span></b>
-        <p>${pct >= 80 ? '아주 좋습니다 — 내일 그대로 갑니다.' : pct >= 50 ? '절반 넘겼습니다. 틀린 것만 04번 소거 토글로.' : '틀린 문항을 해설로 다시 보고 한 번 더.'}</p>
+        <p>${pct >= 80 ? '아주 좋습니다 — 이대로 갑니다.' : pct >= 50 ? '절반 넘겼습니다. 틀린 것만 04번 소거 토글로.' : '틀린 문항을 해설로 다시 보고 한 번 더.'}</p>
         <div class="d1x-sbtns"><button class="btn btn-pri btn-sm" data-d1-qretry="1">새 10문항</button></div></div>
         ${q.wrong.length ? `<ul class="d1x-wrong">${q.wrong.map((w) => `<li><b>${w.ans ? 'O' : 'X'}</b><span>${esc(w.q)}</span><em>${esc(w.why)}</em></li>`).join('')}</ul>` : ''}`;
     } else {
@@ -17522,7 +17610,7 @@ document.addEventListener('focusin', (e) => {
         <b>${esc(s.subjs.join(' · '))}</b><small>${esc(s.time)}</small></div>`).join('')}
     </div>`).join('');
     return d1Card(9, '3일 시간표 · <em>준비물 · 컨디션</em>',
-      '월(독서와작문·물리학Ⅰ) / 화(정치·영어Ⅱ) / 수(생명과학·미적분Ⅰ) — 교시 시각 그대로.',
+      '월(독서와작문·물리학) / 화(정치·영어Ⅱ) / 수(생명과학·미적분Ⅰ) — 교시 시각 그대로.',
       `<div class="d1x-days">${days}</div>
       <div class="d1x-board">
         <div><h4>준비물</h4><ul class="d1x-chklist tight">${prepRows}</ul></div>
@@ -17556,7 +17644,7 @@ document.addEventListener('focusin', (e) => {
     const p = d1SplitPlan();
     const rows = p.rows.map((r) => `<tr><td class="d1x-td-w">${esc(r.w)}</td><td class="d1x-td-m">${r.min}분</td>
       <td><b>${esc(r.what)}</b><small>${esc(r.how)}</small></td></tr>`).join('');
-    return d1Card(10, '오늘 밤 vs <em>내일 아침</em>',
+    return d1Card(10, `${d1RelDay(d1PackDay().d)} 시험 전 밤 vs <em>아침</em>`,
       '남은 시간을 실제 시각으로 계산해 나눠 줍니다. 새로고침하면 지금 시각으로 다시 잡습니다.',
       `<p class="d1x-count">지금 <b>${esc(d1HM(p.now))}</b> · 취침까지 <b>${p.nightMin}분</b> — 그중 공부는 25분 스프린트로 끊어서.</p>
       <div class="d1x-tblwrap"><table class="d1x-tbl"><thead><tr><th>시간대</th><th>분</th><th>무엇을</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -17567,7 +17655,7 @@ document.addEventListener('focusin', (e) => {
   /* ============================ 화면 ============================ */
   function v103View() {
     const n = d1Next();
-    const lab = n.state === 'done' ? '시험 종료' : (n.state === 'now' ? '시험 진행 중' : examInfo().label + ' · 내일');
+    const lab = n.state === 'done' ? '시험 종료' : (n.state === 'now' ? '시험 진행 중' : d1RelDay(n.slot.d));
     const head = `${n.slot ? esc(n.slot.lab + ' ' + n.slot.p + '교시 ' + n.slot.subjs.join(' · ')) : '2차고사 3일'}`;
     const nav = [
       [1, '압축팩'], [2, '카운트다운'], [3, '함정'], [4, '소거'], [5, '스프린트'],
@@ -17579,7 +17667,7 @@ document.addEventListener('focusin', (e) => {
         <div class="d1x-hero-l">
           <span class="d1x-kicker">D-1 실전 센터 · 10가지</span>
           <h1 class="d1x-h1">${lab}<em>${head}</em></h1>
-          <p class="d1x-lede">내일 09:10부터 3일간 6과목. 지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.</p>
+          <p class="d1x-lede">${esc(d1Lede())}</p>
         </div>
         <div class="d1x-hero-r">
           <div class="d1x-big"><b id="d1xHeroCd">${n.state === 'done' ? '—' : d1Clock(n.ms)}</b><span>${n.state === 'now' ? '시험 종료까지' : '다음 시험까지'}</span></div>
@@ -17837,10 +17925,10 @@ document.addEventListener('focusin', (e) => {
      · v6.js의 IIFE 안(V103 뒤, 부팅 직전)에 삽입된다. 기존 함수·데이터는 읽기만 한다.
      ══════════════════════════════════════════════════════════════════════ */
 
-  const V106_SUBJECTS = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ'];
+  const V106_SUBJECTS = ['독서와작문', '물리학', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ'];
   const V106_ADVICE = {
     '독서와작문': '제목·주제는 “글 전체를 덮는가” 하나로 판정하고, 논증 지문은 주장→이유→근거→예상 반론 네 칸으로 정리하세요. 2차 범위 지문이 1차보다 어렵다고 했으니, 같은 지문을 두 번 읽되 두 번째는 문단 역할을 표시하며 읽는 것이 좋습니다.',
-    '물리학Ⅰ': '공식 대입 문항이 반드시 나온다고 했습니다. 단위를 먼저 맞추고, 조건(운동 방향·기준계)을 문제지에 표시하세요. 전기용량·광전효과·경로차처럼 공식이 갈리는 지점만 따로 카드로 만들어 반복하세요.',
+    '물리학': '공식 대입 문항이 반드시 나온다고 했습니다. 단위를 먼저 맞추고, 조건(운동 방향·기준계)을 문제지에 표시하세요. 전기용량·광전효과·경로차처럼 공식이 갈리는 지점만 따로 카드로 만들어 반복하세요.',
     '정치': '별표가 붙은 곳이 곧 답안의 뼈대입니다. 대통령제·의원내각제 비교, 국회의 권한, 헌법재판소 심판 두 가지를 표로 묶고, 조문 번호보다 주체·대상·절차를 외우세요.',
     '영어Ⅱ': '어법은 밑줄 친 표현의 문법적 역할을 먼저 판단하고, 빈칸은 절대 비우지 마세요. 간접 의문문 어순과 가정법 동사원형은 서술형으로도 나올 수 있으니 문장을 직접 써 보세요.',
     '생명과학': '분류 8단계·3역 6계는 그림을 그려 가며 외우고, 감수분열의 의의와 유전자 빈도 계산은 문제로 풀어야 늘어납니다. 별표·동그라미가 붙은 분류군만 따로 표로 정리하세요.',
@@ -17848,7 +17936,7 @@ document.addEventListener('focusin', (e) => {
   };
   const V106_TREND = {
     '독서와작문': '2차 범위 지문의 난도가 올라갔고, 제목·주제·주제 통합·재구성처럼 글 전체 구조를 묻는 문항이 반복됩니다. AI 관련 모의고사 지문도 예고되었습니다.',
-    '물리학Ⅰ': '공식 대입형과 그래프 해석형이 중심입니다. 상대성이론·광전효과·파동의 경로차처럼 조건을 붙여 헷갈리게 만드는 문항이 반복됩니다.',
+    '물리학': '공식 대입형과 그래프 해석형이 중심입니다. 상대성이론·광전효과·파동의 경로차처럼 조건을 붙여 헷갈리게 만드는 문항이 반복됩니다.',
     '정치': '별표로 강조한 개념이 그대로 출제 포인트가 됩니다. 정부 형태 비교, 국회의 권한, 헌법재판소 심판, 지방자치가 축입니다.',
     '영어Ⅱ': '어법·어휘 밑줄형과 빈칸 추론이 중심이고, 같은 용법을 고르는 문항이 반복됩니다. 수행평가 제출 규정 변경도 함께 확인하세요.',
     '생명과학': '분류 단원의 암기량이 많고, 감수분열·자연선택·유전자 빈도 계산이 출제 포인트입니다. 별표·동그라미 지시가 유난히 많은 과목입니다.',
@@ -18424,7 +18512,7 @@ document.addEventListener('focusin', (e) => {
 
   const V108_LEC = [
     ['독서와작문', '독서와작문', 'lec1.mp4', 'https://exam2-lec-vid-1.deed.page/', '제목·주제 판정법, 악의 평범성, 로봇의 도덕적 지위, 주제 통합 6단계'],
-    ['물리학Ⅰ', '물리학Ⅰ', 'lec2.mp4', 'https://exam2-lec-vid-1.deed.page/', '전기용량·정전기·자기장·광전효과·파동의 경로차'],
+    ['물리학', '물리학', 'lec2.mp4', 'https://exam2-lec-vid-1.deed.page/', '전기용량·정전기·자기장·광전효과·파동의 경로차'],
     ['정치', '정치', 'lec3.mp4', 'https://exam2-lec-vid-1.deed.page/', '입헌주의, 정부 형태 비교, 국회의 권한, 헌법재판소'],
     ['영어Ⅱ', '영어Ⅱ', 'lec4.mp4', 'https://exam2-lec-vid-1.deed.page/', '어법 밑줄형, 간접 의문문, 가정법, 빈칸 추론'],
     ['생명과학', '생명과학', 'lec5.mp4', 'https://exam2-lec-vid-2.deed.page/', '항상성, 세포 분열·감수분열, 유전자 빈도, 분류 8단계'],
@@ -18588,13 +18676,13 @@ document.addEventListener('focusin', (e) => {
 
   /* ─────────────── 교과서 7개 ─────────────── */
   const V108_TB = {
-    '독서와작문': { book: '독서와 작문 (비상교육)', units: [['4단원', '사회·문화 — 악의 평범성', '134~161쪽', ['아렌트의 사유의 거부', '아이히만 재판', '주장·근거·예상 반론']], ['4단원', '사회·문화 — 환경·인류세·기후', '162~181쪽', ['인류세와 지구 위기', '소비→생산→노동→생태', '설득하는 글쓰기']], ['4단원', '인문·예술 — 로봇의 도덕적 지위', '182~201쪽', ['속성론 vs 관계론', '도덕적 지위의 조건', '유일한 기준은 없다']], ['5단원', '문학 — 태도 변화·서사', '202~211쪽', ['인물의 태도 변화', '서술자의 시선', '작품의 짜임']], ['6단원', '쓰기·주제 통합', '212~221쪽', ['주제 통합 6단계', '재구성', '공간 순서·비교대조']]] },
-    '물리학Ⅰ': { book: '물리학Ⅰ (비상교육)', units: [['2단원', '전기와 자기', '98~146쪽', ['전기용량 C=Q/V', '평행판 C=εS/d', '정전기 유도·전기장']], ['2단원', '전자기 유도', '147~166쪽', ['패러데이 법칙', '렌츠 법칙', '유도 전류의 방향']], ['3단원', '파동과 빛', '167~194쪽', ['굴절·전반사', '렌즈 공식', '경로차와 간섭']], ['3단원', '광전효과', '195~210쪽', ['E=hc/λ', '일함수', '문턱 진동수']]] },
-    '정치': { book: '정치와 법 (비상교육)', units: [['Ⅰ', '민주 정치와 법', '10~52쪽', ['입헌주의·마그나 카르타', '법치주의', '기본권 보장']], ['Ⅱ', '민주 국가의 정부 형태', '54~96쪽', ['대통령제 vs 의원내각제', '우리나라 정부 형태', '국회의 권한']], ['Ⅲ', '민주 국가의 정치 과정', '98~140쪽', ['정당·이익집단·NGO', '선거', '지방자치']], ['부록', '헌법재판', '141~160쪽', ['위헌법률심판', '헌법소원', '탄핵 심판']]] },
-    '영어Ⅱ': { book: '영어Ⅱ (능률교육)', units: [['Lesson 3', 'Life is Sum of Choices', '교과서 해당 단원', ['선택과 결과', '가정법', '간접 의문문']], ['Lesson 4', 'Create a Greener Tomorrow', '교과서 해당 단원', ['e-waste', '환경 문제', '어법 밑줄형']], ['10월', '고2 전국 모의고사', '모의고사 지문', ['빈칸 추론', '순서 배열', '어휘·어법']]] },
-    '생명과학': { book: '생명과학Ⅰ (비상교육)', units: [['Ⅲ', '항상성과 몸의 조절', '120~199쪽', ['신경계·호르몬', '체온·삼투압 조절', '면역과 히스타민']], ['Ⅲ', '세포 분열', '160~180쪽', ['체세포 분열', '감수분열의 의의', '유전적 다양성']], ['Ⅲ', '유전', '181~199쪽', ['멘델 법칙', '유전자 빈도 계산', '자연선택설']], ['Ⅳ', '생물의 분류', '200~215쪽', ['분류 8단계', '3역 6계', '학명 이명법']]] },
-    '미적분Ⅰ': { book: '미적분Ⅰ (비상교육)', units: [['Ⅱ', '함수의 극한과 연속', '30~58쪽', ['극한값 계산', '연속의 정의', '삼각함수 극한']], ['Ⅱ', '미분', '59~98쪽', ['미분계수', '접선의 방정식', '최대·최소']], ['Ⅱ', '적분', '99~130쪽', ['부정적분', '정적분의 성질', '기함수·우함수']], ['Ⅱ', '정적분의 활용', '131~150쪽', ['넓이', '부피', '속도와 거리']]] },
-    '법과사회': { book: '법과 사회 (비상교육)', units: [['Ⅰ', '법의 이념과 원리', '10~48쪽', ['정의·평등·자유', '죄형법정주의', '소급효 금지']], ['Ⅱ', '개인 생활과 법', '50~92쪽', ['민법·계약', '불법행위', '가족법']], ['Ⅲ', '사회 생활과 법', '94~136쪽', ['근로기준법', '법정 근로시간', '임금 지급 원칙']]] },
+    '독서와작문': { book: '독서와 작문 (천재교과서, 천경록·김주환·박의용·박찬용·최승식) · 2022 개정 · 시험범위 4~6단원 134~221쪽', units: [['4단원', '다양한 관점으로 읽기와 쓰기', '134쪽부터', ['4-(1) 사회·문화 분야의 글 읽기 — 「아이히만과 악의 평범성」', '사유의 무능력·말하기의 무능력', '4-(2) 논증하는 글 쓰기 — 「타자에 대한 상상력」']], ['5단원', '깨달음을 얻는 읽기와 쓰기', '쪽수 확인 중', ['5-(1) 인문·예술 분야의 글 읽기 — 「로봇, 마음 그리고 우리」(신상규)', '실재론적 관점(속성) vs 관계론적 관점(관계)', '5-(2) 정서 표현과 자기 성찰의 글 쓰기 — 「안테나를 안으로도 향하게 하라」(최인아)', '수필 vs 일기(해석 vs 기록)']], ['6단원', '미래를 여는 독서와 작문', '~221쪽', ['6-(1) 주제 통합적 읽기와 학습을 위한 글 쓰기 — 「인류의 미래에 관한 두 가지 관점」·「한국 비무장 지대의 교훈」·「우리는 기술에 희망을 걸 수 있다」', '6-(2) 매체의 특성을 고려한 읽기와 쓰기 — 「뉴스레터로 보는 기후 위기」', '비관론·낙관론 대조와 근거 평가']]] },
+    '물리학': { book: '물리학 (천재교과서, 최혁준 외) · 2022 개정 · 시험범위 Ⅱ-1-3 축전기의 활용 ~ Ⅲ-2-3 (98~194쪽)', units: [['Ⅰ', '힘과 에너지 — 1. 운동과 안정성 / 2. 에너지와 전환', '범위 밖', ['속도와 가속도·뉴턴 운동 법칙·구조물의 안정성', '일-에너지 정리·역학적 에너지 보존', '열과 에너지 전환·열효율']], ['Ⅱ-1', '전기와 자기 — 1. 전기장과 에너지', '98쪽부터(공식 범위 시작)', ['전기장과 전위차', '저항의 연결과 소비 전력', '축전기의 활용 — 전기용량 C=Q/V, 평행판 C=εS/d, 충전·방전']], ['Ⅱ-2', '전기와 자기 — 2. 자기장과 유도', '쪽수 확인 중', ['물질의 자성 — 강자성·상자성·반자성', '전류의 자기 작용 — 직선·원형 전류, 솔레노이드', '전자기 유도 — 패러데이 법칙·렌츠 법칙']], ['Ⅲ-1', '빛과 물질 — 1. 빛의 이해', '쪽수 확인 중', ['빛의 중첩과 간섭', '빛의 굴절·전반사', '빛의 이중성(광전 효과) · 물질의 이중성(드브로이 파장 λ=h/mv)']], ['Ⅲ-2', '빛과 물질 — 2. 물질의 이해', '194쪽까지(공식 범위 끝)', ['에너지 준위', '에너지띠와 반도체(pn 접합)', '특수 상대성 이론 — 동시성의 상대성, 시간 팽창 Δt=γΔt₀, 길이 수축 L=L₀/γ']]] },
+    '정치': { book: '정치 (2022 개정, 학교 채택본) · 공식 범위 Ⅰ~Ⅲ, 시민단체(NGO) 단원은 제외 · 출판사·저자는 채택본 확인 필요', units: [['Ⅰ', '시민 생활과 정치', '쪽수 확인 중', ['정치의 의미·기능', '민주주의의 이념과 모델', '국가·헌법의 기본 원리', '기본권의 내용과 제한']], ['Ⅱ', '정치 과정과 참여', '쪽수 확인 중', ['정치 과정과 시민 참여', '정당·이익집단(NGO는 제외)', '선거와 선거 제도 — 소선거구제·중대선거구제, 사표, 게리맨더링', '미디어와 여론']], ['Ⅲ', '민주 국가의 정부 형태', '94~129쪽(교과서 사진 확인)', ['대통령제·의원내각제·2원집정부제', '국회 — 구성·입법·재의결·예산 통제', '대통령과 행정부·법원과 헌법재판소', '지방 자치']]] },
+    '영어Ⅱ': { book: 'High School EnglishⅡ (NE능률, 오선영·전형주·조은비·김주혜·신유승·김은정) · 2022 개정', units: [['Lesson 3', 'Life Is a Sum of Choices', '교과서 해당 단원', ['선택과 결과', '가정법 과거·과거완료', '간접 의문문']], ['Lesson 4', 'Create a Greener Tomorrow', '교과서 해당 단원', ['e-waste와 환경 문제', 'have + 목적어 + p.p.', '병렬 구조·어법 밑줄형']], ['10월', '고2 전국연합학력평가', '모의고사 지문', ['빈칸 추론', '순서 배열', '어휘·어법']]] },
+    '생명과학': { book: '생명과학 (미래엔, 오현선·강희정·정종우·이일규·김대준·최종훈) · 2022 개정 · 시험범위 120~199쪽(Ⅱ-3 방어 작용 ~ Ⅲ 끝)', units: [['Ⅱ-1·2', '신경자극전도와 시냅스전달 · 신경계와 항상성', '87~117쪽(범위 밖)', ['신경자극 전도와 시냅스 전달', '사람의 신경계', '항상성 유지']], ['Ⅱ-3', '우리 몸의 방어 작용 — 01 병원체와 방어 작용', '121~127쪽', ['병원체 4종(세균·바이러스·원생생물·곰팡이)', '1·2·3차 방어', '염증·식세포·인터페론']], ['Ⅱ-3', '우리 몸의 방어 작용 — 02 항원항체반응과 혈액형', '128~131쪽', ['항원-항체 특이성', 'ABO 혈액형의 응집원·응집소와 응집 판정', '수혈 가능 여부']], ['Ⅱ-3', '우리 몸의 방어 작용 — 03 백신의 작용 원리와 종류', '132~137쪽', ['능동 면역(백신) vs 수동 면역(항체 주입)', '기억세포와 면역 기억', '백신의 종류']], ['Ⅲ-1', '생명의 연속성과 다양성 — 01 염색체, DNA, 유전자', '149~153쪽', ['DNA와 유전자', '대립유전자·동형·이형', '염색체 구조']], ['Ⅲ-1', '생명의 연속성과 다양성 — 02 생식세포 형성의 중요성', '154~161쪽', ['체세포분열 vs 감수분열', '교차·독립적 분리', '염색체 수 유지와 유전적 다양성']], ['Ⅲ-2', '생물의 진화와 다양성 — 01 생물의 진화', '165~171쪽', ['다윈 자연선택설', '유전자풀·유전자 빈도', '병목 효과·창시자 효과']], ['Ⅲ-2', '생물의 진화와 다양성 — 02 생물의 분류체계', '172~177쪽', ['계통수 읽기', '분류 8단계', '3역 6계·이명법']], ['Ⅲ-2', '생물의 진화와 다양성 — 03 식물의 분류', '178~183쪽', ['식물 4분류군(선태·양치·겉씨·속씨)', '관다발·종자·꽃의 유무']], ['Ⅲ-2', '생물의 진화와 다양성 — 04 동물의 분류', '184~190쪽', ['동물 9문', '발생 — 원구의 운명(선구·후구)', '좌우대칭·삼배엽']], ['Ⅲ', '창의 활동·대단원 마무리', '194~199쪽', ['창의 활동 194쪽', '대단원 마무리 196쪽', '시험범위 끝 199쪽']]] },
+    '미적분Ⅰ': { book: '미적분Ⅰ (미래엔, 황선욱 외) · 2022 개정 · 시험범위 Ⅱ-2-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ 끝 (87~159쪽)', units: [['Ⅱ-2', '도함수의 활용 — 03 함수의 증가와 감소, 극대와 극소', '87~93쪽', ['증가·감소 판정', '극대·극소', '그래프 개형']], ['Ⅱ-2', '도함수의 활용 — 04 함수의 그래프', '94~98쪽', ['그래프 개형', '점근선과 미분']], ['Ⅱ-2', '도함수의 활용 — 05 방정식과 부등식에의 활용', '99~101쪽', ['실근 개수', '부등식 증명']], ['Ⅱ-2', '도함수의 활용 — 06 속도와 가속도', '102~104쪽', ['속도와 가속도', '위치·이동 거리']], ['Ⅱ-2', '중단원 마무리·대단원 평가(Ⅱ)', '105~117쪽', ['중단원 마무리 105쪽', '대단원 평가 110쪽']], ['Ⅲ-1', '적분 — 01 부정적분 / 02 정적분', '118~134쪽', ['부정적분 +C', '정적분의 정의와 성질(134쪽)', '우함수·기함수']], ['Ⅲ-2', '적분 — 01 넓이 / 02 속도와 거리', '140~159쪽', ['곡선과 x축 사이의 넓이', '두 곡선 사이의 넓이', '속도와 거리(145쪽)']]] },
+    '법과사회': { book: '법과 사회 (2022 개정, 학교 채택본) · 이번 시험 미응시(참고) · 출판사·저자는 채택본 확인 필요', units: [['Ⅱ', '법의 이해와 적용', '쪽수 확인 중', ['죄형법정주의와 파생 원칙', '법의 해석과 적용']], ['Ⅲ', '사회생활과 법', '69~109쪽(공지 범위)', ['범죄의 성립과 형사 절차', '청소년의 근로 보호']]] },
   };
   function v108Textbooks() {
     const subs = Object.keys(V108_TB);
@@ -18606,7 +18694,7 @@ document.addEventListener('focusin', (e) => {
       <section class="course-head">
         <span class="eyebrow">교과서 7개 · 단원·쪽수 정리</span>
         <h1 class="course-title">교과서 <em>단원 순서</em>로 정리</h1>
-        <p class="lead muted" style="margin-top:8px">공식 시험범위의 단원·쪽수 순서에 맞춰 핵심 개념·공식·학습 포인트를 정리했습니다. <b>교과서 원문 스캔 이미지가 아니라 정리본</b>이므로, 지문 원문은 교과서로 확인하세요.</p>
+        <p class="lead muted" style="margin-top:8px">응시 6과목 + 참고 1과목(법과사회)의 <b>실제 채택 교과서(2022 개정)</b> 단원·쪽수 순서에 맞춰 핵심 개념·공식·학습 포인트를 정리했습니다. 출판사·저자는 학교 채택본과 교과서 차례로 대조했고, 확인하지 못한 쪽수는 그대로 표시했습니다. <b>교과서 원문 스캔 이미지가 아니라 정리본</b>이므로, 지문 원문은 교과서로 확인하세요.</p>
       </section>
       <div class="tb-tabs">${subs.map(x => `<button class="tb-tab ${x === s ? 'on' : ''}" data-tb-subj="${esc(x)}">${esc(x)}</button>`).join('')}</div>
       <div class="tb-book"><b>${esc(tb.book)}</b><span>${esc(s)} · ${tb.units.length}개 단원</span></div>
@@ -18781,15 +18869,15 @@ document.addEventListener('focusin', (e) => {
 
   /* ══════════════════════════════════════════════════════════════════════
      V110 — 2026-12-06 (pickle-letsgo) · 손필기 8장 + 나노바나나 프로 실사 인포그래픽
-       · #/handwrite — 내일(12/07) 1교시 독서와작문 4장 · 2교시 물리학Ⅰ 4장을 크게 본다
+       · #/handwrite — 내일(12/07) 1교시 독서와작문 4장 · 2교시 물리학 4장을 크게 본다
        · 홈 D-1 영역·D-1 실전 센터에 손필기 띠(8장 썸네일)를 놓는다
        · 확대 보기(＋/－/맞춤/끌기/방향키/더블클릭 2배/ESC) — 순수 DOM, 라이브러리 없음
        · 8단 인포그래픽의 실사 그림은 v6.js if8Nb()가 그린다(이 파일은 손필기만 맡는다)
      ══════════════════════════════════════════════════════════════════════ */
 
-  const HW_SUBJ_ORDER = ['독서와작문', '물리학Ⅰ'];
-  const HW_EXAM = { '독서와작문': '12/07 1교시 · 09:10–10:00', '물리학Ⅰ': '12/07 2교시 · 10:30–11:20' };
-  const HW_ICON = { '독서와작문': 'book', '물리학Ⅰ': 'target' };
+  const HW_SUBJ_ORDER = ['독서와작문', '물리학'];
+  const HW_EXAM = { '독서와작문': '12/07 1교시 · 09:10–10:00', '물리학': '12/07 2교시 · 10:30–11:20' };
+  const HW_ICON = { '독서와작문': 'book', '물리학': 'target' };
 
   function hwItems() {
     try { return (typeof HW !== 'undefined' && HW && HW.items) ? HW.items : []; } catch (e) { return []; }
@@ -18798,6 +18886,26 @@ document.addEventListener('focusin', (e) => {
   function hwBySubj(subj) { return hwItems().filter(x => x.subj === subj); }
   function hwSrc(it) { return (it && (it.src || it.file)) || ''; }
 
+  /* v131 — 손필기 대상(12/07 1·2교시)을 실제 날짜 기준으로 표기 */
+  function hwDayWord() {
+    try {
+      const d0 = EXAM_DAYS[0];
+      if (!d0) return '시험 1일차';
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const diff = Math.round((new Date(d0.d + 'T00:00:00').getTime() - t.getTime()) / 86400000);
+      if (diff === 0) return '오늘';
+      if (diff === 1) return '내일';
+      if (diff === 2) return '모레';
+      return '지난';
+    } catch (e) { return '시험 1일차'; }
+  }
+  function hwDayLabel() {
+    try {
+      const d0 = EXAM_DAYS[0];
+      return (d0 ? d0.lab : '12/07') + (hwDayWord() === '오늘' ? ' · 오늘' : '');
+    } catch (e) { return '12/07'; }
+  }
+
   /* ---------------- 홈 D-1 띠 ---------------- */
   function v110HomeHandwrite() {
     const items = hwItems();
@@ -18805,10 +18913,10 @@ document.addEventListener('focusin', (e) => {
     const thumb = items.map((it, i) => `<a class="hw-th" href="#/handwrite" data-hw-open="${esc(it.id)}" aria-label="${esc(it.title)} 크게 보기">
         <img src="${esc(hwSrc(it))}" alt="${esc(it.subj)} 손필기 ${it.n}" width="${it.w || 1451}" height="${it.h || 1084}" loading="lazy" decoding="async">
         <span class="hw-th-n">${it.n}</span><span class="hw-th-t">${esc(it.subj)}</span></a>`).join('');
-    return `<section class="sec hw-home" id="hwHome" aria-label="내일 시험 손필기 ${items.length}장">
+    return `<section class="sec hw-home" id="hwHome" aria-label="${esc(hwDayWord())} 시험 손필기 ${items.length}장">
       <div class="hw-home-hd">
-        <div><span class="hw-kicker">내일 12/07 · 1·2교시</span>
-          <h2>손필기 <em>${items.length}장</em> — 독서와작문 ${hwBySubj('독서와작문').length} · 물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}</h2>
+        <div><span class="hw-kicker">${esc(hwDayLabel())} · 1·2교시</span>
+          <h2>손필기 <em>${items.length}장</em> — 독서와작문 ${hwBySubj('독서와작문').length} · 물리학 ${hwBySubj('물리학').length}</h2>
           <p class="small muted">나노바나나 프로가 인쇄체로 다시 쓴 핵심 필기입니다. 눌러서 크게 보고, 시험 전 마지막 10분에 훑으세요.</p></div>
         <a class="btn btn-pri btn-sm" href="#/handwrite">손필기 ${items.length}장 크게 보기</a>
       </div>
@@ -18821,8 +18929,8 @@ document.addEventListener('focusin', (e) => {
     const items = hwItems();
     if (!items.length) return '';
     return `<section class="d1x-hw" id="d1xHw">
-      <div class="d1x-hw-hd"><span class="hw-kicker">내일 1·2교시</span><b>손필기 ${items.length}장</b>
-        <span class="small muted">독서와작문 ${hwBySubj('독서와작문').length}장 · 물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}장</span>
+      <div class="d1x-hw-hd"><span class="hw-kicker">${esc(hwDayWord())} 1·2교시</span><b>손필기 ${items.length}장</b>
+        <span class="small muted">독서와작문 ${hwBySubj('독서와작문').length}장 · 물리학 ${hwBySubj('물리학').length}장</span>
         <a class="btn btn-sm btn-pri" href="#/handwrite">전체 크게 보기</a></div>
       <div class="hw-strip d1x-hw-strip">${items.map(it => `<a class="hw-th" href="#/handwrite" data-hw-open="${esc(it.id)}">
         <img src="${esc(hwSrc(it))}" alt="${esc(it.subj)} 손필기 ${it.n}" width="${it.w || 1451}" height="${it.h || 1084}" loading="lazy" decoding="async">
@@ -18863,10 +18971,10 @@ document.addEventListener('focusin', (e) => {
     <main class="wrap hw" id="hwMain">
       <section class="hw-hero">
         <div class="hw-hero-l">
-          <span class="hw-kicker">2026-12-06 밤 · 내일 1·2교시</span>
+          <span class="hw-kicker">${esc(hwDayWord())} 1·2교시 · 손필기</span>
           <h1 class="hw-h1">손필기 <em>${items.length}장</em>으로 마무리</h1>
-          <p class="hw-lede">12/07 1교시 <b>독서와작문</b> ${hwBySubj('독서와작문').length}장, 2교시 <b>물리학Ⅰ</b> ${hwBySubj('물리학Ⅰ').length}장. 수업에 적어 둔 핵심 필기를 나노바나나 프로가 인쇄체로 다시 써서, 손글씨보다 또렷하게 읽힙니다.</p>
-          <div class="hw-chips"><span>${items.length}장</span><span>독서와작문 ${hwBySubj('독서와작문').length}</span><span>물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}</span><span>확대·끌기 지원</span><span>인쇄·PDF</span></div>
+          <p class="hw-lede">12/07 1교시 <b>독서와작문</b> ${hwBySubj('독서와작문').length}장, 2교시 <b>물리학</b> ${hwBySubj('물리학').length}장. 수업에 적어 둔 핵심 필기를 나노바나나 프로가 인쇄체로 다시 써서, 손글씨보다 또렷하게 읽힙니다.</p>
+          <div class="hw-chips"><span>${items.length}장</span><span>독서와작문 ${hwBySubj('독서와작문').length}</span><span>물리학 ${hwBySubj('물리학').length}</span><span>확대·끌기 지원</span><span>인쇄·PDF</span></div>
         </div>
         <div class="hw-hero-r">
           <div class="hw-hero-stack">${items.slice(0, 4).map(it => `<img src="${esc(hwSrc(it))}" alt="" width="240" height="180" loading="lazy" decoding="async">`).join('')}</div>
@@ -19037,8 +19145,8 @@ function v111Registry() {
       ['#/courses', '강의 (단원별)', '회차별 요약·해설·원문'],
       ['#/lectures', '강의 영상', '내장 강의 영상 모아보기'],
       ['#/apps', '학습앱', '회차별 내장 학습앱'],
-      ['#/handwrite', '손필기 8장', '내일 1·2교시 손필기'],
-      ['#/concept', '개념노트 20장', '독서와작문·물리학Ⅰ 손노트'],
+      ['#/handwrite', '손필기 8장', '1일차 1·2교시 손필기'],
+      ['#/concept', '개념노트 20장', '독서와작문·물리학 손노트'],
       ['#/textbooks', '교과서 7탭', '교과서 단원 정리'],
       ['#/info4', '인포 4단', '회차별 4단 인포그래픽'],
       ['#/info8', '인포 8단', '회차별 8단 실사 인포그래픽'],
@@ -19147,10 +19255,10 @@ document.addEventListener('click', (e) => {
 /* V111_END */
 
 /* V112_INSERT — 2026-12-06 (pickle-letsgo)
-   #/concept — 12/07 1일차 두 과목 개념 손노트 20장 (독서와작문 10 · 물리학Ⅰ 10).
+   #/concept — 12/07 1일차 두 과목 개념 손노트 20장 (독서와작문 10 · 물리학 10).
    데이터: data/concept20.json → const CONCEPT20 (build_v6.py가 넣는다). 이미지는 사이트의 concept/*.webp */
 function c20Items() { try { return (typeof CONCEPT20 !== 'undefined' && CONCEPT20 && CONCEPT20.items) ? CONCEPT20.items : []; } catch (e) { return []; } }
-const C20_SUBJ = ['독서와작문', '물리학Ⅰ'];
+const C20_SUBJ = ['독서와작문', '물리학'];
 let c20Tab = '독서와작문';
 let c20Zoom = null;
 
@@ -19163,7 +19271,7 @@ function c20View(h) {
   const rows = list(cur);
   return `<div class="wrap c20">
     <header class="c20-hd">
-      <span class="c20-kicker">내일 12/07 · 1·2교시</span>
+      <span class="c20-kicker">${esc(hwDayLabel())} · 1·2교시</span>
       <h1>개념 손노트 <em>20장</em></h1>
       <p class="c20-lead">문제가 아니라 <b>개념</b>입니다. 흰 종이에 검정 필기와 노란 강조만 쓴 손노트 — 한 장에 개념 하나를 정의·원리·공식·함정까지 담았습니다. 눌러서 크게 보세요.</p>
       <div class="c20-tabs" role="tablist">${C20_SUBJ.map(s => `<button role="tab" aria-selected="${s === cur}" class="c20-tab ${s === cur ? 'on' : ''}" data-c20-tab="${esc(s)}">${esc(s)} <b>${list(s).length}</b></button>`).join('')}</div>
