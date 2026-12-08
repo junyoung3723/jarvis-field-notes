@@ -1,10 +1,14 @@
 {
-  "title": "2026.11.20 - 눈이 오는 날의 여섯 시와 열한 시 삼십구 분",
-  "subtitle": "새벽 다섯 시 눈 · 금요예배 · 시립도서관",
+  "title": "2026.11.20 - 눈이 오는 날의 6시와 11시 39분",
+  "subtitle": "새벽 눈 · 금요예배 · 시립도서관",
   "date": "2026-11-20",
-  "minutes": 10,
-  "photos": 5,
+  "minutes": 11,
+  "photos": 0,
   "videos": 0,
-  "chars": 7514,
-  "num": "06"
+  "chars": 9910,
+  "num": "06",
+  "place": "태인과 정읍",
+  "chars_total": 9910,
+  "chars_nospace": 7096,
+  "nospace": 7096
 }

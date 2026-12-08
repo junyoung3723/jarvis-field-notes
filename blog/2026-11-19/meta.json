@@ -1,10 +1,14 @@
 {
-  "title": "2026.11.19 - 일 층을 재는 날",
-  "subtitle": "수능일 휴교 · 전주 진료 · 20.6 × 15.0미터",
+  "title": "2026.11.19 - 1층을 재는 날",
+  "subtitle": "수능일 휴교 · 세 번째 진료 · 20.6 × 15.0미터",
   "date": "2026-11-19",
-  "minutes": 10,
-  "photos": 5,
+  "minutes": 11,
+  "photos": 1,
   "videos": 0,
-  "chars": 7520,
-  "num": "05"
+  "chars": 9896,
+  "num": "05",
+  "place": "태인과 전주",
+  "chars_total": 9896,
+  "chars_nospace": 7041,
+  "nospace": 7041
 }
