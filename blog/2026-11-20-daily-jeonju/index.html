@@ -1,651 +1,1034 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>이마에 남은 한 주 · 기록</title>
-<meta name="description" content="11월 셋째 주는 원래 시험이 없는 주였다. 수능이 끼어 있어서 학교도 하루 비었다. 그런 주에 나는 전주를 네 번 갔다. 처음 간 이유는 좋은 이유가 아니었다.">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<title>2026.11.20 - 이마에 남은 한 주</title>
+<meta name="description" content="11월 셋째 주는 원래 시험이 없는 주였다. 수능이 끼어 있어서 학교도 하루 비었다. 그런 주에 나는 전주를 4번 갔다. 처음 간 이유는 좋은 이유가 아니었다.">
 <style>
-:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e6e4df;--bg:#fbfaf7;--accent:#2f6f63}
-*{margin:0;padding:0;box-sizing:border-box}
+:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
+--serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.95;letter-spacing:.01em}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px 120px}
-.topbar{max-width:720px;margin:0 auto;padding:26px 22px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub);letter-spacing:.06em}
-.topbar a{text-decoration:none}
-header.post{padding:64px 0 26px;text-align:center;border-bottom:1px solid var(--line)}
-.post-kicker{font-size:12px;letter-spacing:.28em;color:var(--sub);text-transform:uppercase}
-.post-title{font-size:34px;line-height:1.42;font-weight:700;margin-top:20px;letter-spacing:-.02em}
-.post-sub{margin-top:14px;font-size:15px;color:var(--sub)}
-.post-meta{margin-top:22px;font-size:13px;color:var(--sub);letter-spacing:.04em}
-article{padding-top:14px}
-article p{margin:0;text-align:center}
-.p{white-space:pre-line;text-align:center;margin:0 0 1.55em}
-.p + .p{margin-top:0}
-hr.sep{border:0;width:34px;height:1px;background:#c9c5bb;margin:46px auto 46px}
-h2.sec{font-size:19px;font-weight:600;text-align:center;margin:44px 0 26px;letter-spacing:-.01em}
-h2.sec:before{content:"";display:block;width:18px;height:1px;background:#c9c5bb;margin:0 auto 20px}
-figure{margin:44px 0}
-figure img{width:100%;height:auto;display:block;border-radius:2px}
-figcaption{margin-top:12px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.7}
-figure video{width:100%;display:block;background:#000;border-radius:2px}
-.vd{margin-top:8px;text-align:center;font-size:12px;color:var(--sub)}
-.vd a{text-decoration:underline;text-underline-offset:3px}
-blockquote{margin:44px auto;max-width:520px;text-align:center;color:#3a3a3c;font-size:17px;line-height:2}
-blockquote p{margin:0}
-.end{padding:60px 0 0;text-align:center;border-top:1px solid var(--line);margin-top:60px;font-size:13px;color:var(--sub)}
-.nav{max-width:720px;margin:40px auto 0;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-size:13.5px}
-.nav a{text-decoration:none;color:var(--sub)}
-.nav a b{display:block;color:var(--ink);font-weight:600;margin-top:4px}
-/* index */
-.hero{padding:74px 0 46px;text-align:center}
-.hero h1{font-size:30px;letter-spacing:-.02em}
-.hero p{margin-top:16px;font-size:14px;color:var(--sub);line-height:1.9}
-.list{margin-top:10px}
-.card{display:block;text-decoration:none;padding:34px 0;border-top:1px solid var(--line)}
-.card:last-child{border-bottom:1px solid var(--line)}
-.card .n{font-size:12px;letter-spacing:.2em;color:var(--sub)}
-.card h2{font-size:23px;font-weight:700;margin-top:12px;letter-spacing:-.02em}
-.card .s{font-size:14px;color:var(--sub);margin-top:8px}
-.card .e{font-size:14.5px;color:#3a3a3c;margin-top:14px;line-height:1.95}
-.card .t{margin-top:14px;font-size:12px;color:var(--sub);letter-spacing:.05em}
-@media(max-width:560px){.post-title{font-size:27px}.hero h1{font-size:24px}header.post{padding:44px 0 22px}}
-</style></head>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
+.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.bar-in .sp{flex:1}
+.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);
+border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
+.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
+article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
+body.big article{font-size:19px;line-height:2.15}
+article p{margin:0;text-align:center;word-break:keep-all}
+article .stanza{margin:0 0 26px}
+article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
+article h2{text-align:center;font-size:18.5px;margin:36px 0 18px;font-weight:700}
+article blockquote{margin:30px auto;padding:18px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+text-align:center;color:#3a3f3c;font-size:16.5px}
+article blockquote p{margin:0}
+figure{margin:34px 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+video{width:100%;max-width:100%;border-radius:3px;background:#000}
+.vcap{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:8px}
+a.dl{color:var(--accent);border-bottom:1px solid rgba(47,74,99,.35)}
+.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.nav{max-width:720px;margin:10px auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:13px}
+.nav a{color:var(--muted)}
+.nav b{display:block;color:var(--ink);margin-top:4px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:#1f2220;color:#fff;
+font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:70}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#copy{display:none}
+@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
+</style>
+</head>
 <body>
-<div class="topbar"><a href="../">기록</a><span>2026-11-24</span></div>
-<div class="wrap">
-<header class="post"><div class="post-kicker">FIELD NOTES</div>
-<div class="post-title">이마에 남은 한 주</div>
-<div class="post-sub">11월 16일부터 24일, 전주로 네 번</div>
-<div class="post-meta">2026-11-24 · 약 10분</div></header>
-<article><hr class="sep">
-<p class="p">한 주를 병원으로 기억하게 될 줄은 몰랐다
+<div class="bar"><div class="bar-in">
+<a class="home" href="../index.html">← 기록 목록</a><span class="sp"></span>
+<button class="btn" id="btnBig" onclick="big()">글자 크게</button>
+<button class="btn" onclick="copyText()">텍스트 복사</button>
+<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
+<button class="btn" onclick="download()" title="원고 txt 내려받기">원고</button>
+</div></div>
+<header class="head">
+<div class="kicker">2026.11.20</div>
+<h1>이마에 남은 한 주</h1>
+<div class="sub">11월 16일부터 24일까지 · 병원과 밥과 이동의 기록</div>
+<div class="rule"></div>
+<div class="meta">사진 7장 · 영상 0편 · 본문 7,069자 · 약 12분</div>
+</header>
+<article>
+<div class="stanza"><p>한 주를 병원으로 기억하게 될 줄은 몰랐다</p><p>11월 셋째 주는 원래 시험이 없는 주였다</p><p>수능이 끼어 있어서 학교도 하루 비었다</p><p>그런 주에 나는 전주를 4번 갔다</p><p>처음 간 이유는 좋은 이유가 아니었다</p></div>
+<hr>
+<h2>1. 11월 16일 오후 3시</h2>
+<div class="stanza"><p>월요일 오후 3시쯤이었다</p><p>체육 시간에 플로어볼을 하고 있었다</p><p>채를 휘두르는 운동이다</p><p>그 채가 내 이마에 닿았다</p></div>
+<div class="stanza"><p>정확히는 눈썹 사이</p><p>얼굴 한가운데다</p></div>
+<div class="stanza"><p>아팠는지 얼마나 아팠는지는 잘 기억이 안 난다</p><p>그 순간에 기억나는 것은 손으로 이마를 감쌌을 때</p><p>손바닥에 뭐가 묻었다는 감각이다</p></div>
+<div class="stanza"><p>보건실로 갔다</p><p>길이는 2센티미터</p><p>깊이는 0.3센티미터</p><p>피가 걷잡을 수 없이 나는 정도는 아니었다</p></div>
+<div class="stanza"><p>문제는 자리였다</p><p>이마 한가운데는 흉터가 남으면 계속 보이는 자리다</p><p>그래서 처치를 제대로 해야 했다</p></div>
+<div class="stanza"><p>정읍 쪽 병원 진료가 그날 여의치 않았다</p><p>결국 아버지 차를 타고 전주로 가기로 했다</p></div>
+<div class="stanza"><p>학교에서 전주까지가 그렇게 먼 길은 아니다</p><p>그런데 그날은 길이 길었다</p><p>이마를 감싼 손을 내리지 않고 앉아 있었다</p></div>
+<div class="stanza"><p>차 안에서 창밖을 봤다</p><p>11월의 오후 4시는 이미 저녁 색이다</p><p>해가 낮게 걸려 있고 들판은 거의 비어 있었다</p><p>그 빈 들판을 보면서도 아픈 곳만 생각했다</p></div>
+<div class="stanza"><p>오후 4시 20분에서 30분 사이에 도착했다</p><p>이노플러스성형외과</p><p>접수하고 상처 처치를 받고 엑스레이까지 찍었다</p></div>
+<div class="stanza"><p>기다리는 시간이 제일 길었다</p><p>접수하고 부르는 이름을 듣기까지</p><p>그 10여 분 동안 아무것도 못 한다</p><p>폰을 봐도 머리에 안 들어온다</p></div>
+<div class="stanza"><p>큰 위기가 아니라는 말을 듣고</p><p>주변에 안심하라는 연락을 먼저 돌렸다</p><p>그러고 나서야 나도 조금 놀랐다는 것을 알았다</p><p>놀람은 남에게 알리고 나서 늦게 온다</p></div>
+<div class="stanza"><p>그날 저녁 학교에서는 김치볶음밥이 나왔을 것이다</p><p>나는 그걸 못 먹었다</p><p>그게 그날의 가장 사소한 손실이다</p></div>
+<figure><img src="img/01-innoplus.jpg" alt="전주 이노플러스성형외과" loading="lazy"><figcaption>그 주에 4번 간 곳 · <a class="dl" href="img/01-innoplus.jpg" download>사진 저장</a></figcaption></figure>
+<div class="stanza"><p>집에 돌아와서도 가만히 있지 않았다</p><p>저녁 6시부터 7시 20분까지 수업 노트 10개를 한곳에 모았다</p><p>물리학 2시간, 정치, 수학, 영어Ⅱ</p><p>옆반 지구과학과 법과사회까지</p></div>
+<div class="stanza"><p>그리고 그것을 다시 앱 10개로 만들었다</p><p>1교시 시간팽창부터 옆반 은하와 우주팽창까지</p><p>하나의 화면 안에 들어갔다</p></div>
+<div class="stanza"><p>이마가 욱신거리는 날에도 머리는 다른 데를 보고 있었다</p><p>그게 다치지 않은 부분을 쓰는 방법이다</p></div>
+<div class="stanza"><p>그날 밤 일이 많았다</p><p>수업 노트 10개를 앱으로 바꾸는 일</p><p>그 앱이 제대로 열리는지 하나하나 확인하는 일</p><p>확인하다가 발견한 오류를 다시 고치는 일</p></div>
+<div class="stanza"><p>1시간 20분에 10개</p><p>지금 생각하면 빠른 속도다</p><p>그때는 그게 느리다고 생각했다</p><p>빠르다고 느끼는 데도 시간이 걸린다</p></div>
+<hr>
+<h2>2. 하루 뒤, 소독</h2>
+<div class="stanza"><p>화요일은 이슬비가 내렸다</p><p>최저 10도 최고 14도</p><p>11월 중순치고는 춥지 않은 날이었다</p></div>
+<div class="stanza"><p>아침 급식은 고르곤졸라토스트에 누룽지</p><p>비 오는 날 아침치고는 괜찮았다</p></div>
+<div class="stanza"><p>수업은 정상으로 돌아갔다</p><p>1교시 미적분에서 정적분의 정의와 기본정리를 배웠고</p><p>2교시 정치에서 국회의 법률 제정 절차를 짚었고</p><p>3교시와 4교시 국어에서는 로봇의 도덕적 지위를 다뤘다</p></div>
+<div class="stanza"><p>로봇에게 도덕적 지위가 있는가</p><p>그 질문은 답이 없는 질문인데</p><p>답이 없다는 것을 확인하려고 한 시간을 쓰는 수업이었다</p></div>
+<div class="stanza"><p>점심은 사골순대국이었다</p><p>비 오는 날 순대국은 반칙에 가깝다</p><p>국물에 밥을 말면 수업 시간이 조금 멀어진다</p></div>
+<div class="stanza"><p>방과후에는 다시 전주로 갔다</p><p>어제 처치한 자리를 봐야 했다</p><p>소독을 받고 별다른 이상이 없다는 말을 들었다</p></div>
+<div class="stanza"><p>그러고 나서 저녁을 먹었다</p><p>전북대 근처 금암동</p><p>무모한초밥</p></div>
+<div class="stanza"><p>특메가초밥 32피스에 26,900원</p><p>오후 6시 20분쯤이었다</p><p>오랜만에 제대로 된 한 끼였다</p></div>
+<div class="stanza"><p>이틀 동안 긴장하고 있었던 것이 그 접시 앞에서 조금 풀렸다</p><p>밥이 그런 역할을 할 때가 있다</p><p>국물보다 밥알이 그런 역할을 잘한다</p></div>
+<div class="stanza"><p>식사를 마치고 태인 기숙사로 돌아왔다</p><p>빗소리를 들으면서 잤다</p></div>
+<div class="stanza"><p>기숙사 방에 들어가면 제일 먼저 하는 일은 이마를 거울로 보는 일이었다</p><p>그날은 어제보다 나아 보였다</p><p>거울을 보는 시간이 하루에 3분씩 늘었다</p></div>
+<div class="stanza"><p>하루에 3분이면 한 주에 21분이다</p><p>한 주에 21분을 이마에 쓴 셈이다</p><p>지금 생각하면 그 정도면 많이 쓴 것도 아니다</p></div>
+<div class="stanza"><p>기숙사에 들어와서도 할 일이 남아 있었다</p><p>밤 11시 반부터 자정을 넘기는 시간까지</p><p>구글 계정 3개의 11월 검색 기록과 유튜브 기록을 분석했다</p><p>계정마다 30장짜리 PPT를 만들었다</p><p>그날 밤에 90장을 만든 셈이다</p></div>
+<div class="stanza"><p>검색 기록을 보면 그 사람의 한 달이 보인다</p><p>무엇을 급하게 찾았는지</p><p>무엇을 여러 번 다시 찾았는지</p><p>무엇을 찾다가 말았는지</p></div>
+<div class="stanza"><p>여러 번 다시 찾은 것은 대개 외우지 못한 것이다</p><p>찾다가 만 것은 대개 시간이 없었던 것이다</p><p>그 둘을 나누어 보는 재미가 있다</p></div>
+<hr>
+<h2>3. 수요일, 비</h2>
+<div class="stanza"><p>수요일도 비였다</p><p>최저 7도 최고 12도</p><p>그리고 그날은 수능 전날이었다</p></div>
+<div class="stanza"><p>학교는 정상 수업이었지만 분위기가 달랐다</p><p>1교시 미적분</p><p>2교시 생명과학에서 병목 효과와 창시자 효과를 배웠다</p><p>3교시 영어는 전자폐기물 지문이었다</p></div>
+<div class="stanza"><p>버려진 컴퓨터가 어디로 가는지에 대한 글이었다</p><p>우리가 쓰는 물건의 뒷면을 생각하게 하는 지문이었다</p></div>
+<div class="stanza"><p>그날 나는 메일함을 정리했다</p><p>1,644통</p><p>쌓여 있던 것을 한 번에 치웠다</p><p>버리는 데도 하루가 걸린다</p></div>
+<div class="stanza"><p>안 쓰는 물건을 버리는 일과 안 읽는 메일을 버리는 일은 비슷하다</p><p>둘 다 버리면 후회할까 봐 미루게 된다</p><p>그런데 실제로 후회한 적은 거의 없다</p></div>
+<div class="stanza"><p>1,644통을 치우고 나서 남은 것은 100통이 안 됐다</p><p>나머지는 전부 읽지 않아도 되는 것이었다</p><p>이런 일을 한 번 하고 나면 다음에는 훨씬 빨리 치울 수 있다</p><p>기준이 생겼기 때문이다</p></div>
+<div class="stanza"><p>보관할 것</p><p>나중에 볼 것</p><p>버릴 것</p><p>그 3개로 나누는 데 하루가 걸렸다</p></div>
+<div class="stanza"><p>프로보 커넥트라는 로봇 키트 가격도 조사했다</p><p>동생 학교 방과후 수업에 쓸 물건이었다</p><p>가격대와 구성이 제각각이라 비교하는 데 시간이 걸렸다</p><p>같은 물건인데 파는 곳마다 부르는 이름이 달랐다</p></div>
+<div class="stanza"><p>같은 날 아침 뉴스 100선도 정리했다</p><p>읽는 것보다 고르는 게 오래 걸린다</p><p>100개 중에 진짜로 읽을 것은 5개도 안 된다</p><p>나머지 95개는 제목만 읽고 넘긴다</p><p>제목만으로 판단하는 습관이 생긴다</p></div>
+<div class="stanza"><p>가족과 나눈 대화도 그날 있었다</p><p>요즘 무슨 일이 있는지</p><p>누가 어디 아픈지</p><p>그런 것들은 메일에 안 남는다</p><p>그래서 대화를 기억해 두는 습관이 생겼다</p></div>
+<div class="stanza"><p>수요예배도 갔다</p><p>비 오는 수요일 저녁에 예배가 있다는 건</p><p>그 하루에 딱 하나 붙어 있는 표지 같은 것이다</p></div>
+<div class="stanza"><p>예배가 끝나고 집으로 가는 길에 편의점에 들렀다</p><p>비 오는 날에만 사는 것이 있다</p><p>따뜻한 것</p><p>그것 하나 들고 걸어서 집까지 갔다</p></div>
+<div class="stanza"><p>수능 전날이라 길이 조용했다</p><p>고3들이 집에서 쉬고 있을 시간이었다</p><p>내년이면 나도 그 자리에 있다는 생각을 했다</p><p>그 생각을 하고 나서 걸음을 조금 늦췄다</p></div>
+<hr>
+<h2>4. 목요일, 학교가 비었다</h2>
+<div class="stanza"><p>수능 날이었다</p><p>재학생은 학교에 가지 않았다</p></div>
+<div class="stanza"><p>나는 그날도 전주에 갔다</p><p>이마를 봐야 했기 때문이다</p><p>이노플러스성형외과</p></div>
+<div class="stanza"><p>병원에 다녀오고 나서는 전주에서 오래 일했다</p><p>어떤 건물 1층을 87장으로 나눠 분석하는 일이었다</p><p>사진 한 장 한 장에 번호를 붙이고</p><p>공간의 쓰임을 표시하고</p><p>그것을 붙여 2D로 폈다</p></div>
+<div class="stanza"><p>2D로 편 것을 다시 3D로 만들었다</p><p>형태를 잡고 색을 입혀서 돌려 볼 수 있는 파일로 저장했다</p><p>그것을 다시 웹앱 3개로 묶었다</p><p>하나는 목록이고 하나는 도면이고 하나는 둘을 같이 보는 화면이었다</p></div>
+<div class="stanza"><p>하루에 이걸 다 했다</p><p>학교가 쉬는 날에 제일 바쁜 날이 되기도 한다</p><p>수업이 없으니까 시간이 남고</p><p>남는 시간은 늘 누군가 먼저 채운다</p></div>
+<div class="stanza"><p>그날 정리한 앱도 13종이었다</p><p>글자로만 168,459자</p><p>한 사람이 하루에 읽기 어려운 양이다</p><p>읽지 않고 만든 글자라는 것이 이상하다</p></div>
+<div class="stanza"><p>퇴근 시간이 지나서야 전주 시내를 빠져나왔다</p><p>18시가 넘으니 길이 달라졌다</p><p>아침에 30분이면 갈 길이 저녁에는 50분이 된다</p><p>같은 길인데 시간이 두 배가 되는 날이 있다</p></div>
+<div class="stanza"><p>차 안에서 혼자 생각한 것은</p><p>오늘 하루가 이 건물 안에서만 지나갔다는 사실이었다</p><p>학교에 있을 때는 하루가 교실에서 끝나는데</p><p>이런 날은 하루가 한 건물에서 끝난다</p></div>
+<div class="stanza"><p>돌아오는 차 안에서 라디오를 들었다</p><p>수능 날이라 그런지 뉴스가 조용했다</p><p>세상이 하루 쉬고 다시 움직이는 날 같았다</p></div>
+<hr>
+<h2>5. 금요일 새벽 5시</h2>
+<div class="stanza"><p>금요일은 새벽 5시에 일어났다</p><p>그 시간에 눈이 왔다</p><p>정읍은 최저 0도 최고 5도였다</p></div>
+<div class="stanza"><p>5도짜리 낮에 눈이 오면 그 눈은 오래 못 간다</p><p>그래도 아침까지는 온 세상이 하얬다</p><p>새벽 5시의 눈은 소리가 없다</p><p>많이 와도 조용하다</p><p>그 조용함이 그날의 첫인상이었다</p></div>
+<div class="stanza"><p>그날 수업도 있었다</p><p>1교시 스포츠과학</p><p>2교시 음악 감상과 비평</p><p>3교시 독서와 작문</p><p>4교시 영어Ⅱ</p><p>오후는 창의적체험활동과 자기주도학습이었다</p></div>
+<div class="stanza"><p>3교시와 7교시가 그날만 바뀌어 있었다</p><p>그래서 아침에 시간표를 한 번 더 봤다</p><p>학교 시간표는 늘 조금씩 웃긴다</p><p>바뀐 것을 아는 사람이 반이 안 된다</p></div>
+<div class="stanza"><p>4교시 영어Ⅱ에서는 정확한 언어에 대한 지문을 읽었다</p><p>같은 말을 해도 어떻게 말하느냐에 따라 상대가 받아들이는 것이 달라진다는 내용이었다</p><p>영어 지문인데 국어 시간에 더 필요할 것 같았다</p></div>
+<div class="stanza"><p>그날 택배를 하나 풀었다</p><p>테무에서 온 것이었다</p><p>포장이 커서 뜯는 데도 시간이 걸렸다</p><p>뜯고 나서 남는 것은 봉투와 뽁뽁이와 물건 하나</p><p>그 비율이 늘 이상하다</p></div>
+<div class="stanza"><p>저녁에는 교회에 갔다</p><p>금요예배</p><p>그날 인도자가 누구였는지까지는 적어 두지 않았다</p><p>그냥 예배를 드렸다는 사실만 남아 있다</p></div>
+<div class="stanza"><p>금요예배가 끝나고 집으로 돌아오는 길에 눈이 그쳐 있었다</p><p>차가 지나간 자리만 젖어 있었다</p><p>예배 시간에 무슨 말을 들었는지는 적어 두지 않았다</p><p>그날은 적을 것이 없었다는 뜻이 아니라</p><p>적고 싶은 말을 아직 고르지 못했다는 뜻이다</p></div>
+<div class="stanza"><p>새벽의 눈과 저녁의 예배가 같은 날에 있었다</p><p>하루에 그런 2개가 붙어 있으면 하루가 2개처럼 느껴진다</p></div>
+<div class="stanza"><p>밤 11시 39분</p><p>시립도서관에 동생을 데리러 갔다</p><p>그 시간에 도서관 앞 도로는 조용하다</p><p>가로등 아래에 차를 세우고 잠깐 창문을 내렸다</p><p>찬 공기가 들어오고 바로 닫았다</p></div>
+<div class="stanza"><p>그 시간에 도서관이 열려 있다는 게 처음에는 신기했고</p><p>몇 번 오가다 보니 그냥 그런 곳이 됐다</p><p>차에서 기다리다가 눈이 그친 하늘을 봤다</p><p>11월의 밤은 유난히 맑았다</p></div>
+<div class="stanza"><p>도서관 앞에 자전거가 3대 서 있었다</p><p>밤 늦게까지 남은 사람이 셋이라는 뜻이다</p><p>동생이 나오는 동안 차에서 음악을 틀어 두었다</p><p>문이 열리고 문이 닫히는 소리가 났다</p></div>
+<div class="stanza"><p>그날 밤 집에 돌아와서 한 일은 하나뿐이다</p><p>하루를 네 컷으로 정리한 것</p><p>그리고 그것을 보고 조금 웃은 것</p><p>그림으로 남기면 글로 남기는 것과 다르게 기억된다</p></div>
+<hr>
+<h2>6. 토요일, 도서관과 초밥</h2>
+<div class="stanza"><p>토요일 오전에는 전주 시립금암도서관에 갔다</p><p>주차할 자리를 먼저 찾아야 했다</p><p>공영주차장 5곳을 비교한 다음에</p><p>도보로 12분쯤 되는 곳에 차를 뒀다</p></div>
+<div class="stanza"><p>도서관은 9시에 열었다</p><p>토요일은 6시에 닫았다</p><p>평일에는 밤 10시까지 연다고 했다</p></div>
+<div class="stanza"><p>도서관에 앉아서는 책을 읽기보다 목록을 봤다</p><p>읽고 싶은 책을 고르는 일이 읽는 일보다 오래 걸리는 날이 있다</p><p>그날 고른 책 중에 실제로 빌린 것은 한 권이었다</p><p>한 권을 읽으려고 5권을 알아봤다</p><p>비효율적이지만 그게 재미다</p></div>
+<div class="stanza"><p>도서관은 층마다 분위기가 다르다</p><p>1층은 안내와 대출</p><p>2층은 신문과 잡지</p><p>3층은 열람실이다</p><p>그날은 3층에 주로 있었다</p><p>3층의 창가 자리는 앉는 사람이 정해져 있다</p></div>
+<div class="stanza"><p>주차장을 5곳이나 비교한 이유는 시간이 아니라 돈 때문이었다</p><p>오래 세우면 주차비가 붙는다</p><p>그 하루는 할 일이 많지 않았기 때문에 오히려 계산을 꼼꼼히 했다</p><p>바쁜 날에는 계산을 못 한다</p></div>
+<div class="stanza"><p>그날 점심은 백화점 지하로 잡았다</p><p>미도이치는 10시 30분에 여는데</p><p>레일은 10시 40분쯤부터 돈다고 했다</p><p>그래서 그 사이에 가면 기다리지 않아도 된다는 것을 알았다</p></div>
+<div class="stanza"><p>한 시간 일찍 가면 사람이 적고</p><p>10분 늦게 가면 초밥이 돌아온다</p><p>그 사이의 20분이 그 하루의 품질을 정한다</p></div>
+<div class="stanza"><p>초밥을 먹으면서는 아무 말도 하지 않았다</p><p>초밥은 말을 필요로 하지 않는 음식이다</p><p>한 점 먹고 다음 점을 기다리고</p><p>그 사이에 밥알이 조금 풀린다</p></div>
+<div class="stanza"><p>전화를 한 번 걸어 보기도 했다</p><p>개점 전이라 연결되지 않았고 결국 후기로 확인했다</p><p>누가 언제 레일 앞에 서 있었다는 기록이</p><p>가게 안내문보다 정확할 때가 있다</p></div>
+<div class="stanza"><p>오후에는 금암동 쪽을 걸었다</p><p>횟집 여러 곳을 지나가면서 봤다</p><p>아직 문을 열지 않은 가게가 많았다</p><p>12시에 여는 집이 제일 맛있다는 것도 그날 알았다</p></div>
+<div class="stanza"><p>저녁 늦게는 교회에 다니던 분을 만났다</p><p>아버지가 먼저 인사했다고 했다</p><p>그런 것까지 메모해 두라고 했다</p><p>나중에 일기가 된다고</p></div>
+<div class="stanza"><p>메모는 짧게 남겼다</p><p>날짜와 한 줄</p><p>그 한 줄이 나중에 반 페이지가 되는 것을 알고 있었다</p></div>
+<div class="stanza"><p>그날 늦게까지 도서관에 있었다</p><p>토요일 저녁의 도서관은 낮보다 조용하다</p><p>사람이 적어서가 아니라</p><p>남은 사람들이 조용한 사람들이라서 그렇다</p></div>
+<div class="stanza"><p>책을 빌리고 나오는 길에 주차장까지 걸었다</p><p>밤 공기가 차가웠다</p><p>그리고 이상하게도 눈이 올 것 같은 냄새가 났다</p></div>
+<figure><img src="img/03-togung.jpg" alt="전주 효자동의 대구탕집 토궁" loading="lazy"><figcaption>그날 길에서 지나친 집 · <a class="dl" href="img/03-togung.jpg" download>사진 저장</a></figcaption></figure>
+<figure><img src="img/05-chikurin.jpg" alt="전북대 앞 치쿠린" loading="lazy"><figcaption>그 주에 후보로 올렸던 집 · <a class="dl" href="img/05-chikurin.jpg" download>사진 저장</a></figcaption></figure>
+<figure><img src="img/06-bossam.jpg" alt="전북대 앞 보쌈집" loading="lazy"><figcaption>한 끼 후보에 올렸다가 지나친 집 · <a class="dl" href="img/06-bossam.jpg" download>사진 저장</a></figcaption></figure>
+<figure><img src="img/07-myeonsikdang.jpg" alt="전북대 앞 국숫집 골목" loading="lazy"><figcaption>12,000원 이하 조건에 걸러 둔 집들 · <a class="dl" href="img/07-myeonsikdang.jpg" download>사진 저장</a></figcaption></figure>
+<hr>
+<h2>7. 일요일</h2>
+<div class="stanza"><p>일요일은 소설이었다</p><p>절기로 겨울이 시작되는 날</p><p>소설은 눈이 오기 시작하는 때라는 뜻이다</p><p>그날은 눈이 오지 않았다</p><p>이름만 겨울이고 하늘은 아직 가을이었다</p></div>
+<div class="stanza"><p>집에 있었다</p><p>테바라는 단어를 붙잡고 성경을 읽었다</p><p>노아의 방주와 모세의 갈대상자에 같은 이름이 붙어 있다는 것</p><p>그 이름이 상자라는 뜻이라는 것</p></div>
+<div class="stanza"><p>한 단어를 오래 들여다보면 그 단어가 성경 전체를 잇는 실이 되기도 한다</p><p>그날은 그런 날이었다</p></div>
+<div class="stanza"><p>같은 이야기를 몇 번을 들어도 새로운 게 나오는 이유는</p><p>듣는 사람이 그때마다 다르기 때문이다</p></div>
+<div class="stanza"><p>그날 만든 것도 있다</p><p>앱 10개를 한 번에 만들었다</p><p>하루에 10개</p><p>지금은 그게 그렇게 놀랍지 않다는 게 놀랍다</p></div>
+<div class="stanza"><p>교회에서 만난 사람들과 점심도 먹었다</p><p>오랜만에 본 얼굴이었다</p><p>이름은 알고 얼굴은 기억나는데 어느 자리에서 봤는지는 기억나지 않는 사람</p><p>그런 사람이 교회에는 몇 명 있다</p></div>
+<div class="stanza"><p>집에 돌아와서는 오후를 거의 누워서 보냈다</p><p>일요일은 그렇게 보내야 하는 날이다</p><p>누워서 천장을 보면 한 주가 천천히 지나간다</p></div>
+<figure><img src="img/02-street-snow.jpg" alt="11월 21일 밤, 눈이 쏟아지던 거리" loading="lazy"><figcaption>사진 속 간판으로 위치를 찾아봤지만 끝내 확인하지 못했다 · <a class="dl" href="img/02-street-snow.jpg" download>사진 저장</a></figcaption></figure>
+<hr>
+<h2>8. 월요일과 화요일</h2>
+<div class="stanza"><p>월요일에는 지난 금요일 수업을 다시 정리했다</p><p>시간표와 수업 내용과 만든 앱까지 한 장에 모았다</p><p>기억은 확인하지 않으면 틀리기 때문에</p><p>금요일의 것을 월요일에 다시 맞춰 본다</p></div>
+<div class="stanza"><p>같은 날 캘린더에도 그 내용을 넣었다</p><p>수업 한 줄과 만든 앱 목록</p><p>나중에 그 주를 다시 볼 때 이 한 줄이 있으면 하루가 복원된다</p></div>
+<div class="stanza"><p>월요일 저녁에는 그 주에 만든 앱들을 한 폴더에 모았다</p><p>이름을 붙이고 날짜 순서로 정리했다</p><p>파일이 많아지면 이름을 붙이는 일이 제일 귀찮다</p><p>그런데 이름이 없으면 다시 열지 않는다</p></div>
+<div class="stanza"><p>화요일 오후에는 김제에 있었다</p><p>금산면에서 전주까지 23.8킬로미터</p><p>차로 38분이 걸린다고 나왔다</p><p>출발이 16시 48분이었으니 도착은 17시 26분쯤</p></div>
+<div class="stanza"><p>그날이 마지막 방문이었다</p><p>이마를 열어 둔 지 여드레 만에 실밥을 뽑았다</p></div>
+<div class="stanza"><p>전주로 들어오는 길에 지명을 하나씩 지나갔다</p><p>효자동, 전주대, 영생고, 전수현웨딩, 토궁 대구탕</p><p>차 안에서 목적지를 말하면 남은 시간이 줄어드는 것을 본다</p><p>25분, 19분, 17분, 18분</p><p>숫자가 줄어드는 게 이상하게 안심이 된다</p><p>안심이 되는 것은 숫자가 아니라 목적지가 가까워진다는 사실이다</p></div>
+<div class="stanza"><p>병원에 도착하고 나서는 접수하고 기다렸다</p><p>그 여드레 전에 왔던 자리 그대로였다</p><p>같은 의자에 앉아서 같은 소리를 들었다</p></div>
+<div class="stanza"><p>앞사람이 상담을 받고 있었다</p><p>나는 폰으로 그날의 일정을 정리했다</p><p>기다리는 시간에 할 일을 미리 준비해 두면 기다림이 길지 않다</p></div>
+<div class="stanza"><p>이번에는 순서가 빨랐다</p><p>앉고, 조금 아프고, 끝났다</p><p>여드레 전보다 훨씬 짧았다</p><p>아픈 시간은 늘 짧게 느껴지고 기다린 시간은 길게 남는다</p></div>
+<div class="stanza"><p>그날 전주는 3도였다</p><p>체감은 영하 5도</p><p>미세먼지는 좋음이었다</p><p>병원에서 나올 때 숨이 하얬다</p></div>
+<div class="stanza"><p>그 주의 날씨를 세어 보면 이렇다</p><p>월요일 7도에서 19도</p><p>화요일 10도에서 14도 이슬비</p><p>수요일 7도에서 12도 비</p><p>금요일 0도에서 5도 눈</p><p>그리고 마지막 날 3도</p></div>
+<div class="stanza"><p>한 주 안에 눈과 비와 맑음이 다 있었다</p><p>그래서 그 주를 기억할 때 날씨가 먼저 떠오른다</p><p>11월은 원래 그런 달이다</p><p>각지지고 끝나지 않는 달</p><p>중간에 한 번 눈이 왔다 가고 다시 비가 오고</p><p>그러다 조용히 12월로 넘어간다</p></div>
+<hr>
+<h2>9. 그 주의 밥</h2>
+<div class="stanza"><p>한 주를 병원으로만 기억하면 재미가 없다</p><p>그래서 밥 이야기를 따로 적는다</p></div>
+<div class="stanza"><p>화요일은 전주 금암동에서 초밥</p><p>26,900원짜리 한 접시</p><p>그 주에 먹은 것 중에 제일 비쌌고 제일 기억에 남았다</p></div>
+<div class="stanza"><p>전주에는 대구탕집이 많다</p><p>문 앞에 국물 사진을 붙여 둔 집이 여럿이다</p><p>나는 그런 집을 지나칠 때마다 사진을 한 장씩 찍는다</p><p>나중에 어디를 갈지 고를 때 쓰려고</p></div>
+<div class="stanza"><p>병원 끝나고 먹을 곳을 찾을 때는 조건을 붙여서 물었다</p><p>기름기 적은 것</p><p>12,000원 이하</p><p>싸고 가성비 우선</p><p>10곳</p></div>
+<div class="stanza"><p>그 조건에 맞춰 10곳을 받았다</p><p>우동집, 칼국수집, 순두부집, 김밥집, 도시락집, 샐러드집</p><p>그런 이름들이 줄을 섰다</p></div>
+<div class="stanza"><p>결국 그날은 그중 한 곳을 고르지 못하고</p><p>지나가면서 본 집들을 사진으로만 남겼다</p><p>고르는 데 걸리는 시간이 먹는 시간보다 길었다</p></div>
+<div class="stanza"><p>급식도 그대로 적어 둔다</p><p>월요일은 순두부짬뽕국에 분모자안동찜닭</p><p>화요일은 사골순대국에 오징어김치전</p><p>수요일에는 그날의 메뉴를 다 적어 두지 않았다</p></div>
+<figure><img src="img/08-school-lunch.jpg" alt="11월의 급식 한 판" loading="lazy"><figcaption>숫자로는 다 적히지 않는 점심 · <a class="dl" href="img/08-school-lunch.jpg" download>사진 저장</a></figcaption></figure>
+<hr>
+<h2>10. 실밥과 남은 것</h2>
+<div class="stanza"><p>실밥을 뽑는 일은 짧다</p><p>들어가서 앉고 조금 아프고 끝난다</p></div>
+<div class="stanza"><p>그 여드레 동안 이마에는 작은 선이 남아 있었다</p><p>머리를 감을 때 조심하고</p><p>모자를 쓰고 다니고</p><p>사진을 찍으면 그 자리가 먼저 눈에 들어왔다</p></div>
+<div class="stanza"><p>그 주에 찍힌 사진을 다 합치면</p><p>이마가 안 보이는 각도로 찍힌 게 절반은 된다</p><p>무의식적으로 그런 각도를 골랐을 것이다</p></div>
+<div class="stanza"><p>병원에서 물어본 것이 하나 더 있다</p><p>언제부터 씻어도 되는지였다</p><p>사흘은 그냥 물로만 닦으라고 했다</p><p>그리고 흉터 관리는 딱지가 다 떨어지기 전에는 손대지 말라고 했다</p><p>그래서 그 주에는 아무것도 바르지 않았다</p></div>
+<div class="stanza"><p>병원에서 나오는 길에 하늘이 밝았다</p><p>그날이 음력 10월 16일이었다</p><p>정확한 보름은 그날 밤 23시 54분</p><p>조도는 99퍼센트였다</p></div>
+<div class="stanza"><p>슈퍼문 기준이 지구와의 거리 36만 킬로미터인데</p><p>그날 달은 36.2만 킬로미터에 있었다</p><p>거의 슈퍼문이고</p><p>진짜 슈퍼문은 12월 24일에 온다</p></div>
+<div class="stanza"><p>병원 주차장에서 달을 봤다</p><p>이마에 실밥 자국이 있고 머리 위에 보름이 있고</p><p>그 사이에 내가 서 있었다</p></div>
+<div class="stanza"><p>병원 서류를 챙겨야 했다</p><p>학교안전공제회에 낼 영수증과 진료비 세부내역서</p><p>그 2개는 나중에 돈으로 돌려받는 서류다</p><p>서류를 받아 드니 그 사고가 서류 한 장으로 정리된 기분이었다</p><p>몸에 난 일이 종이에 옮겨지면 조금 작아진다</p></div>
+<div class="stanza"><p>이마의 선은 지금도 있다</p><p>밝은 데서 보면 안다</p><p>한 주 만에 없어지는 게 아니라는 것을 처음 알았다</p></div>
+<div class="stanza"><p>흉터라는 것은 몸이 기록을 남기는 방식이다</p><p>다친 자리에 조직이 더 생기고 그 자리가 조금 단단해진다</p><p>그래서 그 자리는 원래 피부보다 조금 다르게 빛난다</p></div>
+<div class="stanza"><p>나는 그 선을 자주 만지게 된다</p><p>무의식중에 손이 올라간다</p><p>그것을 깨달을 때마다 손을 내린다</p><p>몸은 내가 시키지 않아도 기억한다</p></div>
+<div class="stanza"><p>그 주에 배운 것이 하나 더 있다</p><p>다친 다음에 해야 할 일은 아픈 곳을 보는 일보다 기록을 남기는 일이었다</p><p>언제 다쳤는지, 어디에 다녔는지, 무엇을 받았는지</p><p>그것을 적어 두면 나중에 서류를 낼 때 헤매지 않는다</p><p>영수증을 잃어버리는 사람은 잃어버리는 것이 아니라 처음부터 한 곳에 모으지 않는다</p></div>
+<div class="stanza"><p>한 주를 돌아보면 이상한 점이 있다</p><p>그 주에 가장 많이 기록한 것이 병원이었다</p><p>그런데 그 주에 한 일도 많았다</p><p>메일 1,644통을 정리했고</p><p>건물 하나를 87장으로 나눠 분석했고</p><p>하루에 앱 10개를 만들었다</p><p>수업은 하루도 빠지지 않고 정리했다</p></div>
+<div class="stanza"><p>몸이 아픈 주에도 하루는 지나간다</p><p>그 하루를 기억하는 방식만 달라진다</p></div>
+<div class="stanza"><p>다음에 다시 그 주가 온다면</p><p>플로어볼 채를 조금 낮게 잡을 것이다</p><p>그게 이 한 주에서 배운 가장 실용적인 것이다</p></div>
+<div class="stanza"><p>2026.11.16 - 11.24</p><p>정읍과 전주</p><p>4번의 병원</p><p>한 번의 눈</p><p>여드레 만에 뽑은 실밥</p><p>그리고 그 선이 남은 이마</p></div>
+<div class="stanza"><p>한 주가 지나고 나서 알게 된 것이 있다</p><p>그 주에 나는 매일 이마를 봤고 매일 무언가를 만들었고 매일 무언가를 적었다</p><p>셋을 동시에 한 셈이다</p><p>어느 것도 미루지 않았다</p><p>그래서 그 한 주가 실제보다 길게 느껴졌다</p><p>길었는데도 다 기억나지 않는 것이 조금 슬폈다</p></div>
+<div class="stanza"><p>사진을 모아 두려고 한다</p><p>병원 간 날, 눈 온 날, 도서관 간 날, 실밥 뽑은 날</p><p>그 사진들이 나중에 한 장이 되면 그 한 주가 한 번에 기억될 것이다</p></div>
+</article>
+<div class="end">11월 16일부터 24일까지 · 병원과 밥과 이동의 기록<br>2026.11.20 · 정한별</div>
+<div class="nav"><a href="../index.html">기록 목록<b>전체 글 보기</b></a></div>
+<div id="copy"><div class="stanza"><p>한 주를 병원으로 기억하게 될 줄은 몰랐다</p><p>11월 셋째 주는 원래 시험이 없는 주였다</p><p>수능이 끼어 있어서 학교도 하루 비었다</p><p>그런 주에 나는 전주를 4번 갔다</p><p>처음 간 이유는 좋은 이유가 아니었다</p></div>
+<hr>
+<h2>1. 11월 16일 오후 3시</h2>
+<div class="stanza"><p>월요일 오후 3시쯤이었다</p><p>체육 시간에 플로어볼을 하고 있었다</p><p>채를 휘두르는 운동이다</p><p>그 채가 내 이마에 닿았다</p></div>
+<div class="stanza"><p>정확히는 눈썹 사이</p><p>얼굴 한가운데다</p></div>
+<div class="stanza"><p>아팠는지 얼마나 아팠는지는 잘 기억이 안 난다</p><p>그 순간에 기억나는 것은 손으로 이마를 감쌌을 때</p><p>손바닥에 뭐가 묻었다는 감각이다</p></div>
+<div class="stanza"><p>보건실로 갔다</p><p>길이는 2센티미터</p><p>깊이는 0.3센티미터</p><p>피가 걷잡을 수 없이 나는 정도는 아니었다</p></div>
+<div class="stanza"><p>문제는 자리였다</p><p>이마 한가운데는 흉터가 남으면 계속 보이는 자리다</p><p>그래서 처치를 제대로 해야 했다</p></div>
+<div class="stanza"><p>정읍 쪽 병원 진료가 그날 여의치 않았다</p><p>결국 아버지 차를 타고 전주로 가기로 했다</p></div>
+<div class="stanza"><p>학교에서 전주까지가 그렇게 먼 길은 아니다</p><p>그런데 그날은 길이 길었다</p><p>이마를 감싼 손을 내리지 않고 앉아 있었다</p></div>
+<div class="stanza"><p>차 안에서 창밖을 봤다</p><p>11월의 오후 4시는 이미 저녁 색이다</p><p>해가 낮게 걸려 있고 들판은 거의 비어 있었다</p><p>그 빈 들판을 보면서도 아픈 곳만 생각했다</p></div>
+<div class="stanza"><p>오후 4시 20분에서 30분 사이에 도착했다</p><p>이노플러스성형외과</p><p>접수하고 상처 처치를 받고 엑스레이까지 찍었다</p></div>
+<div class="stanza"><p>기다리는 시간이 제일 길었다</p><p>접수하고 부르는 이름을 듣기까지</p><p>그 10여 분 동안 아무것도 못 한다</p><p>폰을 봐도 머리에 안 들어온다</p></div>
+<div class="stanza"><p>큰 위기가 아니라는 말을 듣고</p><p>주변에 안심하라는 연락을 먼저 돌렸다</p><p>그러고 나서야 나도 조금 놀랐다는 것을 알았다</p><p>놀람은 남에게 알리고 나서 늦게 온다</p></div>
+<div class="stanza"><p>그날 저녁 학교에서는 김치볶음밥이 나왔을 것이다</p><p>나는 그걸 못 먹었다</p><p>그게 그날의 가장 사소한 손실이다</p></div>
+<figure><img src="img/01-innoplus.jpg" alt="전주 이노플러스성형외과" loading="lazy"><figcaption>그 주에 4번 간 곳 · <a class="dl" href="img/01-innoplus.jpg" download>사진 저장</a></figcaption></figure>
+<div class="stanza"><p>집에 돌아와서도 가만히 있지 않았다</p><p>저녁 6시부터 7시 20분까지 수업 노트 10개를 한곳에 모았다</p><p>물리학 2시간, 정치, 수학, 영어Ⅱ</p><p>옆반 지구과학과 법과사회까지</p></div>
+<div class="stanza"><p>그리고 그것을 다시 앱 10개로 만들었다</p><p>1교시 시간팽창부터 옆반 은하와 우주팽창까지</p><p>하나의 화면 안에 들어갔다</p></div>
+<div class="stanza"><p>이마가 욱신거리는 날에도 머리는 다른 데를 보고 있었다</p><p>그게 다치지 않은 부분을 쓰는 방법이다</p></div>
+<div class="stanza"><p>그날 밤 일이 많았다</p><p>수업 노트 10개를 앱으로 바꾸는 일</p><p>그 앱이 제대로 열리는지 하나하나 확인하는 일</p><p>확인하다가 발견한 오류를 다시 고치는 일</p></div>
+<div class="stanza"><p>1시간 20분에 10개</p><p>지금 생각하면 빠른 속도다</p><p>그때는 그게 느리다고 생각했다</p><p>빠르다고 느끼는 데도 시간이 걸린다</p></div>
+<hr>
+<h2>2. 하루 뒤, 소독</h2>
+<div class="stanza"><p>화요일은 이슬비가 내렸다</p><p>최저 10도 최고 14도</p><p>11월 중순치고는 춥지 않은 날이었다</p></div>
+<div class="stanza"><p>아침 급식은 고르곤졸라토스트에 누룽지</p><p>비 오는 날 아침치고는 괜찮았다</p></div>
+<div class="stanza"><p>수업은 정상으로 돌아갔다</p><p>1교시 미적분에서 정적분의 정의와 기본정리를 배웠고</p><p>2교시 정치에서 국회의 법률 제정 절차를 짚었고</p><p>3교시와 4교시 국어에서는 로봇의 도덕적 지위를 다뤘다</p></div>
+<div class="stanza"><p>로봇에게 도덕적 지위가 있는가</p><p>그 질문은 답이 없는 질문인데</p><p>답이 없다는 것을 확인하려고 한 시간을 쓰는 수업이었다</p></div>
+<div class="stanza"><p>점심은 사골순대국이었다</p><p>비 오는 날 순대국은 반칙에 가깝다</p><p>국물에 밥을 말면 수업 시간이 조금 멀어진다</p></div>
+<div class="stanza"><p>방과후에는 다시 전주로 갔다</p><p>어제 처치한 자리를 봐야 했다</p><p>소독을 받고 별다른 이상이 없다는 말을 들었다</p></div>
+<div class="stanza"><p>그러고 나서 저녁을 먹었다</p><p>전북대 근처 금암동</p><p>무모한초밥</p></div>
+<div class="stanza"><p>특메가초밥 32피스에 26,900원</p><p>오후 6시 20분쯤이었다</p><p>오랜만에 제대로 된 한 끼였다</p></div>
+<div class="stanza"><p>이틀 동안 긴장하고 있었던 것이 그 접시 앞에서 조금 풀렸다</p><p>밥이 그런 역할을 할 때가 있다</p><p>국물보다 밥알이 그런 역할을 잘한다</p></div>
+<div class="stanza"><p>식사를 마치고 태인 기숙사로 돌아왔다</p><p>빗소리를 들으면서 잤다</p></div>
+<div class="stanza"><p>기숙사 방에 들어가면 제일 먼저 하는 일은 이마를 거울로 보는 일이었다</p><p>그날은 어제보다 나아 보였다</p><p>거울을 보는 시간이 하루에 3분씩 늘었다</p></div>
+<div class="stanza"><p>하루에 3분이면 한 주에 21분이다</p><p>한 주에 21분을 이마에 쓴 셈이다</p><p>지금 생각하면 그 정도면 많이 쓴 것도 아니다</p></div>
+<div class="stanza"><p>기숙사에 들어와서도 할 일이 남아 있었다</p><p>밤 11시 반부터 자정을 넘기는 시간까지</p><p>구글 계정 3개의 11월 검색 기록과 유튜브 기록을 분석했다</p><p>계정마다 30장짜리 PPT를 만들었다</p><p>그날 밤에 90장을 만든 셈이다</p></div>
+<div class="stanza"><p>검색 기록을 보면 그 사람의 한 달이 보인다</p><p>무엇을 급하게 찾았는지</p><p>무엇을 여러 번 다시 찾았는지</p><p>무엇을 찾다가 말았는지</p></div>
+<div class="stanza"><p>여러 번 다시 찾은 것은 대개 외우지 못한 것이다</p><p>찾다가 만 것은 대개 시간이 없었던 것이다</p><p>그 둘을 나누어 보는 재미가 있다</p></div>
+<hr>
+<h2>3. 수요일, 비</h2>
+<div class="stanza"><p>수요일도 비였다</p><p>최저 7도 최고 12도</p><p>그리고 그날은 수능 전날이었다</p></div>
+<div class="stanza"><p>학교는 정상 수업이었지만 분위기가 달랐다</p><p>1교시 미적분</p><p>2교시 생명과학에서 병목 효과와 창시자 효과를 배웠다</p><p>3교시 영어는 전자폐기물 지문이었다</p></div>
+<div class="stanza"><p>버려진 컴퓨터가 어디로 가는지에 대한 글이었다</p><p>우리가 쓰는 물건의 뒷면을 생각하게 하는 지문이었다</p></div>
+<div class="stanza"><p>그날 나는 메일함을 정리했다</p><p>1,644통</p><p>쌓여 있던 것을 한 번에 치웠다</p><p>버리는 데도 하루가 걸린다</p></div>
+<div class="stanza"><p>안 쓰는 물건을 버리는 일과 안 읽는 메일을 버리는 일은 비슷하다</p><p>둘 다 버리면 후회할까 봐 미루게 된다</p><p>그런데 실제로 후회한 적은 거의 없다</p></div>
+<div class="stanza"><p>1,644통을 치우고 나서 남은 것은 100통이 안 됐다</p><p>나머지는 전부 읽지 않아도 되는 것이었다</p><p>이런 일을 한 번 하고 나면 다음에는 훨씬 빨리 치울 수 있다</p><p>기준이 생겼기 때문이다</p></div>
+<div class="stanza"><p>보관할 것</p><p>나중에 볼 것</p><p>버릴 것</p><p>그 3개로 나누는 데 하루가 걸렸다</p></div>
+<div class="stanza"><p>프로보 커넥트라는 로봇 키트 가격도 조사했다</p><p>동생 학교 방과후 수업에 쓸 물건이었다</p><p>가격대와 구성이 제각각이라 비교하는 데 시간이 걸렸다</p><p>같은 물건인데 파는 곳마다 부르는 이름이 달랐다</p></div>
+<div class="stanza"><p>같은 날 아침 뉴스 100선도 정리했다</p><p>읽는 것보다 고르는 게 오래 걸린다</p><p>100개 중에 진짜로 읽을 것은 5개도 안 된다</p><p>나머지 95개는 제목만 읽고 넘긴다</p><p>제목만으로 판단하는 습관이 생긴다</p></div>
+<div class="stanza"><p>가족과 나눈 대화도 그날 있었다</p><p>요즘 무슨 일이 있는지</p><p>누가 어디 아픈지</p><p>그런 것들은 메일에 안 남는다</p><p>그래서 대화를 기억해 두는 습관이 생겼다</p></div>
+<div class="stanza"><p>수요예배도 갔다</p><p>비 오는 수요일 저녁에 예배가 있다는 건</p><p>그 하루에 딱 하나 붙어 있는 표지 같은 것이다</p></div>
+<div class="stanza"><p>예배가 끝나고 집으로 가는 길에 편의점에 들렀다</p><p>비 오는 날에만 사는 것이 있다</p><p>따뜻한 것</p><p>그것 하나 들고 걸어서 집까지 갔다</p></div>
+<div class="stanza"><p>수능 전날이라 길이 조용했다</p><p>고3들이 집에서 쉬고 있을 시간이었다</p><p>내년이면 나도 그 자리에 있다는 생각을 했다</p><p>그 생각을 하고 나서 걸음을 조금 늦췄다</p></div>
+<hr>
+<h2>4. 목요일, 학교가 비었다</h2>
+<div class="stanza"><p>수능 날이었다</p><p>재학생은 학교에 가지 않았다</p></div>
+<div class="stanza"><p>나는 그날도 전주에 갔다</p><p>이마를 봐야 했기 때문이다</p><p>이노플러스성형외과</p></div>
+<div class="stanza"><p>병원에 다녀오고 나서는 전주에서 오래 일했다</p><p>어떤 건물 1층을 87장으로 나눠 분석하는 일이었다</p><p>사진 한 장 한 장에 번호를 붙이고</p><p>공간의 쓰임을 표시하고</p><p>그것을 붙여 2D로 폈다</p></div>
+<div class="stanza"><p>2D로 편 것을 다시 3D로 만들었다</p><p>형태를 잡고 색을 입혀서 돌려 볼 수 있는 파일로 저장했다</p><p>그것을 다시 웹앱 3개로 묶었다</p><p>하나는 목록이고 하나는 도면이고 하나는 둘을 같이 보는 화면이었다</p></div>
+<div class="stanza"><p>하루에 이걸 다 했다</p><p>학교가 쉬는 날에 제일 바쁜 날이 되기도 한다</p><p>수업이 없으니까 시간이 남고</p><p>남는 시간은 늘 누군가 먼저 채운다</p></div>
+<div class="stanza"><p>그날 정리한 앱도 13종이었다</p><p>글자로만 168,459자</p><p>한 사람이 하루에 읽기 어려운 양이다</p><p>읽지 않고 만든 글자라는 것이 이상하다</p></div>
+<div class="stanza"><p>퇴근 시간이 지나서야 전주 시내를 빠져나왔다</p><p>18시가 넘으니 길이 달라졌다</p><p>아침에 30분이면 갈 길이 저녁에는 50분이 된다</p><p>같은 길인데 시간이 두 배가 되는 날이 있다</p></div>
+<div class="stanza"><p>차 안에서 혼자 생각한 것은</p><p>오늘 하루가 이 건물 안에서만 지나갔다는 사실이었다</p><p>학교에 있을 때는 하루가 교실에서 끝나는데</p><p>이런 날은 하루가 한 건물에서 끝난다</p></div>
+<div class="stanza"><p>돌아오는 차 안에서 라디오를 들었다</p><p>수능 날이라 그런지 뉴스가 조용했다</p><p>세상이 하루 쉬고 다시 움직이는 날 같았다</p></div>
+<hr>
+<h2>5. 금요일 새벽 5시</h2>
+<div class="stanza"><p>금요일은 새벽 5시에 일어났다</p><p>그 시간에 눈이 왔다</p><p>정읍은 최저 0도 최고 5도였다</p></div>
+<div class="stanza"><p>5도짜리 낮에 눈이 오면 그 눈은 오래 못 간다</p><p>그래도 아침까지는 온 세상이 하얬다</p><p>새벽 5시의 눈은 소리가 없다</p><p>많이 와도 조용하다</p><p>그 조용함이 그날의 첫인상이었다</p></div>
+<div class="stanza"><p>그날 수업도 있었다</p><p>1교시 스포츠과학</p><p>2교시 음악 감상과 비평</p><p>3교시 독서와 작문</p><p>4교시 영어Ⅱ</p><p>오후는 창의적체험활동과 자기주도학습이었다</p></div>
+<div class="stanza"><p>3교시와 7교시가 그날만 바뀌어 있었다</p><p>그래서 아침에 시간표를 한 번 더 봤다</p><p>학교 시간표는 늘 조금씩 웃긴다</p><p>바뀐 것을 아는 사람이 반이 안 된다</p></div>
+<div class="stanza"><p>4교시 영어Ⅱ에서는 정확한 언어에 대한 지문을 읽었다</p><p>같은 말을 해도 어떻게 말하느냐에 따라 상대가 받아들이는 것이 달라진다는 내용이었다</p><p>영어 지문인데 국어 시간에 더 필요할 것 같았다</p></div>
+<div class="stanza"><p>그날 택배를 하나 풀었다</p><p>테무에서 온 것이었다</p><p>포장이 커서 뜯는 데도 시간이 걸렸다</p><p>뜯고 나서 남는 것은 봉투와 뽁뽁이와 물건 하나</p><p>그 비율이 늘 이상하다</p></div>
+<div class="stanza"><p>저녁에는 교회에 갔다</p><p>금요예배</p><p>그날 인도자가 누구였는지까지는 적어 두지 않았다</p><p>그냥 예배를 드렸다는 사실만 남아 있다</p></div>
+<div class="stanza"><p>금요예배가 끝나고 집으로 돌아오는 길에 눈이 그쳐 있었다</p><p>차가 지나간 자리만 젖어 있었다</p><p>예배 시간에 무슨 말을 들었는지는 적어 두지 않았다</p><p>그날은 적을 것이 없었다는 뜻이 아니라</p><p>적고 싶은 말을 아직 고르지 못했다는 뜻이다</p></div>
+<div class="stanza"><p>새벽의 눈과 저녁의 예배가 같은 날에 있었다</p><p>하루에 그런 2개가 붙어 있으면 하루가 2개처럼 느껴진다</p></div>
+<div class="stanza"><p>밤 11시 39분</p><p>시립도서관에 동생을 데리러 갔다</p><p>그 시간에 도서관 앞 도로는 조용하다</p><p>가로등 아래에 차를 세우고 잠깐 창문을 내렸다</p><p>찬 공기가 들어오고 바로 닫았다</p></div>
+<div class="stanza"><p>그 시간에 도서관이 열려 있다는 게 처음에는 신기했고</p><p>몇 번 오가다 보니 그냥 그런 곳이 됐다</p><p>차에서 기다리다가 눈이 그친 하늘을 봤다</p><p>11월의 밤은 유난히 맑았다</p></div>
+<div class="stanza"><p>도서관 앞에 자전거가 3대 서 있었다</p><p>밤 늦게까지 남은 사람이 셋이라는 뜻이다</p><p>동생이 나오는 동안 차에서 음악을 틀어 두었다</p><p>문이 열리고 문이 닫히는 소리가 났다</p></div>
+<div class="stanza"><p>그날 밤 집에 돌아와서 한 일은 하나뿐이다</p><p>하루를 네 컷으로 정리한 것</p><p>그리고 그것을 보고 조금 웃은 것</p><p>그림으로 남기면 글로 남기는 것과 다르게 기억된다</p></div>
+<hr>
+<h2>6. 토요일, 도서관과 초밥</h2>
+<div class="stanza"><p>토요일 오전에는 전주 시립금암도서관에 갔다</p><p>주차할 자리를 먼저 찾아야 했다</p><p>공영주차장 5곳을 비교한 다음에</p><p>도보로 12분쯤 되는 곳에 차를 뒀다</p></div>
+<div class="stanza"><p>도서관은 9시에 열었다</p><p>토요일은 6시에 닫았다</p><p>평일에는 밤 10시까지 연다고 했다</p></div>
+<div class="stanza"><p>도서관에 앉아서는 책을 읽기보다 목록을 봤다</p><p>읽고 싶은 책을 고르는 일이 읽는 일보다 오래 걸리는 날이 있다</p><p>그날 고른 책 중에 실제로 빌린 것은 한 권이었다</p><p>한 권을 읽으려고 5권을 알아봤다</p><p>비효율적이지만 그게 재미다</p></div>
+<div class="stanza"><p>도서관은 층마다 분위기가 다르다</p><p>1층은 안내와 대출</p><p>2층은 신문과 잡지</p><p>3층은 열람실이다</p><p>그날은 3층에 주로 있었다</p><p>3층의 창가 자리는 앉는 사람이 정해져 있다</p></div>
+<div class="stanza"><p>주차장을 5곳이나 비교한 이유는 시간이 아니라 돈 때문이었다</p><p>오래 세우면 주차비가 붙는다</p><p>그 하루는 할 일이 많지 않았기 때문에 오히려 계산을 꼼꼼히 했다</p><p>바쁜 날에는 계산을 못 한다</p></div>
+<div class="stanza"><p>그날 점심은 백화점 지하로 잡았다</p><p>미도이치는 10시 30분에 여는데</p><p>레일은 10시 40분쯤부터 돈다고 했다</p><p>그래서 그 사이에 가면 기다리지 않아도 된다는 것을 알았다</p></div>
+<div class="stanza"><p>한 시간 일찍 가면 사람이 적고</p><p>10분 늦게 가면 초밥이 돌아온다</p><p>그 사이의 20분이 그 하루의 품질을 정한다</p></div>
+<div class="stanza"><p>초밥을 먹으면서는 아무 말도 하지 않았다</p><p>초밥은 말을 필요로 하지 않는 음식이다</p><p>한 점 먹고 다음 점을 기다리고</p><p>그 사이에 밥알이 조금 풀린다</p></div>
+<div class="stanza"><p>전화를 한 번 걸어 보기도 했다</p><p>개점 전이라 연결되지 않았고 결국 후기로 확인했다</p><p>누가 언제 레일 앞에 서 있었다는 기록이</p><p>가게 안내문보다 정확할 때가 있다</p></div>
+<div class="stanza"><p>오후에는 금암동 쪽을 걸었다</p><p>횟집 여러 곳을 지나가면서 봤다</p><p>아직 문을 열지 않은 가게가 많았다</p><p>12시에 여는 집이 제일 맛있다는 것도 그날 알았다</p></div>
+<div class="stanza"><p>저녁 늦게는 교회에 다니던 분을 만났다</p><p>아버지가 먼저 인사했다고 했다</p><p>그런 것까지 메모해 두라고 했다</p><p>나중에 일기가 된다고</p></div>
+<div class="stanza"><p>메모는 짧게 남겼다</p><p>날짜와 한 줄</p><p>그 한 줄이 나중에 반 페이지가 되는 것을 알고 있었다</p></div>
+<div class="stanza"><p>그날 늦게까지 도서관에 있었다</p><p>토요일 저녁의 도서관은 낮보다 조용하다</p><p>사람이 적어서가 아니라</p><p>남은 사람들이 조용한 사람들이라서 그렇다</p></div>
+<div class="stanza"><p>책을 빌리고 나오는 길에 주차장까지 걸었다</p><p>밤 공기가 차가웠다</p><p>그리고 이상하게도 눈이 올 것 같은 냄새가 났다</p></div>
+<figure><img src="img/03-togung.jpg" alt="전주 효자동의 대구탕집 토궁" loading="lazy"><figcaption>그날 길에서 지나친 집 · <a class="dl" href="img/03-togung.jpg" download>사진 저장</a></figcaption></figure>
+<figure><img src="img/05-chikurin.jpg" alt="전북대 앞 치쿠린" loading="lazy"><figcaption>그 주에 후보로 올렸던 집 · <a class="dl" href="img/05-chikurin.jpg" download>사진 저장</a></figcaption></figure>
+<figure><img src="img/06-bossam.jpg" alt="전북대 앞 보쌈집" loading="lazy"><figcaption>한 끼 후보에 올렸다가 지나친 집 · <a class="dl" href="img/06-bossam.jpg" download>사진 저장</a></figcaption></figure>
+<figure><img src="img/07-myeonsikdang.jpg" alt="전북대 앞 국숫집 골목" loading="lazy"><figcaption>12,000원 이하 조건에 걸러 둔 집들 · <a class="dl" href="img/07-myeonsikdang.jpg" download>사진 저장</a></figcaption></figure>
+<hr>
+<h2>7. 일요일</h2>
+<div class="stanza"><p>일요일은 소설이었다</p><p>절기로 겨울이 시작되는 날</p><p>소설은 눈이 오기 시작하는 때라는 뜻이다</p><p>그날은 눈이 오지 않았다</p><p>이름만 겨울이고 하늘은 아직 가을이었다</p></div>
+<div class="stanza"><p>집에 있었다</p><p>테바라는 단어를 붙잡고 성경을 읽었다</p><p>노아의 방주와 모세의 갈대상자에 같은 이름이 붙어 있다는 것</p><p>그 이름이 상자라는 뜻이라는 것</p></div>
+<div class="stanza"><p>한 단어를 오래 들여다보면 그 단어가 성경 전체를 잇는 실이 되기도 한다</p><p>그날은 그런 날이었다</p></div>
+<div class="stanza"><p>같은 이야기를 몇 번을 들어도 새로운 게 나오는 이유는</p><p>듣는 사람이 그때마다 다르기 때문이다</p></div>
+<div class="stanza"><p>그날 만든 것도 있다</p><p>앱 10개를 한 번에 만들었다</p><p>하루에 10개</p><p>지금은 그게 그렇게 놀랍지 않다는 게 놀랍다</p></div>
+<div class="stanza"><p>교회에서 만난 사람들과 점심도 먹었다</p><p>오랜만에 본 얼굴이었다</p><p>이름은 알고 얼굴은 기억나는데 어느 자리에서 봤는지는 기억나지 않는 사람</p><p>그런 사람이 교회에는 몇 명 있다</p></div>
+<div class="stanza"><p>집에 돌아와서는 오후를 거의 누워서 보냈다</p><p>일요일은 그렇게 보내야 하는 날이다</p><p>누워서 천장을 보면 한 주가 천천히 지나간다</p></div>
+<figure><img src="img/02-street-snow.jpg" alt="11월 21일 밤, 눈이 쏟아지던 거리" loading="lazy"><figcaption>사진 속 간판으로 위치를 찾아봤지만 끝내 확인하지 못했다 · <a class="dl" href="img/02-street-snow.jpg" download>사진 저장</a></figcaption></figure>
+<hr>
+<h2>8. 월요일과 화요일</h2>
+<div class="stanza"><p>월요일에는 지난 금요일 수업을 다시 정리했다</p><p>시간표와 수업 내용과 만든 앱까지 한 장에 모았다</p><p>기억은 확인하지 않으면 틀리기 때문에</p><p>금요일의 것을 월요일에 다시 맞춰 본다</p></div>
+<div class="stanza"><p>같은 날 캘린더에도 그 내용을 넣었다</p><p>수업 한 줄과 만든 앱 목록</p><p>나중에 그 주를 다시 볼 때 이 한 줄이 있으면 하루가 복원된다</p></div>
+<div class="stanza"><p>월요일 저녁에는 그 주에 만든 앱들을 한 폴더에 모았다</p><p>이름을 붙이고 날짜 순서로 정리했다</p><p>파일이 많아지면 이름을 붙이는 일이 제일 귀찮다</p><p>그런데 이름이 없으면 다시 열지 않는다</p></div>
+<div class="stanza"><p>화요일 오후에는 김제에 있었다</p><p>금산면에서 전주까지 23.8킬로미터</p><p>차로 38분이 걸린다고 나왔다</p><p>출발이 16시 48분이었으니 도착은 17시 26분쯤</p></div>
+<div class="stanza"><p>그날이 마지막 방문이었다</p><p>이마를 열어 둔 지 여드레 만에 실밥을 뽑았다</p></div>
+<div class="stanza"><p>전주로 들어오는 길에 지명을 하나씩 지나갔다</p><p>효자동, 전주대, 영생고, 전수현웨딩, 토궁 대구탕</p><p>차 안에서 목적지를 말하면 남은 시간이 줄어드는 것을 본다</p><p>25분, 19분, 17분, 18분</p><p>숫자가 줄어드는 게 이상하게 안심이 된다</p><p>안심이 되는 것은 숫자가 아니라 목적지가 가까워진다는 사실이다</p></div>
+<div class="stanza"><p>병원에 도착하고 나서는 접수하고 기다렸다</p><p>그 여드레 전에 왔던 자리 그대로였다</p><p>같은 의자에 앉아서 같은 소리를 들었다</p></div>
+<div class="stanza"><p>앞사람이 상담을 받고 있었다</p><p>나는 폰으로 그날의 일정을 정리했다</p><p>기다리는 시간에 할 일을 미리 준비해 두면 기다림이 길지 않다</p></div>
+<div class="stanza"><p>이번에는 순서가 빨랐다</p><p>앉고, 조금 아프고, 끝났다</p><p>여드레 전보다 훨씬 짧았다</p><p>아픈 시간은 늘 짧게 느껴지고 기다린 시간은 길게 남는다</p></div>
+<div class="stanza"><p>그날 전주는 3도였다</p><p>체감은 영하 5도</p><p>미세먼지는 좋음이었다</p><p>병원에서 나올 때 숨이 하얬다</p></div>
+<div class="stanza"><p>그 주의 날씨를 세어 보면 이렇다</p><p>월요일 7도에서 19도</p><p>화요일 10도에서 14도 이슬비</p><p>수요일 7도에서 12도 비</p><p>금요일 0도에서 5도 눈</p><p>그리고 마지막 날 3도</p></div>
+<div class="stanza"><p>한 주 안에 눈과 비와 맑음이 다 있었다</p><p>그래서 그 주를 기억할 때 날씨가 먼저 떠오른다</p><p>11월은 원래 그런 달이다</p><p>각지지고 끝나지 않는 달</p><p>중간에 한 번 눈이 왔다 가고 다시 비가 오고</p><p>그러다 조용히 12월로 넘어간다</p></div>
+<hr>
+<h2>9. 그 주의 밥</h2>
+<div class="stanza"><p>한 주를 병원으로만 기억하면 재미가 없다</p><p>그래서 밥 이야기를 따로 적는다</p></div>
+<div class="stanza"><p>화요일은 전주 금암동에서 초밥</p><p>26,900원짜리 한 접시</p><p>그 주에 먹은 것 중에 제일 비쌌고 제일 기억에 남았다</p></div>
+<div class="stanza"><p>전주에는 대구탕집이 많다</p><p>문 앞에 국물 사진을 붙여 둔 집이 여럿이다</p><p>나는 그런 집을 지나칠 때마다 사진을 한 장씩 찍는다</p><p>나중에 어디를 갈지 고를 때 쓰려고</p></div>
+<div class="stanza"><p>병원 끝나고 먹을 곳을 찾을 때는 조건을 붙여서 물었다</p><p>기름기 적은 것</p><p>12,000원 이하</p><p>싸고 가성비 우선</p><p>10곳</p></div>
+<div class="stanza"><p>그 조건에 맞춰 10곳을 받았다</p><p>우동집, 칼국수집, 순두부집, 김밥집, 도시락집, 샐러드집</p><p>그런 이름들이 줄을 섰다</p></div>
+<div class="stanza"><p>결국 그날은 그중 한 곳을 고르지 못하고</p><p>지나가면서 본 집들을 사진으로만 남겼다</p><p>고르는 데 걸리는 시간이 먹는 시간보다 길었다</p></div>
+<div class="stanza"><p>급식도 그대로 적어 둔다</p><p>월요일은 순두부짬뽕국에 분모자안동찜닭</p><p>화요일은 사골순대국에 오징어김치전</p><p>수요일에는 그날의 메뉴를 다 적어 두지 않았다</p></div>
+<figure><img src="img/08-school-lunch.jpg" alt="11월의 급식 한 판" loading="lazy"><figcaption>숫자로는 다 적히지 않는 점심 · <a class="dl" href="img/08-school-lunch.jpg" download>사진 저장</a></figcaption></figure>
+<hr>
+<h2>10. 실밥과 남은 것</h2>
+<div class="stanza"><p>실밥을 뽑는 일은 짧다</p><p>들어가서 앉고 조금 아프고 끝난다</p></div>
+<div class="stanza"><p>그 여드레 동안 이마에는 작은 선이 남아 있었다</p><p>머리를 감을 때 조심하고</p><p>모자를 쓰고 다니고</p><p>사진을 찍으면 그 자리가 먼저 눈에 들어왔다</p></div>
+<div class="stanza"><p>그 주에 찍힌 사진을 다 합치면</p><p>이마가 안 보이는 각도로 찍힌 게 절반은 된다</p><p>무의식적으로 그런 각도를 골랐을 것이다</p></div>
+<div class="stanza"><p>병원에서 물어본 것이 하나 더 있다</p><p>언제부터 씻어도 되는지였다</p><p>사흘은 그냥 물로만 닦으라고 했다</p><p>그리고 흉터 관리는 딱지가 다 떨어지기 전에는 손대지 말라고 했다</p><p>그래서 그 주에는 아무것도 바르지 않았다</p></div>
+<div class="stanza"><p>병원에서 나오는 길에 하늘이 밝았다</p><p>그날이 음력 10월 16일이었다</p><p>정확한 보름은 그날 밤 23시 54분</p><p>조도는 99퍼센트였다</p></div>
+<div class="stanza"><p>슈퍼문 기준이 지구와의 거리 36만 킬로미터인데</p><p>그날 달은 36.2만 킬로미터에 있었다</p><p>거의 슈퍼문이고</p><p>진짜 슈퍼문은 12월 24일에 온다</p></div>
+<div class="stanza"><p>병원 주차장에서 달을 봤다</p><p>이마에 실밥 자국이 있고 머리 위에 보름이 있고</p><p>그 사이에 내가 서 있었다</p></div>
+<div class="stanza"><p>병원 서류를 챙겨야 했다</p><p>학교안전공제회에 낼 영수증과 진료비 세부내역서</p><p>그 2개는 나중에 돈으로 돌려받는 서류다</p><p>서류를 받아 드니 그 사고가 서류 한 장으로 정리된 기분이었다</p><p>몸에 난 일이 종이에 옮겨지면 조금 작아진다</p></div>
+<div class="stanza"><p>이마의 선은 지금도 있다</p><p>밝은 데서 보면 안다</p><p>한 주 만에 없어지는 게 아니라는 것을 처음 알았다</p></div>
+<div class="stanza"><p>흉터라는 것은 몸이 기록을 남기는 방식이다</p><p>다친 자리에 조직이 더 생기고 그 자리가 조금 단단해진다</p><p>그래서 그 자리는 원래 피부보다 조금 다르게 빛난다</p></div>
+<div class="stanza"><p>나는 그 선을 자주 만지게 된다</p><p>무의식중에 손이 올라간다</p><p>그것을 깨달을 때마다 손을 내린다</p><p>몸은 내가 시키지 않아도 기억한다</p></div>
+<div class="stanza"><p>그 주에 배운 것이 하나 더 있다</p><p>다친 다음에 해야 할 일은 아픈 곳을 보는 일보다 기록을 남기는 일이었다</p><p>언제 다쳤는지, 어디에 다녔는지, 무엇을 받았는지</p><p>그것을 적어 두면 나중에 서류를 낼 때 헤매지 않는다</p><p>영수증을 잃어버리는 사람은 잃어버리는 것이 아니라 처음부터 한 곳에 모으지 않는다</p></div>
+<div class="stanza"><p>한 주를 돌아보면 이상한 점이 있다</p><p>그 주에 가장 많이 기록한 것이 병원이었다</p><p>그런데 그 주에 한 일도 많았다</p><p>메일 1,644통을 정리했고</p><p>건물 하나를 87장으로 나눠 분석했고</p><p>하루에 앱 10개를 만들었다</p><p>수업은 하루도 빠지지 않고 정리했다</p></div>
+<div class="stanza"><p>몸이 아픈 주에도 하루는 지나간다</p><p>그 하루를 기억하는 방식만 달라진다</p></div>
+<div class="stanza"><p>다음에 다시 그 주가 온다면</p><p>플로어볼 채를 조금 낮게 잡을 것이다</p><p>그게 이 한 주에서 배운 가장 실용적인 것이다</p></div>
+<div class="stanza"><p>2026.11.16 - 11.24</p><p>정읍과 전주</p><p>4번의 병원</p><p>한 번의 눈</p><p>여드레 만에 뽑은 실밥</p><p>그리고 그 선이 남은 이마</p></div>
+<div class="stanza"><p>한 주가 지나고 나서 알게 된 것이 있다</p><p>그 주에 나는 매일 이마를 봤고 매일 무언가를 만들었고 매일 무언가를 적었다</p><p>셋을 동시에 한 셈이다</p><p>어느 것도 미루지 않았다</p><p>그래서 그 한 주가 실제보다 길게 느껴졌다</p><p>길었는데도 다 기억나지 않는 것이 조금 슬폈다</p></div>
+<div class="stanza"><p>사진을 모아 두려고 한다</p><p>병원 간 날, 눈 온 날, 도서관 간 날, 실밥 뽑은 날</p><p>그 사진들이 나중에 한 장이 되면 그 한 주가 한 번에 기억될 것이다</p></div></div>
+<script type="text/plain" id="plain">한 주를 병원으로 기억하게 될 줄은 몰랐다
 11월 셋째 주는 원래 시험이 없는 주였다
 수능이 끼어 있어서 학교도 하루 비었다
-그런 주에 나는 전주를 네 번 갔다</p>
-<p class="p">처음 간 이유는 좋은 이유가 아니었다</p>
-<hr class="sep">
-<h2 class="sec">1. 11월 16일 오후 세 시</h2>
-<p class="p">월요일 오후 세 시쯤이었다
+그런 주에 나는 전주를 4번 갔다
+처음 간 이유는 좋은 이유가 아니었다
+
+
+
+1. 11월 16일 오후 3시
+
+월요일 오후 3시쯤이었다
 체육 시간에 플로어볼을 하고 있었다
 채를 휘두르는 운동이다
-그 채가 내 이마에 닿았다</p>
-<p class="p">정확히는 눈썹 사이
-얼굴 한가운데다</p>
-<p class="p">아팠는지 얼마나 아팠는지는 잘 기억이 안 난다
-그 순간에 기억나는 건 손으로 이마를 감쌌을 때
-손바닥에 뭐가 묻었다는 감각이다</p>
-<p class="p">보건실로 갔다
+그 채가 내 이마에 닿았다
+
+정확히는 눈썹 사이
+얼굴 한가운데다
+
+아팠는지 얼마나 아팠는지는 잘 기억이 안 난다
+그 순간에 기억나는 것은 손으로 이마를 감쌌을 때
+손바닥에 뭐가 묻었다는 감각이다
+
+보건실로 갔다
 길이는 2센티미터
 깊이는 0.3센티미터
-피가 걷잡을 수 없이 나는 정도는 아니었다</p>
-<p class="p">문제는 자리였다
+피가 걷잡을 수 없이 나는 정도는 아니었다
+
+문제는 자리였다
 이마 한가운데는 흉터가 남으면 계속 보이는 자리다
-그래서 처치를 제대로 해야 했다</p>
-<p class="p">정읍아산병원 쪽 진료가 그날 여의치 않았다
-결국 아버지 차를 타고 전주로 가기로 했다</p>
-<p class="p">학교에서 전주까지가 그렇게 먼 길은 아니다
+그래서 처치를 제대로 해야 했다
+
+정읍 쪽 병원 진료가 그날 여의치 않았다
+결국 아버지 차를 타고 전주로 가기로 했다
+
+학교에서 전주까지가 그렇게 먼 길은 아니다
 그런데 그날은 길이 길었다
-이마를 감싼 손을 내리지 않고 앉아 있었다</p>
-<p class="p">차 안에서 창밖을 봤다
-11월의 오후 네 시는 이미 저녁 색이다
-해가 낮게 걸려 있고
-들판은 거의 비어 있었다</p>
-<p class="p">오후 네 시 이십 분에서 삼십 분 사이에 도착했다
+이마를 감싼 손을 내리지 않고 앉아 있었다
+
+차 안에서 창밖을 봤다
+11월의 오후 4시는 이미 저녁 색이다
+해가 낮게 걸려 있고 들판은 거의 비어 있었다
+그 빈 들판을 보면서도 아픈 곳만 생각했다
+
+오후 4시 20분에서 30분 사이에 도착했다
 이노플러스성형외과
-접수하고 상처 처치를 받고
-엑스레이까지 찍었다</p>
-<p class="p">기다리는 시간이 제일 길었다
+접수하고 상처 처치를 받고 엑스레이까지 찍었다
+
+기다리는 시간이 제일 길었다
 접수하고 부르는 이름을 듣기까지
-그 십여 분 동안 아무것도 못 한다
-핸드폰을 봐도 머리에 안 들어온다</p>
-<p class="p">큰 위기가 아니라는 말을 듣고
+그 10여 분 동안 아무것도 못 한다
+폰을 봐도 머리에 안 들어온다
+
+큰 위기가 아니라는 말을 듣고
 주변에 안심하라는 연락을 먼저 돌렸다
-그러고 나서야 나도 조금 놀랐다는 걸 알았다</p>
-<p class="p">그날 저녁 학교에서는 김치볶음밥이 나왔을 것이다
+그러고 나서야 나도 조금 놀랐다는 것을 알았다
+놀람은 남에게 알리고 나서 늦게 온다
+
+그날 저녁 학교에서는 김치볶음밥이 나왔을 것이다
 나는 그걸 못 먹었다
-그게 그날의 가장 사소한 손실이다</p>
-<p class="p">집에 돌아와서도 가만히 있지 않았다
-저녁 여섯 시부터 일곱 시 이십 분까지
-수업 노트 열 개를 한곳에 모았다
-물리학 두 시간
-정치
-수학
-영어Ⅱ
-옆반 지구과학과 법과사회까지</p>
-<p class="p">그리고 그걸 다시 앱 열 개로 만들었다
+그게 그날의 가장 사소한 손실이다
+
+집에 돌아와서도 가만히 있지 않았다
+저녁 6시부터 7시 20분까지 수업 노트 10개를 한곳에 모았다
+물리학 2시간, 정치, 수학, 영어Ⅱ
+옆반 지구과학과 법과사회까지
+
+그리고 그것을 다시 앱 10개로 만들었다
 1교시 시간팽창부터 옆반 은하와 우주팽창까지
-하나의 화면 안에 들어갔다</p>
-<p class="p">이마가 욱신거리는 날에도
-머리는 다른 데를 보고 있었다
-그게 다치지 않은 부분을 쓰는 방법이다</p>
-<p class="p">그날 밤 일이 많았다
-수업 노트 열 개를 앱으로 바꾸는 일
+하나의 화면 안에 들어갔다
+
+이마가 욱신거리는 날에도 머리는 다른 데를 보고 있었다
+그게 다치지 않은 부분을 쓰는 방법이다
+
+그날 밤 일이 많았다
+수업 노트 10개를 앱으로 바꾸는 일
 그 앱이 제대로 열리는지 하나하나 확인하는 일
-확인하다가 발견한 오류를 다시 고치는 일</p>
-<p class="p">저녁 여섯 시에 시작해서 일곱 시 이십 분이 지나 끝났다
-한 시간 이십 분에 열 개
+확인하다가 발견한 오류를 다시 고치는 일
+
+1시간 20분에 10개
 지금 생각하면 빠른 속도다
-그때는 그게 느리다고 생각했다</p>
-<figure><img src="img/01-innoplus.jpg" alt="전주 이노플러스성형외과 — 그 주에 네 번 간 곳, 지도에 실린 사진" loading="lazy"><figcaption>전주 이노플러스성형외과 — 그 주에 네 번 간 곳, 지도에 실린 사진</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">2. 하루 뒤, 소독</h2>
-<p class="p">화요일은 이슬비가 내렸다
+그때는 그게 느리다고 생각했다
+빠르다고 느끼는 데도 시간이 걸린다
+
+
+
+2. 하루 뒤, 소독
+
+화요일은 이슬비가 내렸다
 최저 10도 최고 14도
-11월 중순치고는 춥지 않은 날이었다</p>
-<p class="p">아침 급식은 고르곤졸라토스트에 누룽지
-비 오는 날 아침치고는 괜찮았다</p>
-<p class="p">수업은 정상으로 돌아갔다
+11월 중순치고는 춥지 않은 날이었다
+
+아침 급식은 고르곤졸라토스트에 누룽지
+비 오는 날 아침치고는 괜찮았다
+
+수업은 정상으로 돌아갔다
 1교시 미적분에서 정적분의 정의와 기본정리를 배웠고
 2교시 정치에서 국회의 법률 제정 절차를 짚었고
-3교시와 4교시 국어에서는 로봇의 도덕적 지위를 다뤘다</p>
-<p class="p">로봇에게 도덕적 지위가 있는가
+3교시와 4교시 국어에서는 로봇의 도덕적 지위를 다뤘다
+
+로봇에게 도덕적 지위가 있는가
 그 질문은 답이 없는 질문인데
-답이 없다는 걸 확인하려고 한 시간을 쓰는 수업이었다</p>
-<p class="p">점심은 사골순대국이었다
-비 오는 날 순대국은 반칙에 가깝다</p>
-<p class="p">방과후에는 다시 전주로 갔다
+답이 없다는 것을 확인하려고 한 시간을 쓰는 수업이었다
+
+점심은 사골순대국이었다
+비 오는 날 순대국은 반칙에 가깝다
+국물에 밥을 말면 수업 시간이 조금 멀어진다
+
+방과후에는 다시 전주로 갔다
 어제 처치한 자리를 봐야 했다
-소독을 받고 별다른 이상이 없다는 말을 들었다</p>
-<p class="p">그러고 나서 저녁을 먹었다
+소독을 받고 별다른 이상이 없다는 말을 들었다
+
+그러고 나서 저녁을 먹었다
 전북대 근처 금암동
-무모한초밥</p>
-<p class="p">특메가초밥 32피스에 26,900원
-오후 여섯 시 이십 분쯤이었다
-오랜만에 제대로 된 한 끼였다</p>
-<p class="p">이틀 동안 긴장하고 있었던 게
-그 접시 앞에서 조금 풀렸다
-밥이 그런 역할을 할 때가 있다</p>
-<p class="p">식사를 마치고 태인 기숙사로 돌아왔다
-빗소리를 들으면서 잤다</p>
-<p class="p">기숙사 방에 들어가면 제일 먼저 하는 일은
-이마를 거울로 보는 일이었다
+무모한초밥
+
+특메가초밥 32피스에 26,900원
+오후 6시 20분쯤이었다
+오랜만에 제대로 된 한 끼였다
+
+이틀 동안 긴장하고 있었던 것이 그 접시 앞에서 조금 풀렸다
+밥이 그런 역할을 할 때가 있다
+국물보다 밥알이 그런 역할을 잘한다
+
+식사를 마치고 태인 기숙사로 돌아왔다
+빗소리를 들으면서 잤다
+
+기숙사 방에 들어가면 제일 먼저 하는 일은 이마를 거울로 보는 일이었다
 그날은 어제보다 나아 보였다
-거울을 보는 시간이 하루에 삼 분씩 늘었다</p>
-<p class="p">하루에 삼 분이면 한 주에 이십 분이다
-한 주에 이십 분을 이마에 쓴 셈이다
-지금 생각하면 그 정도면 많이 쓴 것도 아니다</p>
-<p class="p">기숙사에 들어와서도 할 일이 남아 있었다
-밤 열한 시 반부터 자정을 넘기는 시간까지
-구글 계정 세 개의 11월 검색 기록과 유튜브 기록을 분석했다
+거울을 보는 시간이 하루에 3분씩 늘었다
+
+하루에 3분이면 한 주에 21분이다
+한 주에 21분을 이마에 쓴 셈이다
+지금 생각하면 그 정도면 많이 쓴 것도 아니다
+
+기숙사에 들어와서도 할 일이 남아 있었다
+밤 11시 반부터 자정을 넘기는 시간까지
+구글 계정 3개의 11월 검색 기록과 유튜브 기록을 분석했다
 계정마다 30장짜리 PPT를 만들었다
-그날 밤에 90장을 만든 셈이다</p>
-<p class="p">검색 기록을 보면 그 사람의 한 달이 보인다
+그날 밤에 90장을 만든 셈이다
+
+검색 기록을 보면 그 사람의 한 달이 보인다
 무엇을 급하게 찾았는지
 무엇을 여러 번 다시 찾았는지
-무엇을 찾다가 말았는지</p>
-<p class="p">여러 번 다시 찾은 것은 대개 외우지 못한 것이다
+무엇을 찾다가 말았는지
+
+여러 번 다시 찾은 것은 대개 외우지 못한 것이다
 찾다가 만 것은 대개 시간이 없었던 것이다
-그 둘을 나누어 보는 재미가 있다</p>
-<hr class="sep">
-<h2 class="sec">3. 수요일, 비</h2>
-<p class="p">수요일도 비였다
+그 둘을 나누어 보는 재미가 있다
+
+
+
+3. 수요일, 비
+
+수요일도 비였다
 최저 7도 최고 12도
-그리고 그날은 수능 전날이었다</p>
-<p class="p">학교는 정상 수업이었지만 분위기가 달랐다
+그리고 그날은 수능 전날이었다
+
+학교는 정상 수업이었지만 분위기가 달랐다
 1교시 미적분
 2교시 생명과학에서 병목 효과와 창시자 효과를 배웠다
-3교시 영어는 전자폐기물 지문이었다</p>
-<p class="p">버려진 컴퓨터가 어디로 가는지에 대한 글이었다
-우리가 쓰는 물건의 뒷면을 생각하게 하는 지문이었다</p>
-<p class="p">그날 나는 메일함을 정리했다
+3교시 영어는 전자폐기물 지문이었다
+
+버려진 컴퓨터가 어디로 가는지에 대한 글이었다
+우리가 쓰는 물건의 뒷면을 생각하게 하는 지문이었다
+
+그날 나는 메일함을 정리했다
 1,644통
-쌓여 있던 걸 한 번에 치웠다
-버리는 데도 하루가 걸린다</p>
-<p class="p">안 쓰는 물건을 버리는 일과
-안 읽는 메일을 버리는 일은 비슷하다
+쌓여 있던 것을 한 번에 치웠다
+버리는 데도 하루가 걸린다
+
+안 쓰는 물건을 버리는 일과 안 읽는 메일을 버리는 일은 비슷하다
 둘 다 버리면 후회할까 봐 미루게 된다
-그런데 실제로 후회한 적은 거의 없다</p>
-<p class="p">1,644통을 치우고 나서 남은 것은 백 통이 안 됐다
+그런데 실제로 후회한 적은 거의 없다
+
+1,644통을 치우고 나서 남은 것은 100통이 안 됐다
 나머지는 전부 읽지 않아도 되는 것이었다
-이런 일을 한 번 하고 나면
-다음에는 훨씬 빨리 치울 수 있다
-기준이 생겼기 때문이다</p>
-<p class="p">보관할 것
+이런 일을 한 번 하고 나면 다음에는 훨씬 빨리 치울 수 있다
+기준이 생겼기 때문이다
+
+보관할 것
 나중에 볼 것
 버릴 것
-그 세 개로 나누는 데 하루가 걸렸다</p>
-<p class="p">프로보 커넥트라는 로봇 키트 가격도 조사했다
+그 3개로 나누는 데 하루가 걸렸다
+
+프로보 커넥트라는 로봇 키트 가격도 조사했다
 동생 학교 방과후 수업에 쓸 물건이었다
-가격대와 구성이 제각각이라 비교하는 데 시간이 걸렸다</p>
-<p class="p">같은 날 아침 뉴스 100선도 정리했다
+가격대와 구성이 제각각이라 비교하는 데 시간이 걸렸다
+같은 물건인데 파는 곳마다 부르는 이름이 달랐다
+
+같은 날 아침 뉴스 100선도 정리했다
 읽는 것보다 고르는 게 오래 걸린다
-백 개 중에 진짜로 읽을 것은 다섯 개도 안 된다</p>
-<p class="p">가족과 나눈 대화도 그날 있었다
+100개 중에 진짜로 읽을 것은 5개도 안 된다
+나머지 95개는 제목만 읽고 넘긴다
+제목만으로 판단하는 습관이 생긴다
+
+가족과 나눈 대화도 그날 있었다
 요즘 무슨 일이 있는지
 누가 어디 아픈지
 그런 것들은 메일에 안 남는다
-그래서 대화를 기억해 두는 습관이 생겼다</p>
-<p class="p">수요예배도 갔다
+그래서 대화를 기억해 두는 습관이 생겼다
+
+수요예배도 갔다
 비 오는 수요일 저녁에 예배가 있다는 건
-그 하루에 딱 하나 붙어 있는 표지 같은 것이다</p>
-<p class="p">예배가 끝나고 집으로 가는 길에
-편의점에 들렀다
+그 하루에 딱 하나 붙어 있는 표지 같은 것이다
+
+예배가 끝나고 집으로 가는 길에 편의점에 들렀다
 비 오는 날에만 사는 것이 있다
 따뜻한 것
-그것 하나 들고 걸어서 집까지 갔다</p>
-<p class="p">수능 전날이라 길이 조용했다
+그것 하나 들고 걸어서 집까지 갔다
+
+수능 전날이라 길이 조용했다
 고3들이 집에서 쉬고 있을 시간이었다
-내년이면 나도 그 자리에 있다는 생각을 했다</p>
-<hr class="sep">
-<h2 class="sec">4. 목요일, 학교가 비었다</h2>
-<p class="p">수능 날이었다
-재학생은 학교에 가지 않았다</p>
-<p class="p">나는 그날도 전주에 갔다
+내년이면 나도 그 자리에 있다는 생각을 했다
+그 생각을 하고 나서 걸음을 조금 늦췄다
+
+
+
+4. 목요일, 학교가 비었다
+
+수능 날이었다
+재학생은 학교에 가지 않았다
+
+나는 그날도 전주에 갔다
 이마를 봐야 했기 때문이다
-이노플러스성형외과</p>
-<p class="p">병원에 다녀오고 나서는 전주에서 오래 일했다
+이노플러스성형외과
+
+병원에 다녀오고 나서는 전주에서 오래 일했다
 어떤 건물 1층을 87장으로 나눠 분석하는 일이었다
 사진 한 장 한 장에 번호를 붙이고
 공간의 쓰임을 표시하고
-그걸 붙여 2D로 폈다</p>
-<p class="p">2D로 편 것을 다시 3D로 만들었다
-형태를 잡고 색을 입혀서
-돌려 볼 수 있는 파일로 저장했다</p>
-<p class="p">그걸 다시 웹앱 세 개로 묶었다
-하나는 목록이고
-하나는 도면이고
-하나는 둘을 같이 보는 화면이었다</p>
-<p class="p">하루에 이걸 다 했다
+그것을 붙여 2D로 폈다
+
+2D로 편 것을 다시 3D로 만들었다
+형태를 잡고 색을 입혀서 돌려 볼 수 있는 파일로 저장했다
+그것을 다시 웹앱 3개로 묶었다
+하나는 목록이고 하나는 도면이고 하나는 둘을 같이 보는 화면이었다
+
+하루에 이걸 다 했다
 학교가 쉬는 날에 제일 바쁜 날이 되기도 한다
 수업이 없으니까 시간이 남고
-남는 시간은 늘 누군가 먼저 채운다</p>
-<p class="p">그날 정리한 앱도 13종이었다
+남는 시간은 늘 누군가 먼저 채운다
+
+그날 정리한 앱도 13종이었다
 글자로만 168,459자
-한 사람이 하루에 읽기 어려운 양이다</p>
-<p class="p">퇴근 시간이 지나서야 전주 시내를 빠져나왔다
+한 사람이 하루에 읽기 어려운 양이다
+읽지 않고 만든 글자라는 것이 이상하다
+
+퇴근 시간이 지나서야 전주 시내를 빠져나왔다
 18시가 넘으니 길이 달라졌다
-아침에 30분이면 갈 길이 저녁에는 오십 분이 된다</p>
-<p class="p">차 안에서 혼자 생각한 것은
+아침에 30분이면 갈 길이 저녁에는 50분이 된다
+같은 길인데 시간이 두 배가 되는 날이 있다
+
+차 안에서 혼자 생각한 것은
 오늘 하루가 이 건물 안에서만 지나갔다는 사실이었다
 학교에 있을 때는 하루가 교실에서 끝나는데
-이런 날은 하루가 한 건물에서 끝난다</p>
-<p class="p">돌아오는 차 안에서 라디오를 들었다
+이런 날은 하루가 한 건물에서 끝난다
+
+돌아오는 차 안에서 라디오를 들었다
 수능 날이라 그런지 뉴스가 조용했다
-세상이 하루 쉬고 다시 움직이는 날 같았다</p>
-<hr class="sep">
-<h2 class="sec">5. 금요일 새벽 다섯 시</h2>
-<p class="p">금요일은 새벽 다섯 시에 일어났다
+세상이 하루 쉬고 다시 움직이는 날 같았다
+
+
+
+5. 금요일 새벽 5시
+
+금요일은 새벽 5시에 일어났다
 그 시간에 눈이 왔다
-정읍은 최저 0도 최고 5도였다</p>
-<p class="p">5도짜리 낮에 눈이 오면
-그 눈은 오래 못 간다
-그래도 아침까지는 온 세상이 하얬다</p>
-<p class="p">새벽 다섯 시의 눈은 소리가 없다
+정읍은 최저 0도 최고 5도였다
+
+5도짜리 낮에 눈이 오면 그 눈은 오래 못 간다
+그래도 아침까지는 온 세상이 하얬다
+새벽 5시의 눈은 소리가 없다
 많이 와도 조용하다
-그 조용함이 그날의 첫인상이었다</p>
-<p class="p">그날 수업도 있었다
+그 조용함이 그날의 첫인상이었다
+
+그날 수업도 있었다
 1교시 스포츠과학
 2교시 음악 감상과 비평
 3교시 독서와 작문
 4교시 영어Ⅱ
-오후는 창의적체험활동과 자기주도학습이었다</p>
-<p class="p">3교시와 7교시가 그날만 바뀌어 있었다
+오후는 창의적체험활동과 자기주도학습이었다
+
+3교시와 7교시가 그날만 바뀌어 있었다
 그래서 아침에 시간표를 한 번 더 봤다
 학교 시간표는 늘 조금씩 웃긴다
-바뀐 걸 아는 사람이 반이 안 된다</p>
-<p class="p">4교시 영어Ⅱ에서는 정확한 언어에 대한 지문을 읽었다
-같은 말을 해도 어떻게 말하느냐에 따라
-상대가 받아들이는 것이 달라진다는 내용이었다
-영어 지문인데 국어 시간에 더 필요할 것 같았다</p>
-<p class="p">그날 택배를 하나 풀었다
+바뀐 것을 아는 사람이 반이 안 된다
+
+4교시 영어Ⅱ에서는 정확한 언어에 대한 지문을 읽었다
+같은 말을 해도 어떻게 말하느냐에 따라 상대가 받아들이는 것이 달라진다는 내용이었다
+영어 지문인데 국어 시간에 더 필요할 것 같았다
+
+그날 택배를 하나 풀었다
 테무에서 온 것이었다
 포장이 커서 뜯는 데도 시간이 걸렸다
-뜯고 나서 남는 건 봉투와 뽁뽁이와 물건 하나
-그 비율이 늘 이상하다</p>
-<p class="p">저녁에는 교회에 갔다
-정읍 은혜교회 금요예배
+뜯고 나서 남는 것은 봉투와 뽁뽁이와 물건 하나
+그 비율이 늘 이상하다
+
+저녁에는 교회에 갔다
+금요예배
 그날 인도자가 누구였는지까지는 적어 두지 않았다
-그냥 예배를 드렸다는 사실만 남아 있다</p>
-<p class="p">금요예배가 끝나고 집으로 돌아오는 길에
-눈이 그쳐 있었다
-차가 지나간 자리만 젖어 있었다</p>
-<p class="p">예배 시간에 무슨 말을 들었는지는 적어 두지 않았다
-그날은 적을 게 없었다는 뜻이 아니라
-적고 싶은 말을 아직 고르지 못했다는 뜻이다</p>
-<p class="p">새벽의 눈과 저녁의 예배가 같은 날에 있었다
-하루에 그런 두 개가 붙어 있으면
-하루가 두 개처럼 느껴진다</p>
-<p class="p">밤 열한 시 삼십 구 분
-시립도서관에 동생을 데리러 갔다</p>
-<p class="p">그 시간에 도서관 앞 도로는 조용하다
-가로등 아래에 차를 세우고
-잠깐 창문을 내렸다
-찬 공기가 들어오고 바로 닫았다</p>
-<p class="p">그 시간에 도서관이 열려 있다는 게
-처음에는 신기했고
-몇 번 오가다 보니 그냥 그런 곳이 됐다</p>
-<p class="p">차에서 기다리다가
-눈이 그친 하늘을 봤다
-11월의 밤은 유난히 맑았다</p>
-<p class="p">도서관 앞에는 자전거가 세 대 서 있었다
+그냥 예배를 드렸다는 사실만 남아 있다
+
+금요예배가 끝나고 집으로 돌아오는 길에 눈이 그쳐 있었다
+차가 지나간 자리만 젖어 있었다
+예배 시간에 무슨 말을 들었는지는 적어 두지 않았다
+그날은 적을 것이 없었다는 뜻이 아니라
+적고 싶은 말을 아직 고르지 못했다는 뜻이다
+
+새벽의 눈과 저녁의 예배가 같은 날에 있었다
+하루에 그런 2개가 붙어 있으면 하루가 2개처럼 느껴진다
+
+밤 11시 39분
+시립도서관에 동생을 데리러 갔다
+그 시간에 도서관 앞 도로는 조용하다
+가로등 아래에 차를 세우고 잠깐 창문을 내렸다
+찬 공기가 들어오고 바로 닫았다
+
+그 시간에 도서관이 열려 있다는 게 처음에는 신기했고
+몇 번 오가다 보니 그냥 그런 곳이 됐다
+차에서 기다리다가 눈이 그친 하늘을 봤다
+11월의 밤은 유난히 맑았다
+
+도서관 앞에 자전거가 3대 서 있었다
 밤 늦게까지 남은 사람이 셋이라는 뜻이다
-동생이 나오는 동안
-나는 차에서 음악을 틀어 두었다</p>
-<p class="p">그날 밤에 집에 돌아와서 한 일은 하나뿐이다
+동생이 나오는 동안 차에서 음악을 틀어 두었다
+문이 열리고 문이 닫히는 소리가 났다
+
+그날 밤 집에 돌아와서 한 일은 하나뿐이다
 하루를 네 컷으로 정리한 것
-그리고 그걸 보고 조금 웃은 것</p>
-<p class="p">그날 하루를 네 컷으로 그려 달라고 했다
-아침 창가와 택배 상자와 예배당과 밤거리
-그림으로 남기면 글로 남기는 것과 다르게 기억된다는 걸 알았다</p>
-<p class="p">그날 밤에 받은 사진이 하나 더 있다
-눈이 쏟아지는 거리였다
-간판에 라라슈즈와 스포츠토토가 찍혀 있었다
-어디서 찍은 건지 궁금하다고 해서 찾아봤다</p>
-<p class="p">광주일 거라고 추정했지만
-그 이름으로 등록된 매장을 찾지 못했다
-그래서 그 사진은 지금도 위치를 모른다
-모르는 채로 두는 것도 기록이다</p>
-<figure><img src="img/02-street-snow.jpg" alt="11월 21일 밤, 눈이 쏟아지던 거리 — 사진 속 간판으로 위치를 찾아봤지만 끝내 확인하지 못했다" loading="lazy"><figcaption>11월 21일 밤, 눈이 쏟아지던 거리 — 사진 속 간판으로 위치를 찾아봤지만 끝내 확인하지 못했다</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">6. 토요일, 도서관과 초밥</h2>
-<p class="p">토요일 오전에는 전주 시립금암도서관에 갔다
+그리고 그것을 보고 조금 웃은 것
+그림으로 남기면 글로 남기는 것과 다르게 기억된다
+
+
+
+6. 토요일, 도서관과 초밥
+
+토요일 오전에는 전주 시립금암도서관에 갔다
 주차할 자리를 먼저 찾아야 했다
-공영주차장 다섯 곳을 비교한 다음에
-도보로 십이 분쯤 되는 곳에 차를 뒀다</p>
-<p class="p">도서관은 아홉 시에 열었다
-토요일은 여섯 시에 닫았다
-평일에는 밤 열 시까지 연다고 했다</p>
-<p class="p">도서관에 앉아서는 책을 읽기보다 목록을 봤다
-읽고 싶은 책을 고르는 일이
-읽는 일보다 오래 걸리는 날이 있다</p>
-<p class="p">그날 고른 책 중에 실제로 빌린 것은 한 권이었다
-한 권을 읽으려고 다섯 권을 알아봤다
-비효율적이지만 그게 재미다</p>
-<p class="p">전주 시립도서관은 층마다 분위기가 다르다
+공영주차장 5곳을 비교한 다음에
+도보로 12분쯤 되는 곳에 차를 뒀다
+
+도서관은 9시에 열었다
+토요일은 6시에 닫았다
+평일에는 밤 10시까지 연다고 했다
+
+도서관에 앉아서는 책을 읽기보다 목록을 봤다
+읽고 싶은 책을 고르는 일이 읽는 일보다 오래 걸리는 날이 있다
+그날 고른 책 중에 실제로 빌린 것은 한 권이었다
+한 권을 읽으려고 5권을 알아봤다
+비효율적이지만 그게 재미다
+
+도서관은 층마다 분위기가 다르다
 1층은 안내와 대출
 2층은 신문과 잡지
 3층은 열람실이다
-그날은 3층에 주로 있었다</p>
-<p class="p">주차장을 다섯 곳이나 비교한 이유는
-시간이 아니라 돈 때문이었다
+그날은 3층에 주로 있었다
+3층의 창가 자리는 앉는 사람이 정해져 있다
+
+주차장을 5곳이나 비교한 이유는 시간이 아니라 돈 때문이었다
 오래 세우면 주차비가 붙는다
-그 하루는 그렇게 할 일이 많지 않았기 때문에
-오히려 계산을 꼼꼼히 했다</p>
-<p class="p">그날 점심은 롯데백화점 지하로 잡았다
-미도이치는 열 시 삼십 분에 여는데
-레일은 열 시 사십 분쯤부터 돈다고 했다
-그래서 그 사이에 가면 기다리지 않아도 된다는 걸 알았다</p>
-<p class="p">이런 걸 하나씩 알아 가는 재미가 있다
+그 하루는 할 일이 많지 않았기 때문에 오히려 계산을 꼼꼼히 했다
+바쁜 날에는 계산을 못 한다
+
+그날 점심은 백화점 지하로 잡았다
+미도이치는 10시 30분에 여는데
+레일은 10시 40분쯤부터 돈다고 했다
+그래서 그 사이에 가면 기다리지 않아도 된다는 것을 알았다
+
 한 시간 일찍 가면 사람이 적고
-십 분 늦게 가면 초밥이 돌아온다
-그 사이의 이십 분이 그 하루의 품질을 정한다</p>
-<p class="p">초밥을 먹으면서는 아무 말도 하지 않았다
+10분 늦게 가면 초밥이 돌아온다
+그 사이의 20분이 그 하루의 품질을 정한다
+
+초밥을 먹으면서는 아무 말도 하지 않았다
 초밥은 말을 필요로 하지 않는 음식이다
-한 점 먹고
-다음 점을 기다리고
-그 사이에 밥알이 조금 풀린다</p>
-<p class="p">명치가 아팠는지 어땠는지는 모르겠다
-그날은 이마가 더 신경 쓰였다</p>
-<p class="p">전화를 한 번 걸어 보기도 했다
-개점 전이라 연결되지 않았고
-결국 후기로 확인했다
+한 점 먹고 다음 점을 기다리고
+그 사이에 밥알이 조금 풀린다
+
+전화를 한 번 걸어 보기도 했다
+개점 전이라 연결되지 않았고 결국 후기로 확인했다
 누가 언제 레일 앞에 서 있었다는 기록이
-가게 안내문보다 정확할 때가 있다</p>
-<p class="p">오후에는 금암동 쪽을 걸었다
+가게 안내문보다 정확할 때가 있다
+
+오후에는 금암동 쪽을 걸었다
 횟집 여러 곳을 지나가면서 봤다
 아직 문을 열지 않은 가게가 많았다
-열두 시에 여는 집이 제일 맛있다는 것도 그날 알았다</p>
-<p class="p">저녁 늦게는 교회에 다녔던 분을 만났다
+12시에 여는 집이 제일 맛있다는 것도 그날 알았다
+
+저녁 늦게는 교회에 다니던 분을 만났다
 아버지가 먼저 인사했다고 했다
 그런 것까지 메모해 두라고 했다
-나중에 일기가 된다고</p>
-<p class="p">메모는 짧게 남겼다
+나중에 일기가 된다고
+
+메모는 짧게 남겼다
 날짜와 한 줄
-그 한 줄이 나중에 반 페이지가 되는 걸 알고 있었다</p>
-<p class="p">그날 늦게까지 도서관에 있었다
+그 한 줄이 나중에 반 페이지가 되는 것을 알고 있었다
+
+그날 늦게까지 도서관에 있었다
 토요일 저녁의 도서관은 낮보다 조용하다
 사람이 적어서가 아니라
-남은 사람들이 조용한 사람들이라서 그렇다</p>
-<p class="p">책을 빌리고 나오는 길에 주차장까지 걸었다
+남은 사람들이 조용한 사람들이라서 그렇다
+
+책을 빌리고 나오는 길에 주차장까지 걸었다
 밤 공기가 차가웠다
-그리고 이상하게도 눈이 올 것 같은 냄새가 났다</p>
-<figure><img src="img/03-togung.jpg" alt="전주 효자동의 대구탕집 토궁 — 그날 길에서 지나친 집, 지도에 실린 사진" loading="lazy"><figcaption>전주 효자동의 대구탕집 토궁 — 그날 길에서 지나친 집, 지도에 실린 사진</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">7. 일요일</h2>
-<p class="p">일요일은 소설이었다
-절기로 겨울이 시작되는 날</p>
-<p class="p">소설은 눈이 오기 시작하는 때라는 뜻이다
+그리고 이상하게도 눈이 올 것 같은 냄새가 났다
+
+
+
+7. 일요일
+
+일요일은 소설이었다
+절기로 겨울이 시작되는 날
+소설은 눈이 오기 시작하는 때라는 뜻이다
 그날은 눈이 오지 않았다
-이름만 겨울이고 하늘은 아직 가을이었다</p>
-<p class="p">집에 있었다
+이름만 겨울이고 하늘은 아직 가을이었다
+
+집에 있었다
 테바라는 단어를 붙잡고 성경을 읽었다
-설교를 듣고 나서 그 이야기를 다시 풀어 보는 시간을 가졌다</p>
-<p class="p">한 단어를 오래 들여다보면
-그 단어가 성경 전체를 잇는 실이 되기도 한다
-그날은 그런 날이었다</p>
-<p class="p">테바는 상자라는 뜻이다
-노아의 방주를 상자라고 부르는 그 단어다
-그 상자가 사람을 살렸다는 이야기를
-설교는 다른 각도에서 다시 꺼냈다</p>
-<p class="p">같은 이야기를 몇 번을 들어도
-새로운 게 나오는 이유는
-듣는 사람이 그때마다 다르기 때문이다</p>
-<p class="p">그날 만든 것도 있다
-정읍 연지동에서 앱 열 개를 한 번에 만들었다
-하루에 열 개
-지금은 그게 그렇게 놀랍지 않다는 게 놀랍다</p>
-<p class="p">교회에서 만난 사람들과 점심도 먹었다
+노아의 방주와 모세의 갈대상자에 같은 이름이 붙어 있다는 것
+그 이름이 상자라는 뜻이라는 것
+
+한 단어를 오래 들여다보면 그 단어가 성경 전체를 잇는 실이 되기도 한다
+그날은 그런 날이었다
+
+같은 이야기를 몇 번을 들어도 새로운 게 나오는 이유는
+듣는 사람이 그때마다 다르기 때문이다
+
+그날 만든 것도 있다
+앱 10개를 한 번에 만들었다
+하루에 10개
+지금은 그게 그렇게 놀랍지 않다는 게 놀랍다
+
+교회에서 만난 사람들과 점심도 먹었다
 오랜만에 본 얼굴이었다
-이름은 알고 얼굴은 기억나는데
-어느 자리에서 봤는지는 기억나지 않는 사람
-그런 사람이 교회에는 몇 명 있다</p>
-<p class="p">집에 돌아와서는 오후를 거의 누워서 보냈다
-일요일은 그렇게 보내야 하는 날이다</p>
-<hr class="sep">
-<h2 class="sec">8. 월요일과 화요일</h2>
-<p class="p">월요일에는 지난 금요일 수업을 다시 정리했다
+이름은 알고 얼굴은 기억나는데 어느 자리에서 봤는지는 기억나지 않는 사람
+그런 사람이 교회에는 몇 명 있다
+
+집에 돌아와서는 오후를 거의 누워서 보냈다
+일요일은 그렇게 보내야 하는 날이다
+누워서 천장을 보면 한 주가 천천히 지나간다
+
+
+
+8. 월요일과 화요일
+
+월요일에는 지난 금요일 수업을 다시 정리했다
 시간표와 수업 내용과 만든 앱까지 한 장에 모았다
 기억은 확인하지 않으면 틀리기 때문에
-금요일의 것을 월요일에 다시 맞춰 본다</p>
-<p class="p">같은 날 캘린더에도 그 내용을 넣었다
+금요일의 것을 월요일에 다시 맞춰 본다
+
+같은 날 캘린더에도 그 내용을 넣었다
 수업 한 줄과 만든 앱 목록
-나중에 그 주를 다시 볼 때
-이 한 줄이 있으면 하루가 복원된다</p>
-<p class="p">월요일 저녁에는 그 주에 만든 앱들을 한 폴더에 모았다
-이름을 붙이고
-날짜 순서로 정리했다
-파일이 많아지면 이름을 붙이는 일이 제일 귀찮다</p>
-<p class="p">또 하나 배운 게 있다
-모르는 것을 모른 채로 넘기지 않는 일이다
-나이스에서 오늘이 방학 이후 몇 차시인지 확인하려고
-로그인 화면까지 열어 두고 아이디를 넣었다
-사소한 숫자 하나가 수업 기록을 완전하게 만든다</p>
-<p class="p">화요일 오후에는 김제에 있었다
+나중에 그 주를 다시 볼 때 이 한 줄이 있으면 하루가 복원된다
+
+월요일 저녁에는 그 주에 만든 앱들을 한 폴더에 모았다
+이름을 붙이고 날짜 순서로 정리했다
+파일이 많아지면 이름을 붙이는 일이 제일 귀찮다
+그런데 이름이 없으면 다시 열지 않는다
+
+화요일 오후에는 김제에 있었다
 금산면에서 전주까지 23.8킬로미터
 차로 38분이 걸린다고 나왔다
-출발이 16시 48분이었으니 도착은 17시 26분쯤</p>
-<p class="p">그날이 마지막 방문이었다
-이마를 열어 둔 지 여드레 만에 실밥을 뽑았다</p>
-<p class="p">전주로 들어오는 길에 지명을 하나씩 지나갔다
-효자동
-전주대
-영생고
-전수현웨딩
-토궁 대구탕</p>
-<p class="p">차 안에서 목적지를 말하면 남은 시간이 줄어드는 걸 본다
-25분
-19분
-17분
-18분
-숫자가 줄어드는 게 이상하게 안심이 된다</p>
-<p class="p">병원에 도착하고 나서는 접수하고 기다렸다
+출발이 16시 48분이었으니 도착은 17시 26분쯤
+
+그날이 마지막 방문이었다
+이마를 열어 둔 지 여드레 만에 실밥을 뽑았다
+
+전주로 들어오는 길에 지명을 하나씩 지나갔다
+효자동, 전주대, 영생고, 전수현웨딩, 토궁 대구탕
+차 안에서 목적지를 말하면 남은 시간이 줄어드는 것을 본다
+25분, 19분, 17분, 18분
+숫자가 줄어드는 게 이상하게 안심이 된다
+안심이 되는 것은 숫자가 아니라 목적지가 가까워진다는 사실이다
+
+병원에 도착하고 나서는 접수하고 기다렸다
 그 여드레 전에 왔던 자리 그대로였다
-같은 의자에 앉아서
-같은 소리를 들었다</p>
-<p class="p">앞사람이 상담을 받고 있었다
-나는 핸드폰으로 그날의 일정을 정리했다
-기다리는 시간에 할 일을 미리 준비해 두면
-기다림이 길지 않다</p>
-<p class="p">이번에는 순서가 빨랐다
-앉고
-조금 아프고
-끝났다
+같은 의자에 앉아서 같은 소리를 들었다
+
+앞사람이 상담을 받고 있었다
+나는 폰으로 그날의 일정을 정리했다
+기다리는 시간에 할 일을 미리 준비해 두면 기다림이 길지 않다
+
+이번에는 순서가 빨랐다
+앉고, 조금 아프고, 끝났다
 여드레 전보다 훨씬 짧았다
-아픈 시간은 늘 짧게 느껴지고
-기다린 시간은 길게 남는다</p>
-<p class="p">그날 전주는 3도였다
+아픈 시간은 늘 짧게 느껴지고 기다린 시간은 길게 남는다
+
+그날 전주는 3도였다
 체감은 영하 5도
 미세먼지는 좋음이었다
-병원에서 나올 때 숨이 하얬다</p>
-<p class="p">그 주의 날씨를 세어 보면 이렇다
+병원에서 나올 때 숨이 하얬다
+
+그 주의 날씨를 세어 보면 이렇다
 월요일 7도에서 19도
 화요일 10도에서 14도 이슬비
 수요일 7도에서 12도 비
 금요일 0도에서 5도 눈
-그리고 마지막 날 3도</p>
-<p class="p">한 주 안에 눈과 비와 맑음이 다 있었다
-그래서 그 주를 기억할 때
-날씨가 먼저 떠오른다</p>
-<p class="p">11월은 원래 그런 달이다
+그리고 마지막 날 3도
+
+한 주 안에 눈과 비와 맑음이 다 있었다
+그래서 그 주를 기억할 때 날씨가 먼저 떠오른다
+11월은 원래 그런 달이다
 각지지고 끝나지 않는 달
-중간에 한 번 눈이 왔다 가고
-다시 비가 오고
-그러다 조용히 12월로 넘어간다</p>
-<figure><img src="img/04-week-timeline.png" alt="11월 16일부터 24일까지 — 병원과 식사와 이동을 한 장으로" loading="lazy"><figcaption>11월 16일부터 24일까지 — 병원과 식사와 이동을 한 장으로</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">9. 그 주의 밥</h2>
-<p class="p">한 주를 병원으로만 기억하면 재미가 없다
-그래서 밥 이야기를 따로 적는다</p>
-<p class="p">화요일은 전주 금암동에서 초밥
+중간에 한 번 눈이 왔다 가고 다시 비가 오고
+그러다 조용히 12월로 넘어간다
+
+
+
+9. 그 주의 밥
+
+한 주를 병원으로만 기억하면 재미가 없다
+그래서 밥 이야기를 따로 적는다
+
+화요일은 전주 금암동에서 초밥
 26,900원짜리 한 접시
-그 주에 먹은 것 중에 제일 비쌌고 제일 기억에 남았다</p>
-<p class="p">그리고 전주에는 대구탕집이 많다
+그 주에 먹은 것 중에 제일 비쌌고 제일 기억에 남았다
+
+전주에는 대구탕집이 많다
 문 앞에 국물 사진을 붙여 둔 집이 여럿이다
 나는 그런 집을 지나칠 때마다 사진을 한 장씩 찍는다
-나중에 어디를 갈지 고를 때 쓰려고</p>
-<p class="p">병원 끝나고 먹을 곳을 찾을 때는 조건을 붙여서 물었다
+나중에 어디를 갈지 고를 때 쓰려고
+
+병원 끝나고 먹을 곳을 찾을 때는 조건을 붙여서 물었다
 기름기 적은 것
 12,000원 이하
 싸고 가성비 우선
-열 곳</p>
-<p class="p">그 조건에 맞춰 열 곳을 받았다
-우동집
-칼국수집
-순두부집
-김밥집
-도시락집
-샐러드집
-그런 이름들이 줄을 섰다</p>
-<p class="p">결국 그날은 그중 한 곳을 고르지 못하고
+10곳
+
+그 조건에 맞춰 10곳을 받았다
+우동집, 칼국수집, 순두부집, 김밥집, 도시락집, 샐러드집
+그런 이름들이 줄을 섰다
+
+결국 그날은 그중 한 곳을 고르지 못하고
 지나가면서 본 집들을 사진으로만 남겼다
-고르는 데 걸리는 시간이 먹는 시간보다 길었다</p>
-<figure><img src="img/05-chikurin.jpg" alt="전북대 앞 치쿠린 — 그 주에 후보로 올렸던 집, 지도에 실린 사진" loading="lazy"><figcaption>전북대 앞 치쿠린 — 그 주에 후보로 올렸던 집, 지도에 실린 사진</figcaption></figure>
-<figure><img src="img/06-bossam.jpg" alt="전북대 앞 보쌈집 — 닭 한 마리보다 비싸지 않은 한 끼, 지도에 실린 사진" loading="lazy"><figcaption>전북대 앞 보쌈집 — 닭 한 마리보다 비싸지 않은 한 끼, 지도에 실린 사진</figcaption></figure>
-<figure><img src="img/07-myeonsikdang.jpg" alt="전북대 앞 국숫집 골목 — 12,000원 이하 조건에 걸러 둔 집들" loading="lazy"><figcaption>전북대 앞 국숫집 골목 — 12,000원 이하 조건에 걸러 둔 집들</figcaption></figure>
-<p class="p">급식도 그대로 적어 둔다
+고르는 데 걸리는 시간이 먹는 시간보다 길었다
+
+급식도 그대로 적어 둔다
 월요일은 순두부짬뽕국에 분모자안동찜닭
 화요일은 사골순대국에 오징어김치전
-수요일에는 그날의 메뉴를 다 적어 두지 않았다</p>
-<figure><img src="img/08-school-lunch.jpg" alt="11월의 급식 한 판 — 숫자로는 다 적히지 않는 점심" loading="lazy"><figcaption>11월의 급식 한 판 — 숫자로는 다 적히지 않는 점심</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">10. 실밥</h2>
-<p class="p">실밥을 뽑는 일은 짧다
-들어가서 앉고
-조금 아프고
-끝난다</p>
-<p class="p">그 여드레 동안 이마에는 작은 선이 남아 있었다
+수요일에는 그날의 메뉴를 다 적어 두지 않았다
+
+
+
+10. 실밥과 남은 것
+
+실밥을 뽑는 일은 짧다
+들어가서 앉고 조금 아프고 끝난다
+
+그 여드레 동안 이마에는 작은 선이 남아 있었다
 머리를 감을 때 조심하고
 모자를 쓰고 다니고
-사진을 찍으면 그 자리가 먼저 눈에 들어왔다</p>
-<p class="p">그 주에 찍힌 사진을 다 합치면
+사진을 찍으면 그 자리가 먼저 눈에 들어왔다
+
+그 주에 찍힌 사진을 다 합치면
 이마가 안 보이는 각도로 찍힌 게 절반은 된다
-무의식적으로 그런 각도를 골랐을 것이다</p>
-<p class="p">실밥을 뽑는 날 병원에서 물어본 것이 하나 더 있다
+무의식적으로 그런 각도를 골랐을 것이다
+
+병원에서 물어본 것이 하나 더 있다
 언제부터 씻어도 되는지였다
-사흘은 그냥 물로만 닦으라고 했다</p>
-<p class="p">실밥을 뽑고 나서도 흉터는 남는다
-언제부터 관리를 시작해야 하는지 물어봤다
-딱지가 다 떨어지기 전에는 손대지 말라고 했다
-그래서 그 주에는 아무것도 바르지 않았다</p>
-<hr class="sep">
-<h2 class="sec">11. 보름</h2>
-<p class="p">병원에서 나오는 길에 하늘이 밝았다
+사흘은 그냥 물로만 닦으라고 했다
+그리고 흉터 관리는 딱지가 다 떨어지기 전에는 손대지 말라고 했다
+그래서 그 주에는 아무것도 바르지 않았다
+
+병원에서 나오는 길에 하늘이 밝았다
 그날이 음력 10월 16일이었다
-정확한 보름은 그날 밤 11시 54분
-조도는 99퍼센트였다</p>
-<p class="p">슈퍼문 기준이 지구와의 거리 36만 킬로미터인데
-그날 달은 36.2만 킬로미터에 있었다</p>
-<p class="p">거의 슈퍼문이고
-진짜 슈퍼문은 12월 24일에 온다</p>
-<p class="p">한 해에 두 번 보름을 볼 수 있는 달이 있다
-12월의 크리스마스 이브에도 보름이 온다
-그러면 내년에는
-12월에 한 번 본 사람이 1월에 또 볼 수 있다</p>
-<p class="p">병원 주차장에서 달을 봤다
-이마에 실밥 자국이 있고
-머리 위에 보름이 있고
-그 사이에 나는 서 있었다
-그날 하루를 한 장으로 그리면 그런 그림이었을 것이다</p>
-<hr class="sep">
-<h2 class="sec">12. 남은 것</h2>
-<p class="p">병원 서류를 챙겨야 했다
+정확한 보름은 그날 밤 23시 54분
+조도는 99퍼센트였다
+
+슈퍼문 기준이 지구와의 거리 36만 킬로미터인데
+그날 달은 36.2만 킬로미터에 있었다
+거의 슈퍼문이고
+진짜 슈퍼문은 12월 24일에 온다
+
+병원 주차장에서 달을 봤다
+이마에 실밥 자국이 있고 머리 위에 보름이 있고
+그 사이에 내가 서 있었다
+
+병원 서류를 챙겨야 했다
 학교안전공제회에 낼 영수증과 진료비 세부내역서
-그 두 개는 나중에 돈으로 돌려받는 서류다</p>
-<p class="p">이마의 선은 지금도 있다
+그 2개는 나중에 돈으로 돌려받는 서류다
+서류를 받아 드니 그 사고가 서류 한 장으로 정리된 기분이었다
+몸에 난 일이 종이에 옮겨지면 조금 작아진다
+
+이마의 선은 지금도 있다
 밝은 데서 보면 안다
-한 주 만에 없어지는 게 아니라는 걸 처음 알았다</p>
-<p class="p">흉터라는 것은 몸이 기록을 남기는 방식이다
-다친 자리에 조직이 더 생기고
-그 자리가 조금 단단해진다
-그래서 그 자리는 원래 피부보다 조금 다르게 빛난다</p>
-<p class="p">나는 그 선을 자주 만지게 된다
+한 주 만에 없어지는 게 아니라는 것을 처음 알았다
+
+흉터라는 것은 몸이 기록을 남기는 방식이다
+다친 자리에 조직이 더 생기고 그 자리가 조금 단단해진다
+그래서 그 자리는 원래 피부보다 조금 다르게 빛난다
+
+나는 그 선을 자주 만지게 된다
 무의식중에 손이 올라간다
-그걸 깨달을 때마다 손을 내린다</p>
-<p class="p">사람 몸이 그렇게 기록을 남기는구나 싶었다
-나는 일기를 써서 기록을 남기는데
-몸은 따로 자기 방식을 가지고 있다</p>
-<p class="p">그래도 한 주 전보다는 나아졌다
-겨울이 오면 흉터는 조금 덜 보인다
-사람들이 다 모자를 쓰고 다니기 때문이다</p>
-<p class="p">이번 주에 배운 게 하나 더 있다
-다친 다음에 해야 할 일은
-아픈 곳을 보는 일보다
-기록을 남기는 일이었다</p>
-<p class="p">언제 다쳤는지
-어디에 다녔는지
-무엇을 받았는지
-그걸 적어 두면
-나중에 서류를 낼 때 하나도 헤매지 않는다</p>
-<p class="p">병원 진료비 영수증을 잃어버리는 사람이 많다고 한다
-잃어버리는 게 아니라
-처음부터 한 곳에 모으지 않기 때문이다</p>
-<hr class="sep">
-<p class="p">한 주를 돌아보면 이상한 점이 있다
-그 주에 가장 많이 기록한 것이 병원이었다</p>
-<p class="p">그런데 그 주에 한 일도 많았다
+그것을 깨달을 때마다 손을 내린다
+몸은 내가 시키지 않아도 기억한다
+
+그 주에 배운 것이 하나 더 있다
+다친 다음에 해야 할 일은 아픈 곳을 보는 일보다 기록을 남기는 일이었다
+언제 다쳤는지, 어디에 다녔는지, 무엇을 받았는지
+그것을 적어 두면 나중에 서류를 낼 때 헤매지 않는다
+영수증을 잃어버리는 사람은 잃어버리는 것이 아니라 처음부터 한 곳에 모으지 않는다
+
+한 주를 돌아보면 이상한 점이 있다
+그 주에 가장 많이 기록한 것이 병원이었다
+그런데 그 주에 한 일도 많았다
 메일 1,644통을 정리했고
 건물 하나를 87장으로 나눠 분석했고
-하루에 앱 열 개를 만들었다
-수업은 하루도 빠지지 않고 정리했다</p>
-<p class="p">몸이 아픈 주에도 하루는 지나간다
-그 하루를 기억하는 방식만 달라진다</p>
-<p class="p">한 주를 적으면서 알게 된 것은
-기록은 그날의 사정을 다 담지 못한다는 것이다
-같은 날 나는 다쳤고
-앱을 열 개 만들었고
-초밥을 먹었고
-이마를 보러 갔다</p>
-<p class="p">어느 것을 먼저 적느냐가
-그날을 어떻게 기억하는지를 정한다
-그래서 나는 대개 순서대로 적는다
-순서대로 적으면 판단이 덜 들어가기 때문이다</p>
-<p class="p">다음에 다시 그 주가 온다면
+하루에 앱 10개를 만들었다
+수업은 하루도 빠지지 않고 정리했다
+
+몸이 아픈 주에도 하루는 지나간다
+그 하루를 기억하는 방식만 달라진다
+
+다음에 다시 그 주가 온다면
 플로어볼 채를 조금 낮게 잡을 것이다
-그게 이 한 주에서 배운 가장 실용적인 것이다</p>
-<p class="p">그리고 그 주에 찍은 사진을 다 모아 두려고 한다
-병원 간 날
-눈 온 날
-도서관 간 날
-실밥 뽑은 날</p>
-<p class="p">그 사진들이 나중에 한 장이 되면
-그 한 주가 한 번에 기억될 것이다</p>
-<p class="p">한 주가 지나고 나서 알게 된 것
-그 주에 나는 매일 이마를 봤고
-매일 무언가를 만들었고
-매일 무언가를 적었다
-세 개를 동시에 한 셈이다
+그게 이 한 주에서 배운 가장 실용적인 것이다
+
+2026.11.16 - 11.24
+정읍과 전주
+4번의 병원
+한 번의 눈
+여드레 만에 뽑은 실밥
+그리고 그 선이 남은 이마
+
+한 주가 지나고 나서 알게 된 것이 있다
+그 주에 나는 매일 이마를 봤고 매일 무언가를 만들었고 매일 무언가를 적었다
+셋을 동시에 한 셈이다
 어느 것도 미루지 않았다
-그래서 그 한 주가 실제보다 길게 느껴졌다</p></article>
-<div class="end">2026-11-24 · 태인</div>
-</div>
-<div class="nav"><a href="../2026-12-07-exam2-ai/">다음 글<b>백서른 번째 버전</b></a><a href="../2026-11-26-night-run/" style="text-align:right">이전 글<b>슬리퍼로 열두 바퀴</b></a></div>
-</body></html>
+그래서 그 한 주가 실제보다 길게 느껴졌다
+길었는데도 다 기억나지 않는 것이 조금 슬폈다
+
+사진을 모아 두려고 한다
+병원 간 날, 눈 온 날, 도서관 간 날, 실밥 뽑은 날
+그 사진들이 나중에 한 장이 되면 그 한 주가 한 번에 기억될 것이다</script>
+<div class="toast" id="toast"></div>
+<script>
+const RAW="https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/";
+const SLUG="2026-11-20-daily-jeonju";
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+function big(){document.body.classList.toggle('big');document.getElementById('btnBig').textContent=document.body.classList.contains('big')?'글자 작게':'글자 크게'}
+async function put(text,label){try{await navigator.clipboard.writeText(text);toast(label+' 복사했습니다')}catch(e){
+ const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+ const ok=document.execCommand('copy');ta.remove();toast(ok?label+' 복사했습니다':'복사할 수 없습니다')}}
+function copyText(){put(document.getElementById('plain').textContent,'본문 텍스트를')}
+function copyHtml(){let h=document.getElementById('copy').innerHTML;
+ h=h.replace(/src="photos\//g,'src="'+RAW+'blog/'+SLUG+'/photos/');
+ h=h.replace(/href="videos\//g,'href="'+RAW+'blog/'+SLUG+'/videos/');
+ put(h,'HTML 서식을')}
+function download(){const a=document.createElement('a');a.href='post.txt';a.download=SLUG+'.txt';a.click()}
+</script>
+</body>
+</html>
