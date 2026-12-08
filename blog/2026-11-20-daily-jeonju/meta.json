@@ -3,7 +3,7 @@
   "date": "2026-11-24",
   "title": "이마에 남은 한 주",
   "subtitle": "11월 16일부터 24일 · 전주로 4번",
-  "cover": "img/01-innoplus.jpg",
+  "cover": "media/01-그주에-네번-간-곳.jpg",
   "excerpt": "11월 셋째 주는 원래 시험이 없는 주였다. 수능이 끼어 있어서 학교도 하루 비었다. 그런 주에 나는 전주를 4번 갔다. 처음 간 이유는 좋은 이유가 아니었다.",
   "tags": [
     "한주",
@@ -12,9 +12,15 @@
     "실밥",
     "2026-11"
   ],
-  "reading": "약 12분",
-  "chars_nospace": 7069,
-  "chars_total": 7069,
-  "images": 7,
-  "videos": 0
+  "reading": "약 11분",
+  "chars_nospace": 6935,
+  "chars_total": 9000,
+  "images": 6,
+  "videos": 0,
+  "num": "10",
+  "place": "정읍과 전주",
+  "minutes": 11,
+  "photos": 6,
+  "chars": 9000,
+  "nospace": 6935
 }

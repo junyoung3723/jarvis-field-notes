@@ -3,7 +3,7 @@
   "date": "2026-11-29",
   "title": "15개의 안, 5번째",
   "subtitle": "11월의 마지막 주일 · 농소동과 상동 사이에서",
-  "cover": "",
+  "cover": "media/01-예배.jpg",
   "excerpt": "카드섹션과 내레이션. 15개 중에 5번째를 골랐고 저녁에는 8과목을 폈다.",
   "tags": [
     "일요일",
@@ -12,9 +12,15 @@
     "공부",
     "2026-11"
   ],
-  "reading": "약 6분",
-  "chars_nospace": 4202,
-  "chars_total": 5987,
-  "images": 0,
-  "videos": 0
+  "reading": "약 7분",
+  "chars_nospace": 4216,
+  "chars_total": 5496,
+  "images": 3,
+  "videos": 0,
+  "num": "16",
+  "place": "정읍",
+  "minutes": 7,
+  "photos": 3,
+  "chars": 5496,
+  "nospace": 4216
 }

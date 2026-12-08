@@ -3,7 +3,7 @@
   "date": "2026-11-28",
   "title": "반원 아래의 공기",
   "subtitle": "목포국제축구센터 하프돔 · 11월의 마지막 토요일",
-  "cover": "photos/01_아침_하프돔_몸풀기.jpg",
+  "cover": "media/01_아침_하프돔.jpg",
   "excerpt": "지붕 아래에는 바람이 없었다. 73명과 23경기가 반원 하나 밑에서 하루를 보냈다.",
   "tags": [
     "풋살",
@@ -12,9 +12,15 @@
     "드론",
     "2026-11"
   ],
-  "reading": "약 11분",
-  "chars_nospace": 7702,
-  "chars_total": 11056,
+  "reading": "약 12분",
+  "chars_nospace": 7634,
+  "chars_total": 9987,
   "images": 21,
-  "videos": 8
+  "videos": 8,
+  "num": "15",
+  "place": "목포",
+  "minutes": 12,
+  "photos": 21,
+  "chars": 9987,
+  "nospace": 7634
 }
