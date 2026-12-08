@@ -646,7 +646,7 @@ html[data-theme="dark"] .hero-band .hero-art{opacity:.5}
 .hwnav::-webkit-scrollbar{display:none}
 .hwnav .tag{flex:none;cursor:pointer;white-space:nowrap}
 .hwsec{scroll-margin-top:70px}
-.figwrap{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:3px;padding:8px;margin:2px 0 10px;display:flex;justify-content:center}
+.figwrap{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:3px;padding:8px;margin:2px auto 12px;display:flex;justify-content:center;max-width:520px}
 .hwsvg{width:100%;height:auto;display:block;color:var(--ink-2)}
 
 .tag.subj{font-family:var(--f-num);font-size:9.5px;letter-spacing:.02em;color:var(--muted);border-color:var(--line-soft);background:transparent}
