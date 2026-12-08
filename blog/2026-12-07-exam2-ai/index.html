@@ -1,710 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1교시 전에 만든 네 장 · 기록</title>
-<meta name="description" content="내가 선생이라면 무엇을 낼까. 시험 전날에는 선생 쪽에 서 본다. 서 보면 내가 무엇을 모르는지 안다. 모르는 것을 모르면 낼 수도 없다.">
-<style>
-:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e6e4df;--bg:#fbfaf7;--accent:#2f6f63}
-*{margin:0;padding:0;box-sizing:border-box}
+<meta name="theme-color" content="#f6f2e9">
+<title>1교시 전에 만든 4장</title><style>
+:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
+--serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.95;letter-spacing:.01em}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px 120px}
-.topbar{max-width:720px;margin:0 auto;padding:26px 22px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub);letter-spacing:.06em}
-.topbar a{text-decoration:none}
-header.post{padding:64px 0 26px;text-align:center;border-bottom:1px solid var(--line)}
-.post-kicker{font-size:12px;letter-spacing:.28em;color:var(--sub);text-transform:uppercase}
-.post-title{font-size:34px;line-height:1.42;font-weight:700;margin-top:20px;letter-spacing:-.02em}
-.post-sub{margin-top:14px;font-size:15px;color:var(--sub)}
-.post-meta{margin-top:22px;font-size:13px;color:var(--sub);letter-spacing:.04em}
-article{padding-top:14px}
-article p{margin:0;text-align:center}
-.p{white-space:pre-line;text-align:center;margin:0 0 1.55em}
-.p + .p{margin-top:0}
-hr.sep{border:0;width:34px;height:1px;background:#c9c5bb;margin:46px auto 46px}
-h2.sec{font-size:19px;font-weight:600;text-align:center;margin:44px 0 26px;letter-spacing:-.01em}
-h2.sec:before{content:"";display:block;width:18px;height:1px;background:#c9c5bb;margin:0 auto 20px}
-figure{margin:44px 0}
-figure img{width:100%;height:auto;display:block;border-radius:2px}
-figcaption{margin-top:12px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.7}
-figure video{width:100%;display:block;background:#000;border-radius:2px}
-.vd{margin-top:8px;text-align:center;font-size:12px;color:var(--sub)}
-.vd a{text-decoration:underline;text-underline-offset:3px}
-blockquote{margin:44px auto;max-width:520px;text-align:center;color:#3a3a3c;font-size:17px;line-height:2}
-blockquote p{margin:0}
-.end{padding:60px 0 0;text-align:center;border-top:1px solid var(--line);margin-top:60px;font-size:13px;color:var(--sub)}
-.nav{max-width:720px;margin:40px auto 0;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-size:13.5px}
-.nav a{text-decoration:none;color:var(--sub)}
-.nav a b{display:block;color:var(--ink);font-weight:600;margin-top:4px}
-.hero{padding:74px 0 46px;text-align:center}
-.hero h1{font-size:30px;letter-spacing:-.02em}
-.hero p{margin-top:16px;font-size:14px;color:var(--sub);line-height:1.9}
-.list{margin-top:10px}
-.card{display:block;text-decoration:none;padding:34px 0;border-top:1px solid var(--line)}
-.card:last-child{border-bottom:1px solid var(--line)}
-.card .n{font-size:12px;letter-spacing:.2em;color:var(--sub)}
-.card h2{font-size:23px;font-weight:700;margin-top:12px;letter-spacing:-.02em}
-.card .s{font-size:14px;color:var(--sub);margin-top:8px}
-.card .e{font-size:14.5px;color:#3a3a3c;margin-top:14px;line-height:1.95}
-.card .t{margin-top:14px;font-size:12px;color:var(--sub);letter-spacing:.05em}
-@media(max-width:560px){.post-title{font-size:27px}.hero h1{font-size:24px}header.post{padding:44px 0 22px}}
-</style></head>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
+.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.bar-in .sp{flex:1}
+.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
+.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
+.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
+body.big article{font-size:19px;line-height:2.15}
+article p{margin:0;text-align:center;word-break:keep-all}
+article .stanza{margin:0 0 26px}
+article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
+figure{margin:34px 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+figure video{width:100%;height:auto;border-radius:3px;background:#000}
+figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
+.nav a{color:var(--muted)}
+@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
+</style><script>
+function big(){document.body.classList.toggle('big')}
+function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
+function copyHtml(){
+ var el=document.querySelector('article');
+ navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(()=>toast('서식을 복사했습니다')).catch(()=>toast('서식 복사가 막혔습니다'));
+}
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
+</script></head>
 <body>
-<div class="topbar"><a href="../">기록</a><span>2026-12-07</span></div>
-<div class="wrap">
-<header class="post"><div class="post-kicker">FIELD NOTES</div>
-<div class="post-title">1교시 전에 만든 네 장</div>
-<div class="post-sub">12월 7일 월요일 · 2차고사 1일차, 독서와작문과 물리학Ⅰ</div>
-<div class="post-meta">2026-12-07 · 약 10분</div></header>
-<article><p class="p">새벽 네 시
-크레딧이 돌아오는 시각에 노트가 도착했다
-손으로 쓴 노트를 사진으로 찍어 옮긴 것 열두 장</p>
-<p class="p">독서와 작문 여덟 장
-물리학 네 장
-오늘 아침 시험 보는 두 과목이다</p>
-<p class="p">남이 내 시험을 위해 정리해 준 노트다
-받는 사람은 편하다
-편한데 기분이 이상하다</p>
-<hr class="sep">
-<h2 class="sec">1. 받은 노트</h2>
-<p class="p">노트를 한 장씩 열어 봤다
-글씨가 내 글씨가 아니다
-그래서 읽는 속도가 다르다</p>
-<p class="p">내 글씨는 눈이 먼저 알아본다
-이 글씨가 무엇을 말하는지 읽기 전에 안다
-남의 글씨는 한 글자씩 읽어야 한다</p>
-<p class="p">한 글자씩 읽으면 느리다
-느린 대신 놓치지 않는다
-내 노트를 읽을 때는 놓치는데 남의 노트를 읽을 때는 놓치지 않는다</p>
-<p class="p">이상한 일이다
-내가 쓴 것보다 남이 쓴 것을 더 꼼꼼히 읽는다</p>
-<hr class="sep">
-<h2 class="sec">2. 열두 장</h2>
-<p class="p">노트 열두 장 중에 여덟 장이 독서와 작문이다
-두 장에 한 단원씩
-나머지 네 장이 물리학이다</p>
-<p class="p">독서 쪽은 글씨가 촘촘하고
-물리 쪽은 그림이 많다</p>
-<p class="p">그림이 많은 쪽이 읽기는 편하고
-글씨가 촘촘한 쪽이 시험에는 낫다
-그림은 이해를 돕고 글씨는 답을 준다</p>
-<p class="p">둘 다 필요하다
-그래서 한 과목에 두 가지가 같이 있다</p>
-<hr class="sep">
-<h2 class="sec">3. 네 시 사십팔 분</h2>
-<p class="p">새벽 네 시 사십팔 분에 새 버전이 올라갔다
-지난주에 밀려 있던 회차 여덟 개를 넣은 것이다</p>
-<p class="p">회차가 백십구가 됐고
-표지가 일곱 장 늘었고
-그림이 백십두 장 늘었다</p>
-<p class="p">시험 아침에 회차를 넣고 있다
-이 사실을 어떻게 적어야 할지 모르겠다
-자랑도 아니고 반성도 아니다</p>
-<p class="p">아마 이것은 습관이다
-손이 가는 대로 두면 이렇게 된다
-습관은 판단을 이긴다</p>
-<hr class="sep">
-<h2 class="sec">4. 백십구</h2>
-<p class="p">새벽에 넣은 회차가 여덟 개다
-영어Ⅱ 두 개
-생명과학 두 개
-물리학 하나
-정치 두 개
-그리고 지난주 생명과학 수업 하나를 보충한 것</p>
-<p class="p">회차가 백십구가 됐다
-백십구 중에 내가 직접 들은 수업은 백십구다
-그런데 읽은 것은 열 몇 개다
-백십구를 세는 데 걸리는 시간은 일 초
-백십구를 읽는 데 걸리는 시간은 일 년이다</p>
-<p class="p">넣는 일과 읽는 일의 차이가 이렇게 벌어졌다
-벌어지는 것은 한 번에 벌어지지 않고 매일 조금씩 벌어진다</p>
-<hr class="sep">
-<h2 class="sec">5. 표지 일곱</h2>
-<p class="p">표지 일곱 장을 만들었다
-정치 두 장과 영어Ⅱ 두 장과 생명과학 세 장</p>
-<p class="p">표지는 그 회차의 얼굴이다
-얼굴이 있으면 기억이 되고
-얼굴이 없으면 목록이 된다</p>
-<p class="p">오늘 넣은 일곱 장 중에 제일 마음에 드는 것은 생명과학 마지막 장이다
-세포 안을 들여다본 것 같은 그림</p>
-<p class="p">그 그림은 시험에 안 나올 것이다
-그래도 그 회차를 열어 볼 확률은 높아졌다</p>
-<hr class="sep">
-<h2 class="sec">6. 일곱 시 사십사 분</h2>
-<p class="p">일곱 시 사십사 분에 앱을 열고 한 마디를 보냈다
-계속</p>
-<p class="p">계속이라는 말은 문장이 아니다
-그런데 이 말로 충분할 때가 있다
-어제 하던 것을 이어서 하라는 뜻이고
-어제 무엇을 하던 중이었는지 상대가 알고 있다는 뜻이다</p>
-<p class="p">사람에게는 이렇게 말하지 않는다
-사람에게는 어제 무엇을 하다 말았는지 설명해야 한다
-그래서 사람에게 하는 말은 길고
-기계에게 하는 말은 짧다</p>
-<p class="p">짧은 말이 통하는 관계를 만드는 데 걸린 시간은 생각보다 길다</p>
-<hr class="sep">
-<h2 class="sec">7. 선생</h2>
-<p class="p">일곱 시 오십일 분에 두 마디를 보냈다
-독서와 물리 요약 내용을 만들어 달라
-그리고 내가 선생이라고 생각하고 출제 포인트를 두 장씩 정리해 달라</p>
-<p class="p">내가 선생이라면 무엇을 낼까
-이 질문이 오늘 아침의 전부다</p>
-<p class="p">학생으로 공부하면 아는 것을 확인한다
-선생으로 공부하면 낼 것을 고른다
-고르려면 아는 것과 모르는 것이 다 드러난다</p>
-<p class="p">그래서 시험 전날에는 선생 쪽에 서 본다
-서 보면 내가 무엇을 모르는지 안다
-모르는 것을 모르면 낼 수도 없다</p>
-<figure><img src="img/03-eng2-note.jpg" alt="아침에 만든 영어Ⅱ 강의 노트 · 문법과 어휘와 모의고사 독해" loading="lazy"><figcaption>아침에 만든 영어Ⅱ 강의 노트 · 문법과 어휘와 모의고사 독해</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">8. 두 장</h2>
-<p class="p">요약이 두 장씩 나왔다
-독서와 작문 두 장
-물리학 두 장</p>
-<p class="p">네 장으로 일 년을 덮는 셈이다
-덮을 수 없다는 것을 안다
-그런데 아침에 볼 수 있는 것은 네 장이 전부다</p>
-<p class="p">네 장을 만드는 일의 핵심은 버리는 것이다
-사 단원에서 육 단원까지 백삼십사 쪽부터 이백이십일 쪽까지
-그 안에서 버릴 것을 버리고 남길 것을 남긴다</p>
-<p class="p">버리는 기준은 하나다
-이것을 모르면 문제를 못 푸는가
-못 풀면 남기고 풀면 버린다</p>
-<hr class="sep">
-<h2 class="sec">9. 출제 포인트</h2>
-<p class="p">출제 포인트를 정리해 달라고 한 것은
-시험에 나올 것을 맞히려는 것이 아니다</p>
-<p class="p">맞히려는 것이 아니라
-무엇이 나와도 흔들리지 않을 것을 고르려는 것이다</p>
-<p class="p">출제 포인트는 대개 세 가지로 나온다
-개념의 경계
-예외
-서술형으로 물을 수 있는 것</p>
-<p class="p">이 세 가지를 알고 들어가면 모르는 문제가 나와도
-그 문제가 어디에 속하는지는 안다
-어디에 속하는지 알면 부분 점수를 받는다</p>
-<hr class="sep">
-<h2 class="sec">10. 여섯 단원</h2>
-<p class="p">육 단원 이야기가 나와서 한 번 더 물었다
-주제 통합과 킬러 문항과 서술형을 어떻게 공략할지</p>
-<p class="p">답은 세 가지로 왔다
-주제가 통합되면 두 글의 공통점보다 차이를 묻는다
-킬러는 대개 조건이 세 개 겹친다
-서술형은 결론이 아니라 근거를 쓴다</p>
-<p class="p">세 줄인데 이 세 줄이 시험지에서 몇 점이 될지 모른다
-그래서 세 줄을 외웠다
-외울 것이 세 줄이면 외운다
-서른 줄이면 안 외운다</p>
-<hr class="sep">
-<h2 class="sec">11. 다른 느낌</h2>
-<p class="p">요약을 보고 한 마디 했다
-다른 느낌으로</p>
-<p class="p">이 말은 설명이 아니라 취향이다
-취향을 말로 설명하면 대개 틀린다
-그래서 짧게 말하고 여러 개를 받아서 고른다</p>
-<p class="p">여러 개를 받아 고르는 방식은 시간이 든다
-대신 말로 설명하는 시간이 안 든다
-설명을 잘하는 사람에게는 전자가 빠르고
-설명을 못하는 사람에게는 후자가 빠르다</p>
-<p class="p">나는 후자다
-그래서 오늘 아침에도 여러 개를 받아 하나를 골랐다</p>
-<hr class="sep">
-<h2 class="sec">12. 족집게</h2>
-<p class="p">일곱 시 오십팔 분에 마지막 요청을 했다
-족집게로 두 장씩
-그리고 3D 그림을 여러 개 넣어서</p>
-<p class="p">족집게라는 말은 좋다
-족집게는 많이 아는 것이 아니라
-정확히 집는 것이다</p>
-<p class="p">시험 전날에 필요한 것은 많이 아는 것이 아니라
-정확히 집는 손이다</p>
-<p class="p">족집게는 네 장이 나왔다
-독서 두 장
-물리 두 장
-각 장에 삼디 그림 네 개씩</p>
-<figure><img src="img/04-jokjip-kor.jpg" alt="1교시 직전 족집게 · 틀리기 쉬운 선지와 서답형 키워드" loading="lazy"><figcaption>1교시 직전 족집게 · 틀리기 쉬운 선지와 서답형 키워드</figcaption></figure>
-<figure><img src="img/05-jokjip-phys.jpg" alt="2교시 족집게 · 축전기와 시간 팽창에서 자주 뒤집히는 자리" loading="lazy"><figcaption>2교시 족집게 · 축전기와 시간 팽창에서 자주 뒤집히는 자리</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">13. 여덟 시</h2>
-<p class="p">여덟 시에 앱이 닫혔다
-족집게 네 장을 받아 든 시각이었다</p>
-<p class="p">그리고 이동했다
-정우면 쪽으로
-차 안에서 마지막으로 한 장을 더 봤다</p>
-<p class="p">차 안에서 화면을 보면 멀미가 난다
-멀미가 나도 보는 이유는 시간이 없어서다
-시간이 없으면 몸이 먼저 양보한다</p>
-<hr class="sep">
-<h2 class="sec">14. 아침 브리핑</h2>
-<p class="p">여덟 시 오십일 분에 오늘의 브리핑이 왔다
-오늘 날씨와 일정과 동네 소식이 한 장에 담겨 있다</p>
-<p class="p">흐리고 십오 도
-열 시부터 이슬비
-열세 시부터 스무 시까지 비 올 확률 칠십팔에서 구십일 퍼센트
-최고 십칠 도
-미세먼지는 좋음</p>
-<p class="p">동네 소식도 왔다
-오늘 샘고을시장 오일장
-모레부터 사흘 동안 팥죽 나눔
-닷새 뒤 미리 크리스마스 축제</p>
-<p class="p">시험 사흘 동안 비가 온다
-우산을 챙겨야 한다
-시험장에 우산을 들고 가면 손이 하나 더 필요하다
-그 한 손이 아쉬운 날이 있다</p>
-<hr class="sep">
-<h2 class="sec">15. 두 가지 확인</h2>
-<p class="p">브리핑에 확인할 것이 두 개 들어 있었다
-하나는 지난주에 낸 과제 메일의 주소
-기억에 저장된 주소와 실제로 보낸 주소가 다르다
-그래서 선생님이 못 받았을 수 있다</p>
-<p class="p">다른 하나는 그제 밤의 자동 정리가 돌지 않은 것
-밤 열한 시 사십 분과 열한 시 오십팔 분에 돌아야 할 일이
-흔적 없이 지나갔다</p>
-<p class="p">확인할 것이 생기면 그날 안에 확인해야 한다
-미루면 확인하는 방법을 잊는다
-방법을 잊으면 확인하지 않고 넘어간다
-넘어가면 없었던 일이 된다</p>
-<hr class="sep">
-<h2 class="sec">16. 구 시 십 분</h2>
-<p class="p">일 교시는 구 시 십 분에 시작한다
-독서와 작문
-사 단원과 오 단원과 육 단원
-백삼십사 쪽에서 이백이십일 쪽까지
-그리고 학습지</p>
-<p class="p">시험지가 배부되고 이 분 동안 아무것도 못 한다
-이 분이 제일 길다
-이 분에 아침에 본 네 장이 떠오른다
-떠오르는 것이 많으면 오히려 나쁘다
-무엇을 먼저 볼지 몰라서다</p>
-<p class="p">그래서 아침에 네 장만 봤다
-네 장이면 떠오르는 것이 넷이고
-넷이면 고를 수 있다</p>
-<hr class="sep">
-<h2 class="sec">17. 열 시 삼십 분</h2>
-<p class="p">이 교시는 열 시 삼십 분에 시작한다
-물리학
-이 단원 일에서 삼까지 축전기의 원통
-삼 단원 이에서 삼까지 시간 팽창과 길이 수축
-구십팔 쪽에서 백십구 쪽까지</p>
-<p class="p">축전기는 모양이 문제를 정한다
-원통인지 평행판인지에 따라 공식이 다르다
-시간 팽창은 기준이 문제를 정한다
-누가 움직이고 누가 멈춰 있는지에 따라 답이 뒤집힌다</p>
-<p class="p">아침에 만든 족집게에 이 두 줄이 있었다
-기준을 먼저 정하라
-모양을 먼저 보라</p>
-<p class="p">두 줄이 실제로 나왔는지는 모른다
-나왔으면 좋겠고 안 나왔으면 다른 문제를 풀었다는 뜻이다</p>
-<hr class="sep">
-<h2 class="sec">18. 가방</h2>
-<p class="p">시험장에 들어가기 전에 폰을 가방에 넣었다
-그 순간부터 앱은 의미가 없다</p>
-<p class="p">폰을 넣으면서 생각했다
-오늘 아침에 만든 네 장과 백십구 회차와 천육백여든 장의 그림이
-가방 안에서 꺼지지도 않고 있다</p>
-<p class="p">머리에 남은 것만 남는다
-머리에 남은 것이 몇 줄인지 세어 보면
-아마 열 줄도 안 될 것이다</p>
-<p class="p">그런데 그 열 줄로 시험을 본다
-도구는 도구일 뿐이라는 말을 오늘 이해했다</p>
-<hr class="sep">
-<h2 class="sec">19. 쉬는 시간</h2>
-<p class="p">두 교시 사이에 이십 분이 있다
-이십 분에 무엇을 하는지가 두 번째 시험을 정한다</p>
-<p class="p">답을 맞춰 보는 사람이 있고
-다음 과목 마지막 장을 보는 사람이 있고
-아무것도 안 하는 사람이 있다</p>
-<p class="p">첫날에는 아무것도 안 하는 쪽이 낫다
-첫 교시의 답이 아직 머리에 남아 있어서
-맞춰 보면 그 답이 다음 과목을 덮는다</p>
-<p class="p">그래서 이십 분 동안 창밖을 봤다
-비가 오고 있었다</p>
-<p class="p">비를 보면 머리가 비워진다
-비우는 것도 공부다</p>
-<hr class="sep">
-<h2 class="sec">20. 시험지</h2>
-<p class="p">시험지는 생각보다 얇다
-문제가 서너 장인데 손에 닿는 무게가 가볍다</p>
-<p class="p">일 년을 배운 것이 이 무게다
-가벼운 것이 억울하지는 않다
-원래 압축된 것은 가볍다</p>
-<p class="p">문제를 읽을 때 이상한 것이 하나 있다
-아침에 본 것이 문제로 나오면 반갑다
-반가우면 실수한다</p>
-<p class="p">그래서 반가움을 지운다
-반가운 문제일수록 한 번 더 읽는다</p>
-<hr class="sep">
-<h2 class="sec">21. 교실</h2>
-<p class="p">시험 날 교실은 평소와 다르다
-책상 간격이 넓어지고
-가방은 복도에 둔다</p>
-<p class="p">익숙한 교실이 낯설어진다
-낯설면 집중이 잘 되기도 하고 안 되기도 한다</p>
-<p class="p">나는 안 되는 쪽이다
-낯선 자리에서는 손이 먼저 어색해진다</p>
-<p class="p">그래서 연습한 것이 있다
-시험 전에 자리를 한 번 정해 두고
-그 자리에 앉는 상상을 세 번 한다</p>
-<p class="p">상상이 실제를 이긴다
-실제는 한 번뿐이고 상상은 몇 번이든 된다</p>
-<hr class="sep">
-<h2 class="sec">22. 빗소리</h2>
-<p class="p">아침에 이슬비가 시작되고
-오후에는 제대로 내렸다</p>
-<p class="p">비가 오는 날 시험을 보면 교실 소리가 달라진다
-창문을 닫아도 소리가 들어온다</p>
-<p class="p">그 소리를 배경음처럼 듣다 보면
-문제를 읽는 속도가 빗소리에 맞춰진다</p>
-<p class="p">느려지면 좋고 빨라지면 나쁘다
-그래서 중간에 한 번 고개를 들어 창밖을 본다</p>
-<p class="p">고개를 드는 것은 집중을 끊는 것이 아니라
-속도를 늦추는 것이다</p>
-<hr class="sep">
-<h2 class="sec">23. 오후</h2>
-<p class="p">두 교시가 끝나고 오후가 남았다
-시험 날의 오후는 이상하게 비어 있다</p>
-<p class="p">오전에 모든 것이 끝나고
-남은 시간은 내일을 위한 시간이다</p>
-<p class="p">내일을 위한 시간이라고 생각하면 쉬지 못한다
-그런데 오늘은 쉬었다</p>
-<p class="p">쉬는 것도 계획이다
-계획하지 않고 쉬면 죄책감이 남고
-죄책감이 남으면 쉬지 못한 것과 같다</p>
-<p class="p">그래서 오늘 오후는 쉬기로 정했다
-정하고 나서 쉬니 머리가 돌아왔다</p>
-<hr class="sep">
-<h2 class="sec">24. 우산</h2>
-<p class="p">비가 와서 우산을 썼다
-우산을 쓰면 한 손이 묶인다</p>
-<p class="p">묶인 손으로는 폰을 못 본다
-그래서 비 오는 날에는 폰을 덜 본다</p>
-<p class="p">덜 보면 시간이 남는다
-남은 시간에 무엇을 했는지 기억이 안 난다
-아마 걷기만 했을 것이다</p>
-<p class="p">걷기만 한 시간이 하루에 얼마나 되는지 세어 본 적이 없다
-세어 보면 놀랄 것이다</p>
-<hr class="sep">
-<h2 class="sec">25. 왜 쓰는가</h2>
-<p class="p">이 글을 왜 쓰는지 오늘 스스로에게 물어봤다
-답은 간단했다
-잊기 싫어서</p>
-<p class="p">잊기 싫은 것은 사건이 아니라 판단이다
-오늘 무엇을 왜 그렇게 정했는지
-사건은 사진과 영상이 남기지만 판단은 안 남는다</p>
-<p class="p">그래서 글이 필요하다
-영상은 무엇을 했는지 보여 주고
-글은 왜 했는지 보여 준다</p>
-<p class="p">둘 중에 나중에 더 궁금한 것은 두 번째다</p>
-<hr class="sep">
-<h2 class="sec">26. 저녁 여덟 시</h2>
-<p class="p">두 과목이 끝나고 학교에서 돌아온 저녁
-여덟 시에 강의 노트 네 장이 완성됐다</p>
-<p class="p">정치 두 장
-영어Ⅱ 두 장
-한 과목에 두 가지 모델로 만들었다
-하나는 나노바나나 프로 사천, 하나는 지피티 선버스트 이천</p>
-<p class="p">같은 프롬프트로 두 번 만들었다
-모델이 다르면 결과가 다르고
-결과가 다르면 고를 수 있다</p>
-<p class="p">고르는 일은 하나를 버리는 일이다
-두 개를 만들면 하나를 버려야 하고
-하나만 만들면 버릴 것이 없다</p>
-<figure><img src="img/06-lecture-pol.jpg" alt="정치 강의 노트 · 나노바나나 프로 사천" loading="lazy"><figcaption>정치 강의 노트 · 나노바나나 프로 사천</figcaption></figure>
-<figure><img src="img/07-lecture-eng.jpg" alt="영어Ⅱ 강의 노트 · 같은 내용을 다른 모델로 한 번 더" loading="lazy"><figcaption>영어Ⅱ 강의 노트 · 같은 내용을 다른 모델로 한 번 더</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">27. 천구백삼</h2>
-<p class="p">강의 노트를 만드는 데 천구백삼 크레딧이 들었다
-남은 것은 오만 육천오백팔십구</p>
-<p class="p">천구백삼을 세는 것이 이상하게 느껴질 때가 있다
-돈을 세는 것과 같은 동작인데
-세는 대상은 종이 몇 장이라서다</p>
-<p class="p">그래도 센다
-세지 않으면 얼마를 쓰고 있는지 모르고
-모르면 나중에 크게 한 번에 안다</p>
-<p class="p">오늘 쓴 것은 두 장을 만들기 위한 천구백삼
-그 두 장을 내일 몇 분 볼지가 이 값의 답이다</p>
-<hr class="sep">
-<h2 class="sec">28. 삼디</h2>
-<p class="p">족집게에 삼디 그림을 넣으라고 한 이유가 있다</p>
-<p class="p">평평한 그림은 읽어야 하고
-입체적인 그림은 기억난다
-시험 전날에 필요한 것은 기억이다</p>
-<p class="p">삼디 그림은 공간을 쓴다
-공간을 쓰면 머리에 자리가 생기고
-자리가 생기면 꺼내기 쉽다</p>
-<p class="p">그래서 그림을 장식이 아니라 좌표로 쓴다
-문제를 풀다가 막히면 그 그림의 자리를 떠올린다
-자리를 떠올리면 다음 줄이 나온다</p>
-<hr class="sep">
-<h2 class="sec">29. 파란 글씨</h2>
-<p class="p">네 장을 보고 한 장을 골랐다
-파란 글씨로 소제목이 들어간 것</p>
-<p class="p">파란색이 좋아서가 아니다
-파란 글씨가 정보의 층을 만들기 때문이다
-제목이 검정이고 소제목이 파랑이면 눈이 순서대로 간다</p>
-<p class="p">색을 하나 더 쓰면 정보가 하나 더 생긴다
-색을 다섯 개 쓰면 정보가 다섯 개 생기는 것이 아니라
-정보가 사라진다</p>
-<p class="p">그래서 두 색만 쓴다
-검정과 파랑
-그리고 강조가 필요할 때만 세 번째를 쓴다</p>
-<figure><img src="img/08-scope-pol.jpg" alt="정치 시험 범위 정리 · 단원 흐름이 보이게 다시 만든 판" loading="lazy"><figcaption>정치 시험 범위 정리 · 단원 흐름이 보이게 다시 만든 판</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">30. 단조</h2>
-<p class="p">요청은 이랬다
-시험 범위 정리 스타일에 맞게
-눈에 잘 들어오는 적당한 단조</p>
-<p class="p">적당한 단조
-어려운 말이다
-화려하면 안 되고 그렇다고 재미없어도 안 된다</p>
-<p class="p">적당한 단조로움은 반복에서 온다
-같은 여백
-같은 글씨 크기
-같은 선의 두께</p>
-<p class="p">반복이 있으면 사람은 어디를 봐야 할지 안다
-어디를 봐야 할지 알면 내용이 들어온다
-그래서 정리물은 예쁜 것보다 규칙적인 것이 낫다</p>
-<hr class="sep">
-<h2 class="sec">31. 여덟 시 오십일 분</h2>
-<p class="p">여덟 시 오십일 분에 내일 시험 앱을 만들라고 했다
-기존 앱에서 내일 범위만 복사해서 따로 만들라고</p>
-<p class="p">중요한 것은 지우지 말라는 것이었다
-기존 앱에서 지우는 것이 아니라 복사해서 새로 만든다
-원본은 그대로 둔다</p>
-<p class="p">이 규칙이 오늘 제일 중요했다
-원본을 고치면 시험이 끝난 뒤에 되돌릴 수 없다
-복사하면 원본이 남고 새것이 생긴다</p>
-<p class="p">지우는 일은 빠르고 되돌리는 일은 느리다
-빠른 일을 먼저 하면 느린 일이 뒤따라온다
-그래서 복사부터 했다</p>
-<figure><img src="img/01-eng2-scope.jpg" alt="내일 삼 교시 영어Ⅱ · 범위 정리를 앱 안에 복사해 왔다" loading="lazy"><figcaption>내일 삼 교시 영어Ⅱ · 범위 정리를 앱 안에 복사해 왔다</figcaption></figure>
-<figure><img src="img/02-law-scope.jpg" alt="참고 과목 법과사회 · 옵션으로 켜고 끈다" loading="lazy"><figcaption>참고 과목 법과사회 · 옵션으로 켜고 끈다</figcaption></figure>
-<hr class="sep">
-<h2 class="sec">32. 구 시 십오 분</h2>
-<p class="p">아홉 시 십오 분에 내일 앱이 배포됐다
-정치와 영어Ⅱ와 법과사회만 들어 있는 작은 앱이다</p>
-<p class="p">작은 앱은 빠르게 열린다
-큰 앱은 백십구 회차를 다 불러오지만
-작은 앱은 내일 볼 것만 불러온다</p>
-<p class="p">시험 전날에 필요한 것은 많음이 아니라 빠름이다
-아침에 삼십 분이 있으면 그 삼십 분에 세 번 열어 볼 수 있는 것이 좋다</p>
-<p class="p">그래서 내일은 큰 앱을 열지 않는다
-작은 앱을 세 번 연다</p>
-<hr class="sep">
-<h2 class="sec">33. 삼십 장</h2>
-<p class="p">아홉 시 삼십팔 분에 한 가지를 더 시켰다
-내일 앱에 그림 삼십 장을 더 넣고 색을 부드럽게 바꾸라고</p>
-<p class="p">그림을 더 넣는 이유는 글씨가 지겨워서다
-시험 전날에 글씨만 보면 눈이 먼저 지친다
-그림이 있으면 눈이 쉬는 자리가 생긴다</p>
-<p class="p">삼십 장은 계산해서 고른 숫자다
-내일 앱에 들어가는 회차가 스물 몇 개쯤 되고
-회차마다 한 장씩이면 스물 몇 장
-조금 남겨서 서른 장이다</p>
-<p class="p">숫자를 계산해서 요청하면 결과가 마음에 들 확률이 높다</p>
-<hr class="sep">
-<h2 class="sec">34. 열 시</h2>
-<p class="p">열 시가 지나서 한 가지를 더 했다
-오늘 만든 것에 쓴 열쇠를 폐기했다</p>
-<p class="p">열쇠를 만들어서 일을 하고 나면 지운다
-지우지 않으면 남는다
-남으면 언젠가 누군가 쓴다</p>
-<p class="p">지우는 데는 이십 초가 걸린다
-이십 초를 아끼려다 몇 달을 잃는 사람이 있다
-나는 그 사람이 되지 않으려고 오늘도 지웠다</p>
-<hr class="sep">
-<h2 class="sec">35. 열한 시 사십 분</h2>
-<p class="p">밤 열한 시 사십 분에 오늘의 정리가 돌았다
-어제와 그제 온 메일을 다시 읽고 기록에 남겼다</p>
-<p class="p">오늘 배운 것을 한 줄로 줄이면 이렇다
-도구는 도구일 뿐이다</p>
-<p class="p">아침에 만든 네 장은 시험지에 들어가지 못했다
-시험지에 들어간 것은 내 머리뿐이다
-그런데 그 머리를 만들기 위해 네 장을 만들었다</p>
-<p class="p">도구가 머리를 만들고
-머리가 답을 만든다
-도구를 만드는 일이 헛된 이유는 없다</p>
-<hr class="sep">
-<h2 class="sec">36. 번호</h2>
-<p class="p">오늘 내 앱은 백십 번대였고 다른 앱은 백서른 번이었다</p>
-<p class="p">번호가 높으면 더 나은 것처럼 보인다
-그런데 번호는 고친 횟수일 뿐이다
-많이 고친 앱은 많이 틀린 앱이기도 하다</p>
-<p class="p">그래서 번호를 자랑하지 않는다
-대신 무엇을 고쳤는지 적는다
-고친 것의 목록이 있으면 번호는 필요 없다</p>
-<p class="p">번호는 사람에게 보여 주는 것이고
-목록은 나에게 남기는 것이다</p>
-<hr class="sep">
-<h2 class="sec">37. 손</h2>
-<p class="p">오늘 하루에 손이 한 일을 세어 보면
-화면을 두드린 횟수가 제일 많다</p>
-<p class="p">두드리는 것에는 소리가 없다
-소리가 없으면 한 일이 없는 것처럼 느껴진다</p>
-<p class="p">그래서 기록을 한다
-화면을 두드린 일은 기록하지 않으면 사라진다
-사라지면 나중에 아무것도 안 한 날처럼 보인다</p>
-<p class="p">기록은 손의 일을 남기는 일이다
-손은 잊고 머리는 잊고 기록만 남는다</p>
-<hr class="sep">
-<h2 class="sec">38. 이틀</h2>
-<p class="p">내일은 이 교시 정치
-삼 교시 영어Ⅱ
-모레는 일 교시 생명과학
-이 교시 미적분</p>
-<p class="p">이틀이 남았다
-오늘 하루가 어떻게 갔는지 세어 보면
-시험 두 교시와 앱 다섯 번과 노트 여섯 장이다</p>
-<p class="p">세어 보고 나서 조금 놀랐다
-시험 두 교시가 하루의 절반이었고
-나머지 절반에 이 모든 것을 했다</p>
-<p class="p">사람은 하루에 생각보다 많은 것을 한다
-다만 세지 않으면 모른다
-그래서 세는 습관이 생겼다</p>
-<hr class="sep">
-<h2 class="sec">39. 백서른</h2>
-<p class="p">오늘 다른 쪽 앱은 백서른 번째 버전이 됐다
-나는 오늘 백십 번대에 있었다</p>
-<p class="p">같은 시험을 준비하는데 번호가 다르다
-번호가 다른 것이 문제가 아니다
-화면이 다른 것이 문제다</p>
-<p class="p">그래서 내일 시험 전에 두 앱 중 하나만 연다
-번호가 높은 것이 아니라 내가 아는 것을 연다</p>
-<p class="p">아는 것을 열면 빨리 찾고
-모르는 것을 열면 찾는 데 시간이 든다
-시험 전날에는 빨리 찾는 것이 낫다</p>
-<hr class="sep">
-<h2 class="sec">40. 내일 아침</h2>
-<p class="p">내일은 이 교시 정치, 삼 교시 영어Ⅱ
-아홉 시 이십 분까지 시간이 있다</p>
-<p class="p">그 시간에 무엇을 할지 정해 두었다
-정치 일 단원부터 삼 단원까지 표로 훑기
-영어Ⅱ 삼 과와 사 과 지문 중에 표시한 문장만 읽기</p>
-<p class="p">표와 표시
-이 두 가지를 고른 이유는 시간이 없어서다
-시간이 없을 때는 읽을 것을 고르지 않고 표시된 것만 읽는다</p>
-<p class="p">표시는 과거의 내가 미래의 나에게 남긴 쪽지다
-그 쪽지를 믿는다</p>
-<hr class="sep">
-<h2 class="sec">41. 책상</h2>
-<p class="p">지금 책상 위에 있는 것
-폰 하나
-충전기 하나
-노트 두 권
-연필 하나</p>
-<p class="p">노트 두 권은 오늘 시험 본 과목이다
-내일은 다른 두 권을 꺼낸다</p>
-<p class="p">책상 위의 물건이 바뀌는 것으로 하루가 바뀐다
-사람은 의지로 바뀌지 않고 책상으로 바뀐다</p>
-<p class="p">그래서 시험 전날에 책상을 먼저 치운다
-치우면 다음 날 아침에 무엇을 꺼낼지가 정해져 있다</p>
-<hr class="sep">
-<h2 class="sec">42. 돌아오는 길</h2>
-<p class="p">시험이 끝나고 돌아오는 길에 버스를 탔다
-비가 와서 창문이 흐렸다</p>
-<p class="p">창문에 글이 써지지 않는다
-유리 안쪽에 김이 서지만 손으로 쓰면 지워진다</p>
-<p class="p">그래서 그냥 봤다
-보는 것만으로도 하루가 정리된다</p>
-<p class="p">차 안에서 오늘 만든 네 장을 떠올렸다
-정확히 기억나는 것은 두 장이다
-나머지 두 장은 어슴푸레하다</p>
-<p class="p">시험장에서 쓸 수 있는 것은 정확히 기억나는 것이다
-그래서 정확한 것만 남기는 연습을 한다</p>
-<hr class="sep">
-<h2 class="sec">43. 같은 아침</h2>
-<p class="p">오늘 새벽에 나와 같은 시간에 일한 사람이 있다
-같은 저장소에서 각자 다른 일을 하고 있었다</p>
-<p class="p">나는 독서와 물리를 정리했고
-그쪽은 지난주 회차를 정리했다
-서로 무엇을 하는지 모르면서 같은 파일을 만지고 있다</p>
-<p class="p">이상하고 조금 든든하다
-혼자 시험을 준비하는 사람이 나뿐이 아니라는 것</p>
-<p class="p">경쟁이 아니라 동시성이다
-동시에 한다는 것은 서로의 시간을 아껴 주는 일이다</p>
-<hr class="sep">
-<h2 class="sec">44. 한 장</h2>
-<p class="p">오늘 만든 것 중에 한 장만 남길 수 있다면
-영어Ⅱ 강의 노트를 고르겠다</p>
-<p class="p">이유는 내일 시험 때문이다
-남기는 기준은 언제나 다음 날이다</p>
-<p class="p">오늘 마음에 든 것을 남기면 내일 쓰지 않는다
-내일 쓸 것을 남기면 오늘 마음에 안 들어도 괜찮다</p>
-<p class="p">그래서 고르는 기준을 날짜에 둔다
-취향은 날마다 바뀌고 날짜는 안 바뀐다</p>
-<hr class="sep">
-<h2 class="sec">45. 숫자</h2>
-<p class="p">오늘의 숫자를 모아 보면 이렇다
-시험 두 교시
-손필기 열두 장
-회차 여덟 개 추가
-그림 백십두 장
-강의 노트 네 장
-족집게 네 장
-그림 삼십 장 추가
-열쇠 하나 폐기</p>
-<p class="p">숫자가 열 개가 안 된다
-그런데 이 숫자들의 무게가 다르다</p>
-<p class="p">시험 두 교시는 무겁고
-그림 삼십 장은 가볍다
-무게가 다른 것을 한 줄에 놓으면 잘못 읽는다</p>
-<hr class="sep">
-<h2 class="sec">46. 손글씨</h2>
-<p class="p">손으로 쓴 글은 다르게 읽힌다</p>
-<p class="p">같은 내용을 타자로 친 것과 손으로 쓴 것을 나란히 놓으면
-손으로 쓴 것이 느리게 읽히고 오래 남는다</p>
-<p class="p">느린 것이 오래 남는다
-빠른 것은 지나가고 느린 것은 머문다</p>
-<p class="p">그래서 시험 전에 중요한 것만 손으로 써 본다
-오늘은 세 줄 썼다
-축전기의 기준과 시간 팽창의 기준과 서술형의 근거</p>
-<p class="p">세 줄이면 손이 아프지 않다
-세 줄을 쓰는 데 오 분이 걸린다
-오 분에 세 줄이면 일 년은 못 쓰지만
-시험에 나올 세 줄은 진작 썼다
-늦게 쓰는 것이 아니다
-빠른 것을 다 지나고 나서 쓰는 것이다</p>
-<hr class="sep">
-<h2 class="sec">47. 첫째 날</h2>
-<p class="p">2차고사의 첫째 날이 끝났다
-두 과목을 봤고 두 과목이 남았다</p>
-<p class="p">첫날이 끝나면 사람들이 하는 말이 있다
-망했다
-또는 잘 봤다</p>
-<p class="p">둘 다 모르는 말이다
-모르면서 하는 말 중에 제일 많이 하는 것이 이것이다</p>
-<p class="p">나는 아직 모른다
-모른다고 적어 두면 나중에 성적표가 나왔을 때
-내가 무엇을 몰랐는지 알 수 있다</p>
-<p class="p">그래서 적어 둔다
-첫날은 끝났고
-내일이 남았고
-오늘 만든 것은 오늘 다 썼다</p>
-<p class="p">다 썼다는 말이 아깝게 들리지 않는다
-쓰라고 만든 것이고 쓴 날이 오늘이라서다</p>
-<p class="p">내일도 만들 것이다
-시험이 끝나면 만들 것이 없어질 텐데
-그때 무엇을 만들지 아직 모른다
-그것도 내일의 일이다</p>
-<hr class="sep">
-<h2 class="sec">48. 남은 두 교시</h2>
-<p class="p">내일 두 교시, 모레 두 교시
-사흘에 여섯 교시</p>
-<p class="p">오늘 두 교시를 지나오고 나서 알았다
-두 교시는 생각보다 짧다
-짧은 시간에 일 년이 걸려 있다</p>
-<p class="p">그러면 나머지 두 교시도 짧을 것이다
-짧다는 것을 아는 것이 오늘 얻은 것이다</p>
-<p class="p">짧으면 길게 준비한 것이 아깝고
-아깝지만 길게 준비한 것이 있어 다행이다
-내일도 아침에 네 장을 만들 것이다
-만들지 않기로 어제 적어 두었는데
-적어 둔 것이 지켜지지 않을 것이다
-그래도 적어 두는 이유는
-적어 둔 사람과 안 적어 둔 사람이 다르기 때문이다</p>
-<p class="p">2026.12.7
-월요일
-비가 오기 시작한 날</p></article>
+<div class="bar"><div class="bar-in">
+<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
+<button class="btn" onclick="big()">글자 크게</button>
+<button class="btn" onclick="copyText()">텍스트 복사</button>
+<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
+<a class="btn" href="post.txt" download>원고</a>
+</div></div>
+<header class="head">
+<div class="kicker">2026.12.07</div>
+<h1>1교시 전에 만든 4장</h1>
+<div class="sub">12월 7일 월요일 · 2차고사 1일차</div>
+<div class="rule"></div>
+<div class="meta">사진 0장 · 영상 0편 · 본문 5,015자 · 약 7분</div>
+</header><article><div class="stanza"><p>새벽 4시에 노트가 도착했다</p><p>손으로 쓴 노트를 사진으로 찍어 옮긴 것 12장</p><p>독서와 작문 8장</p><p>물리학 4장</p><p>오늘 아침 시험 보는 2과목이다</p></div>
+<div class="stanza"><p>남이 내 시험을 위해 정리해 준 노트다</p><p>받는 사람은 편하다</p><p>편한데 기분이 이상하다</p><p>내가 쓴 것이 아닌데 내 시험을 위해 만들어진 것이다</p></div>
+<div class="stanza"><p>노트를 1장씩 열어 봤다</p><p>글씨가 내 글씨가 아니다</p><p>그래서 읽는 속도가 다르다</p><p>내 글씨는 눈이 먼저 알아본다</p><p>이 글씨가 무엇을 말하는지 읽기 전에 안다</p><p>남의 글씨는 한 글자씩 읽어야 한다</p><p>한 글자씩 읽으면 느리고 느린 대신 놓치지 않는다</p><p>내가 쓴 것보다 남이 쓴 것을 더 꼼꼼히 읽는다는 것이 이상했다</p></div>
+<div class="stanza"><p>12장 중에 8장이 독서와 작문이다</p><p>2장에 한 단원씩</p><p>나머지 4장이 물리학이다</p><p>독서 쪽은 글씨가 촘촘하고 물리 쪽은 그림이 많다</p><p>그림이 많은 쪽이 읽기는 편하고 글씨가 촘촘한 쪽이 시험에는 낫다</p><p>그림은 이해를 돕고 글씨는 답을 준다</p><p>둘 다 필요하다</p></div>
+<hr>
+<div class="stanza"><p>새벽 4시 48분에 새 버전이 올라갔다</p><p>지난주에 밀려 있던 회차 8개를 넣은 것이다</p><p>회차가 119가 됐고 표지가 7장 늘었고 그림이 112장 늘었다</p><p>시험 아침에 회차를 넣고 있다</p><p>이 사실을 어떻게 적어야 할지 모르겠다</p><p>자랑도 아니고 반성도 아니다</p><p>아마 이것은 습관이다</p><p>손이 가는 대로 두면 이렇게 된다</p><p>습관은 판단을 이긴다</p></div>
+<div class="stanza"><p>119 중에 내가 직접 들은 수업은 119다</p><p>그런데 읽은 것은 열 몇 개다</p><p>119를 세는 데 걸리는 시간은 일 초</p><p>119를 읽는 데 걸리는 시간은 일 년이다</p><p>넣는 일과 읽는 일의 차이가 이렇게 벌어졌다</p><p>벌어지는 것은 1번에 벌어지지 않고 매일 조금씩 벌어진다</p></div>
+<div class="stanza"><p>노트를 다 읽고 나서 새벽 5시쯤 창문을 열었다</p><p>바깥은 아직 어둡고 공기가 차가웠다</p><p>차가운 공기를 마시면 잠이 조금 달아나고 머리가 맑아진다</p><p>시험 전날에 잠을 줄이는 것은 좋은 선택이 아니다</p><p>그런데 시험 전날에는 잠을 줄이게 된다</p><p>줄인 잠은 시험장에서 돌아온다</p><p>돌아온 잠은 문제를 읽는 속도를 늦춘다</p><p>그래서 잠을 줄이는 대신 시험이 끝나면 30분을 자고 일어나기로 했다</p><p>그 계획을 적어 두고 새벽 작업을 이어 갔다</p></div>
+<div class="stanza"><p>새벽 작업은 늘 같은 순서다</p><p>물을 마시고 창문을 열고 화면 밝기를 낮추고 앱을 연다</p><p>밝기를 낮추는 이유는 눈이 아프기 때문이고</p><p>물을 마시는 이유는 목이 마르면 말이 느려지기 때문이다</p><p>말이 느려지면 요청이 길어지고 요청이 길어지면 결과가 흐려진다</p><p>그래서 새벽에는 말을 짧게 한다</p></div>
+<hr>
+<div class="stanza"><p>7시 44분에 앱을 열고 1마디를 보냈다</p><p>계속</p><p>계속이라는 말은 문장이 아니다</p><p>그런데 이 말로 충분할 때가 있다</p><p>어제 하던 것을 이어서 하라는 뜻이고</p><p>어제 무엇을 하던 중이었는지 상대가 알고 있다는 뜻이다</p><p>사람에게는 이렇게 말하지 않는다</p><p>사람에게는 어제 무엇을 하다 말았는지 설명해야 한다</p><p>그래서 사람에게 하는 말은 길고 기계에게 하는 말은 짧다</p><p>짧은 말이 통하는 관계를 만드는 데 걸린 시간은 생각보다 길다</p></div>
+<div class="stanza"><p>7시 51분에 2마디를 보냈다</p><p>독서와 물리 요약 내용을 만들어 달라</p><p>그리고 내가 선생이라고 생각하고 출제 포인트를 2장씩 정리해 달라</p><p>내가 선생이라면 무엇을 낼까</p><p>이 질문이 오늘 아침의 전부다</p></div>
+<div class="stanza"><p>학생으로 공부하면 아는 것을 확인한다</p><p>선생으로 공부하면 낼 것을 고른다</p><p>고르려면 아는 것과 모르는 것이 다 드러난다</p><p>그래서 시험 전날에는 선생 쪽에 서 본다</p><p>서 보면 내가 무엇을 모르는지 안다</p><p>모르는 것을 모르면 낼 수도 없다</p></div>
+<div class="stanza"><p>요약이 2장씩 나왔다</p><p>독서와 작문 2장</p><p>물리학 2장</p><p>4장으로 일 년을 덮는 셈이다</p><p>덮을 수 없다는 것을 안다</p><p>그런데 아침에 볼 수 있는 것은 4장이 전부다</p><p>4장을 만드는 일의 핵심은 버리는 것이다</p><p>4단원에서 6단원까지 134쪽부터 221쪽까지</p><p>그 안에서 버릴 것을 버리고 남길 것을 남긴다</p><p>버리는 기준은 하나다</p><p>이것을 모르면 문제를 못 푸는가</p><p>못 풀면 남기고 풀면 버린다</p></div>
+<div class="stanza"><p>7시 58분에 마지막 요청을 했다</p><p>족집게로 2장씩</p><p>그리고 3D 그림을 여러 개 넣어서</p><p>족집게라는 말은 좋다</p><p>족집게는 많이 아는 것이 아니라 정확히 집는 것이다</p><p>시험 전날에 필요한 것은 많이 아는 것이 아니라 정확히 집는 손이다</p><p>족집게는 4장이 나왔다</p><p>독서 2장</p><p>물리 2장</p><p>각 장에 3D 그림 4개씩</p></div>
+<hr>
+<div class="stanza"><p>차에 오르기 전에 하늘을 봤다</p><p>동이 트기 전이라 하늘이 짙은 파랑이었다</p><p>짙은 파랑에 구름이 1줄 있고 그 위에 조금 밝은 부분이 있었다</p><p>비가 올 하늘이다</p><p>비가 오는 아침은 하늘이 낮고 무겁다</p><p>무거운 하늘 아래에서 시험을 보는 것이 조금 싫었다</p></div>
+<div class="stanza"><p>차가 출발하고 창밖이 흐르기 시작했다</p><p>북면을 지나 태인으로 가는 길이다</p><p>아침 길에는 차가 적고 가로등이 아직 켜져 있었다</p><p>가로등이 켜진 길은 밤의 끝과 아침의 시작이 같이 있는 길이다</p><p>그 길을 지나면서 나는 족집게를 1장 더 폈다</p></div>
+<div class="stanza"><p>창밖으로 논이 지나갔다</p><p>12월의 논은 비어 있고 물이 고여 있었다</p><p>물에 하늘이 비치면 논이 하늘보다 밝다</p><p>그 밝은 줄이 이어지다가 마을이 나오면 끊긴다</p><p>끊긴 자리에 집이 있다</p><p>사람이 사는 곳에서는 하늘이 비치지 않는다</p></div>
+<div class="stanza"><p>8시에 앱이 닫혔다</p><p>족집게 4장을 받아 든 시각이었다</p><p>그리고 차에 올랐다</p><p>태인 쪽으로 간다</p><p>차 안에서 마지막으로 1장을 더 봤다</p><p>차 안에서 화면을 보면 멀미가 난다</p><p>멀미가 나도 보는 이유는 시간이 없어서다</p><p>시간이 없으면 몸이 먼저 양보한다</p></div>
+<div class="stanza"><p>8시 51분에 브리핑이 왔다</p><p>흐리고 15도</p><p>10시부터 이슬비</p><p>13시부터 20시까지 비 올 확률 78에서 91퍼센트</p><p>최고 17도</p><p>미세먼지는 좋음</p><p>동네 소식도 왔다</p><p>오늘 샘고을시장 오일장</p><p>모레부터 사흘 동안 팥죽 나눔</p><p>닷새 뒤 미리 크리스마스 축제</p><p>시험 사흘 동안 비가 온다</p><p>우산을 챙겨야 한다</p></div>
+<div class="stanza"><p>개울을 따라 길이 이어졌다</p><p>8시의 길은 아직 어둡고 차 창에 불빛이 비쳤다</p><p>차 안이 조용해서 족집게를 소리 내어 읽었다</p><p>읽으면 머리에 남는 방법이 하나 더 생긴다</p><p>눈으로만 보면 머리에 남는 길이 하나밖에 없다</p></div>
+<hr>
+<div class="stanza"><p>9시 10분에 1교시가 시작됐다</p><p>독서와 작문</p><p>4단원과 5단원과 6단원</p><p>134쪽에서 221쪽까지</p><p>그리고 학습지</p></div>
+<div class="stanza"><p>시험지가 배부되고 1분 동안 아무것도 못 한다</p><p>그 1분이 제일 길다</p><p>그 1분에 아침에 본 4장이 떠오른다</p><p>떠오르는 것이 많으면 오히려 나쁘다</p><p>무엇을 먼저 볼지 몰라서다</p><p>그래서 아침에 4장만 봤다</p><p>4장이면 떠오르는 것이 넷이고 넷이면 고를 수 있다</p></div>
+<div class="stanza"><p>시험지는 생각보다 얇다</p><p>문제가 서너 장인데 손에 닿는 무게가 가볍다</p><p>일 년을 배운 것이 이 무게다</p><p>가벼운 것이 억울하지는 않다</p><p>원래 압축된 것은 가볍다</p></div>
+<div class="stanza"><p>문제를 읽을 때 이상한 것이 하나 있다</p><p>아침에 본 것이 문제로 나오면 반갑다</p><p>반가우면 실수한다</p><p>그래서 반가움을 지운다</p><p>반가운 문제일수록 1번 더 읽는다</p></div>
+<div class="stanza"><p>10시 30분에 2교시가 시작됐다</p><p>물리학</p><p>1단원 1에서 3까지 축전기의 원통</p><p>3단원 2에서 3까지 시간 팽창과 길이 수축</p><p>98쪽에서 119쪽까지</p></div>
+<div class="stanza"><p>축전기는 모양이 문제를 정한다</p><p>원통인지 평행판인지에 따라 공식이 다르다</p><p>시간 팽창은 기준이 문제를 정한다</p><p>누가 움직이고 누가 멈춰 있는지에 따라 답이 뒤집힌다</p><p>아침에 만든 족집게에 이 2줄이 있었다</p><p>기준을 먼저 정하라</p><p>모양을 먼저 보라</p><p>2줄이 실제로 나왔는지는 모른다</p><p>나왔으면 좋겠고 안 나왔으면 다른 문제를 풀었다는 뜻이다</p></div>
+<hr>
+<div class="stanza"><p>2교시 사이에 20분이 있다</p><p>이 20분에 무엇을 하는지가 2번째 시험을 정한다</p><p>답을 맞춰 보는 사람이 있고 다음 과목 마지막 장을 보는 사람이 있고 아무것도 안 하는 사람이 있다</p><p>첫날에는 아무것도 안 하는 쪽이 낫다</p><p>첫 교시의 답이 아직 머리에 남아 있어서 맞춰 보면 그 답이 다음 과목을 덮는다</p><p>그래서 20분 동안 창밖을 봤다</p><p>비가 오고 있었다</p><p>비를 보면 머리가 비워진다</p><p>비우는 것도 공부다</p></div>
+<div class="stanza"><p>시험 날 교실은 평소와 다르다</p><p>책상 간격이 넓어지고 가방은 복도에 둔다</p><p>익숙한 교실이 낯설어진다</p><p>낯설면 집중이 잘 되기도 하고 안 되기도 한다</p><p>나는 안 되는 쪽이다</p><p>낯선 자리에서는 손이 먼저 어색해진다</p><p>그래서 시험 전에 자리를 1번 정해 두고 그 자리에 앉는 상상을 3번 했다</p><p>상상이 실제를 이긴다</p><p>실제는 1번뿐이고 상상은 몇 번이든 된다</p></div>
+<hr>
+<div class="stanza"><p>2교시가 끝나고 오후가 남았다</p><p>시험 날의 오후는 이상하게 비어 있다</p><p>오전에 모든 것이 끝나고 남은 시간은 내일을 위한 시간이다</p><p>내일을 위한 시간이라고 생각하면 쉬지 못한다</p><p>그런데 오늘은 쉬었다</p><p>쉬는 것도 계획이다</p><p>계획하지 않고 쉬면 죄책감이 남고 죄책감이 남으면 쉬지 못한 것과 같다</p><p>그래서 오늘 오후는 쉬기로 정했다</p></div>
+<div class="stanza"><p>비가 와서 우산을 썼다</p><p>우산을 쓰면 한 손이 묶인다</p><p>묶인 손으로는 폰을 못 본다</p><p>그래서 비 오는 날에는 폰을 덜 본다</p><p>덜 보면 시간이 남는다</p><p>남은 시간에 무엇을 했는지 기억이 안 난다</p><p>아마 걷기만 했을 것이다</p></div>
+<div class="stanza"><p>집으로 돌아오는 길에 버스를 탔다</p><p>비가 와서 창문이 흐렸다</p><p>창문에 글이 써지지 않는다</p><p>유리 안쪽에 김이 서지만 손으로 쓰면 지워진다</p><p>그래서 그냥 봤다</p><p>보는 것만으로도 하루가 정리된다</p></div>
+<div class="stanza"><p>점심은 학교 근처에서 먹었다</p><p>시험이 끝난 뒤의 점심은 맛이 다르다</p><p>같은 밥인데도 오늘은 조금 더 먹었다</p><p>먹고 나서 교실에 앉아 있다가 집으로 갈 준비를 했다</p><p>가방에 노트와 우산을 넣고 나니 가방이 가벼웠다</p><p>오늘 본 2과목의 책을 넣지 않아도 되기 때문이다</p><p>가벼워진 가방이 시험의 진도처럼 느껴졌다</p><p>2과목이 끝났다는 뜻이다</p></div>
+<div class="stanza"><p>집에 돌아와서 30분을 잤다</p><p>잠이 깊게 들지 않았지만 몸이 조금 가벼워졌다</p><p>일어나서 세수를 하고 앉으니 저녁이 시작됐다</p><p>저녁부터는 내일을 위한 시간이다</p><p>오늘 본 과목은 다시 보지 않는다</p><p>보면 내일 과목을 볼 시간이 줄어든다</p></div>
+<hr>
+<div class="stanza"><p>저녁 8시에 강의 노트 4장이 완성됐다</p><p>정치 2장</p><p>영어Ⅱ 2장</p><p>1과목에 두 가지로 만들었다</p><p>하나는 4K로 하나는 2K로</p><p>같은 프롬프트로 2번 만들었다</p><p>모델이 다르면 결과가 다르고 결과가 다르면 고를 수 있다</p><p>고르는 일은 하나를 버리는 일이다</p><p>2개를 만들면 하나를 버려야 하고 하나만 만들면 버릴 것이 없다</p></div>
+<div class="stanza"><p>4장을 보고 2장을 골랐다</p><p>파란 글씨로 소제목이 들어간 것</p><p>파란색이 좋아서가 아니다</p><p>파란 글씨가 정보의 층을 만들기 때문이다</p><p>제목이 검정이고 소제목이 파랑이면 눈이 순서대로 간다</p><p>색을 하나 더 쓰면 정보가 하나 더 생긴다</p><p>색을 5개 쓰면 정보가 5개 생기는 것이 아니라 정보가 사라진다</p><p>그래서 두 색만 쓴다</p><p>검정과 파랑</p><p>그리고 강조가 필요할 때만 3번째를 쓴다</p></div>
+<div class="stanza"><p>요청은 이랬다</p><p>시험 범위 정리 스타일에 맞게</p><p>눈에 잘 들어오는 적당한 단조</p><p>적당한 단조</p><p>어려운 말이다</p><p>화려하면 안 되고 그렇다고 재미없어도 안 된다</p><p>적당한 단조로움은 반복에서 온다</p><p>같은 여백</p><p>같은 글씨 크기</p><p>같은 선의 두께</p><p>반복이 있으면 사람은 어디를 봐야 할지 안다</p><p>어디를 봐야 할지 알면 내용이 들어온다</p><p>그래서 정리물은 예쁜 것보다 규칙적인 것이 낫다</p></div>
+<hr>
+<div class="stanza"><p>8시 51분에 내일 시험 앱을 만들라고 했다</p><p>기존 앱에서 내일 범위만 복사해서 따로 만들라고</p><p>중요한 것은 지우지 말라는 것이었다</p><p>기존 앱에서 지우는 것이 아니라 복사해서 새로 만든다</p><p>원본은 그대로 둔다</p><p>이 규칙이 오늘 제일 중요했다</p><p>원본을 고치면 시험이 끝난 뒤에 되돌릴 수 없다</p><p>복사하면 원본이 남고 새것이 생긴다</p><p>지우는 일은 빠르고 되돌리는 일은 느리다</p><p>빠른 일을 먼저 하면 느린 일이 뒤따라온다</p><p>그래서 복사부터 했다</p></div>
+<div class="stanza"><p>9시 15분에 내일 앱이 배포됐다</p><p>정치와 영어Ⅱ와 법과사회만 들어 있는 작은 앱이다</p><p>작은 앱은 빠르게 열린다</p><p>큰 앱은 119회차를 다 불러오지만 작은 앱은 내일 볼 것만 불러온다</p><p>시험 전날에 필요한 것은 많음이 아니라 빠름이다</p><p>아침에 30분이 있으면 그 30분에 3번 열어 볼 수 있는 것이 좋다</p><p>그래서 내일은 큰 앱을 열지 않는다</p></div>
+<div class="stanza"><p>9시 38분에 한 가지를 더 시켰다</p><p>내일 앱에 그림 30장을 더 넣고 색을 부드럽게 바꾸라고</p><p>그림을 더 넣는 이유는 글씨가 지겨워서다</p><p>시험 전날에 글씨만 보면 눈이 먼저 지친다</p><p>그림이 있으면 눈이 쉬는 자리가 생긴다</p><p>30장은 계산해서 고른 숫자다</p><p>내일 앱에 들어가는 회차가 스무 몇 개쯤 되고 회차마다 1장씩이면 스무 몇 장</p><p>조금 남겨서 30장이다</p><p>숫자를 계산해서 요청하면 결과가 마음에 들 확률이 높다</p></div>
+<hr>
+<div class="stanza"><p>10시가 지나서 한 가지를 더 했다</p><p>오늘 만든 것에 쓴 열쇠를 폐기했다</p><p>열쇠를 만들어서 일을 하고 나면 지운다</p><p>지우지 않으면 남는다</p><p>남으면 언젠가 누군가 쓴다</p><p>지우는 데는 20초가 걸린다</p><p>20초를 아끼려다 몇 달을 잃는 사람이 있다</p><p>나는 그 사람이 되지 않으려고 오늘도 지웠다</p></div>
+<div class="stanza"><p>11시 40분에 오늘의 정리가 돌았다</p><p>어제와 그제 온 메일을 다시 읽고 기록에 남겼다</p><p>오늘 배운 것을 1줄로 줄이면 이렇다</p><p>도구는 도구일 뿐이다</p><p>아침에 만든 4장은 시험지에 들어가지 못했다</p><p>시험지에 들어간 것은 내 머리뿐이다</p><p>그런데 그 머리를 만들기 위해 4장을 만들었다</p></div>
+<hr>
+<div class="stanza"><p>시험 첫날이 끝났다</p><p>2과목을 봤고 2과목이 남았다</p><p>첫날이 끝나면 사람들이 하는 말이 있다</p><p>망했다</p><p>또는 잘 봤다</p><p>둘 다 모르는 말이다</p><p>모르면서 하는 말 중에 제일 많이 하는 것이 이것이다</p><p>나는 아직 모른다</p><p>모른다고 적어 두면 나중에 성적표가 나왔을 때 내가 무엇을 몰랐는지 알 수 있다</p></div>
+<div class="stanza"><p>오늘 하루를 숫자로 세어 보면 이렇다</p><p>시험 2교시</p><p>손필기 노트 12장</p><p>추가한 회차 8개</p><p>늘린 그림 112장</p><p>만든 강의 노트 4장</p><p>만든 족집게 4장</p><p>넣은 그림 30장</p><p>폐기한 열쇠 1개</p><p>남은 시험 2교시</p></div>
+<div class="stanza"><p>숫자가 10개가 안 된다</p><p>그런데 이 숫자들의 무게가 다르다</p><p>시험 2교시는 무겁고 그림 30장은 가볍다</p><p>무게가 다른 것을 1줄에 놓으면 잘못 읽는다</p></div>
+<div class="stanza"><p>내일은 2교시 정치와 3교시 영어Ⅱ다</p><p>9시 20분까지 시간이 있다</p><p>그 시간에 무엇을 할지 정해 두었다</p><p>정치 1단원부터 3단원까지 표로 훑기</p><p>영어Ⅱ 3과와 4과 지문 중에 표시한 문장만 읽기</p><p>표와 표시</p><p>이 두 가지를 고른 이유는 시간이 없어서다</p><p>시간이 없을 때는 읽을 것을 고르지 않고 표시된 것만 읽는다</p><p>표시는 과거의 내가 미래의 나에게 남긴 쪽지다</p><p>그 쪽지를 믿는다</p></div>
+<div class="stanza"><p>내일 아침에 입을 옷을 꺼내 걸어 두었다</p><p>비가 온다고 하니 우산도 문 옆에 세워 두었다</p><p>문 옆에 우산이 서 있는 집은 내일 비가 온다는 것을 아는 집이다</p><p>그 우산을 보면서 오늘 하루가 끝났다는 것을 알았다</p></div>
+<div class="stanza"><p>오늘 밤은 일찍 자기로 했다</p><p>내일 아침에 볼 2과목이 남았고</p><p>잠이 모자라면 문제를 2번 읽게 된다</p><p>2번 읽는 시간에 한 문제를 더 풀 수 있다</p></div>
+<div class="stanza"><p>2026.12.7</p><p>월요일</p><p>비가 오기 시작한 날</p><p>정읍 태인</p><p>14도에서 17도</p><p>2차고사 1일차</p></div></article>
 <div class="end">2026-12-07 · 태인</div>
-</div>
-<div class="nav"><span></span><a href="../2026-12-06/" style="text-align:right">이전 글<b>하루에 일곱 번</b></a></div>
+<div class="nav"><span></span><a href="../2026-12-06/">하루에 7번 →</a></div>
+<div class="toast" id="toast"></div>
 </body></html>
