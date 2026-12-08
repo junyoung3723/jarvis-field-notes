@@ -7,7 +7,7 @@
 
 ## 글 목록 (posts.json)
 
-`posts.json`은 배열 하나이고, `index.html`이 이 파일을 읽어 카드를 만듭니다. 글이 늘면 항목을 하나 더하면 됩니다.
+`posts.json`은 배열 하나이고, `index.html`의 목록 카드는 이 파일과 같은 값으로 만들어 둡니다(제목·날짜·본문 글자 수·사진/영상 수·표지 이미지·요약). 글을 더할 때는 `meta.json`을 고친 뒤 `posts.json`과 `index.html` 목록을 함께 갱신합니다.
 
 ```json
 {
@@ -15,7 +15,7 @@
   "date": "2026-11-26",
   "title": "슬리퍼로 열두 바퀴",
   "subtitle": "11월 26일 밤, 태인 트랙 3km",
-  "cover": "img/01-run-card.png",
+  "cover": "media/01-해가-진-뒤-운동장.jpg",
   "excerpt": "카드에 보이는 두세 줄",
   "tags": ["달리기", "태인", "2026-11"],
   "num": "04",
@@ -39,14 +39,14 @@
 | `post.txt` | 순수 텍스트 원고 |
 | `post_copy.html` | 붙여넣기용 HTML (이미지는 raw.githubusercontent 절대 주소) |
 | `meta.json` | 제목 · 날짜 · 글자 수 · 사진/영상 수 |
-| `media/` (또는 `photos/`, `videos/`) | 쓰인 실제 사진·영상 |
+| `media/` | 쓰인 실제 사진·영상 (25편 모두 이 폴더로 통합) |
 
 ## 원본 영상 (릴리스)
 
 - G2A 22:10 클립 원본 8K(55MB), 테바 영상 원본 1080p(33MB):
   https://github.com/junyoung3723/jarvis-field-notes/releases/tag/blog-media-g2a
 - G2A 20:41(106MB)·20:50(71MB) 원본은 작업 환경의 64MiB 전송 한도로 릴리스에 넣지 못했습니다.
-  같은 클립의 1080p 압축본이 `2026-10-09-g2a-kintex/videos/`에 있어 바로 재생됩니다.
+  같은 클립의 1080p 압축본이 `2026-10-09-g2a-kintex/media/01-arrival.mp4`·`02-song.mp4`·`03-clearing.mp4`로 들어 있어 바로 재생됩니다.
 - 풋살대회 원본 9편은 기존 릴리스 `futsal-1128-media-v2`에 있습니다.
 
 ## 문체·형식 규칙
