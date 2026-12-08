@@ -7,9 +7,9 @@
 
   /* ---------------- storage ---------------- */
   var K = {
-    theme: "ex2d.theme", grad: "ex2d.grad",
-    done: "ex2d.done.", ans: "ex2d.ans.", sum: "ex2d.sum.",
-    ctab: "ex2d.cards.tab", chide: "ex2d.cards.hide", csubj: "ex2d.cards.subj", law: "ex2d.law"
+    theme: "ex3d.theme", grad: "ex3d.grad",
+    done: "ex3d.done.", ans: "ex3d.ans.", sum: "ex3d.sum.",
+    ctab: "ex3d.cards.tab", chide: "ex3d.cards.hide", csubj: "ex3d.cards.subj", law: "ex3d.law"
   };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
