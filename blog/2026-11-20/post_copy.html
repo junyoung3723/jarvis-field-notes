@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<style>
+:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;--red:#9c3d33;
+--serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%);}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:10px;padding:9px 16px;font-family:var(--sans);font-size:12.5px}
+.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.bar-in .sp{flex:1}
+.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);
+border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
+.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
+article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
+body.big article{font-size:19px;line-height:2.15}
+article p{margin:0;text-align:center;word-break:keep-all}
+article .stanza{margin:0 0 26px}
+article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
+article h2{text-align:center;font-size:18.5px;margin:36px 0 18px;font-weight:700}
+article blockquote{margin:30px auto;padding:18px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+text-align:center;color:#3a3f3c;font-size:16.5px}
+article blockquote p{margin:0}
+figure{margin:34px 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+video{width:100%;max-width:100%;border-radius:3px;background:#000}
+.vcap{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:8px}
+.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.gal{max-width:960px;margin:10px auto 0;padding:0 18px 60px}
+.gal h3{font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--muted);text-align:center;margin:36px 0 18px}
+.gal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.gal img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;display:block;background:#e7e1d4}
+.lb{position:fixed;inset:0;background:rgba(16,14,12,.93);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;border-radius:3px}
+.lb .x{position:absolute;top:14px;right:18px;color:#fff;font-size:26px;background:none;border:0;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:#1f2220;color:#fff;
+font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:70}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.idx{max-width:820px;margin:0 auto;padding:0 20px 70px}
+.card{display:block;border-top:1px solid var(--line);padding:26px 4px;color:var(--ink)}
+.card:last-of-type{border-bottom:1px solid var(--line)}
+.card .d{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.card h3{margin:8px 0 8px;font-size:20px;line-height:1.5;font-weight:700}
+.card p{margin:0;font-size:14px;color:#4d514d;line-height:1.75;font-family:var(--sans)}
+.card .m{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:10px}
+.card:hover h3{color:var(--accent)}
+.thumb{float:right;width:132px;height:92px;object-fit:cover;border-radius:3px;margin:0 0 10px 18px}
+@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}.thumb{width:96px;height:70px}.gal .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+</style>
+
+<title>2026.11.20 - 눈이 오는 날의 여섯 시와 열한 시 삼십구 분</title>
+<meta name="description" content="새벽 다섯 시에 눈이 왔다. 하루가 눈으로 시작해서 눈으로 끝났고, 그 사이에 예배와 도서관이 있었다.">
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+<a class="home" href="../index.html">← 기록 목록</a><span class="sp"></span>
+<button class="btn" id="btnBig" onclick="big()">글자 크게</button>
+<button class="btn" onclick="copyText()">텍스트 복사</button>
+<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
+<button class="btn" onclick="download()" title="원고 txt 내려받기">원고</button>
+</div></div><header class="head">
+<div class="kicker">2026-11-20</div>
+<h1>2026.11.20 - 눈이 오는 날의 여섯 시와 열한 시 삼십구 분</h1>
+<div class="sub">새벽 다섯 시 눈 · 금요예배 · 시립도서관</div>
+<div class="rule"></div>
+<div class="meta">사진 5장 · 본문 7,511자 · 약 10분</div>
+</header><article>
+<div class="stanza"><p>새벽 다섯 시에 눈이 왔다</p><p>알람보다 먼저 창이 밝았다</p><p>눈이 오는 밤은 어둡지 않다</p><p>하늘이 회색으로 남아 있어서 창이 조금 밝다</p><p>그 밝기로 잠이 깼다</p></div>
+<div class="stanza"><p>일어나서 창문을 열었다</p><p>열자마자 추웠다</p><p>최저 0도</p><p>11월 중순이 끝나가는 날의 0도는 겨울의 0도와 다르다</p><p>겨울의 0도는 이미 추운 것이고</p><p>11월의 0도는 갑자기 추워진 것이다</p><p>몸이 준비를 못 한 추위는 더 아프다</p></div>
+<div class="stanza"><p>눈은 굵지 않았다</p><p>조용히 내렸다</p><p>소리가 없는 비가 눈이다</p><p>비는 소리가 나고 눈은 소리가 없다</p><p>그래서 눈 오는 날은 세상이 조금 조용하다</p></div>
+<div class="stanza"><p>창문을 닫고 손을 봤다</p><p>손이 빨래비 같았다</p><p>겨울이 오면 손부터 겨울이 된다</p><p>장갑을 찾아야 하는 계절이다</p></div>
+<figure><img src="photos/01-diary-snow.png" alt="새벽 다섯 시, 창가 — 그날을 네 장면으로 그린 그림일기" loading="lazy"><figcaption>새벽 다섯 시, 창가 — 그날을 네 장면으로 그린 그림일기</figcaption></figure>
+<div class="stanza"><p>다시 이불에 들어갔다</p><p>들어가서 삼십 분을 더 있었다</p><p>일어나야 하는 것을 알면서도 일어나지 않는 시간</p><p>그 삼십 분이 하루에서 제일 따뜻하다</p><p>결국 일어났고 결국 늦지 않았다</p><p>그래서 그 삼십 분은 낭비가 아니다</p></div>
+<div class="stanza"><p>오늘 눈이 온 이유를 굳이 찾으면</p><p>기온이 0도까지 내려갔고 하늘에 구름이 있었기 때문이다</p><p>어제 최고가 7도였는데 오늘 0도다</p><p>하루에 일곱 도가 빠지면 계절이 하나 빠진 셈이다</p><p>그것이 눈으로 나타났다</p></div>
+<div class="stanza"><p>다섯 시에 깨는 것은 훈련이 아니라 습관이다</p><p>기숙사에서는 여섯 시 반에 일어난다</p><p>오늘이 다섯 시에 깬 것은 눈 때문이다</p><p>세상이 나를 깨운 날이다</p><p>그런 날은 하루가 기분 좋게 시작된다</p></div>
+<div class="stanza"><p>아침에 송장을 조회했다</p><p>대전 허브에서 상차했다고 나왔다</p><p>그러면 오늘 안에 온다</p><p>시킨 것을 기다리는 마음은 이상하다</p><p>기다린다고 빨리 오지 않는데도 자꾸 본다</p></div>
+<div class="stanza"><p>송장 번호는 열두 자리다</p><p>숫자 열두 개가 상자 하나의 위치를 정한다</p><p>세상의 것 중에 이렇게 긴 숫자로 불리는 것이 많다</p><p>계좌와 전화와 송장</p><p>중요한 것을 긴 숫자로 부르는 이유는</p><p>짧으면 남과 겹치기 때문이다</p></div>
+<div class="stanza"><p>오늘은 금요일이다</p><p>금요일은 이 주의 마지막 수업일이다</p><p>다음 주가 있으니 마지막은 아니지만</p><p>학교의 리듬에서는 금요일이 끝이다</p></div>
+<div class="stanza"><p>금요일이 좋은 이유는 단순하다</p><p>내일 학교가 없기 때문이다</p><p>토요일이 좋은 이유는 금요일 밤이 있기 때문이고</p><p>금요일 밤이 좋은 이유는 아직 아무것도 시작하지 않았기 때문이다</p><p>아무것도 시작하지 않은 시간이 제일 넓다</p></div>
+<div class="stanza"><p>그런데 오늘 금요일은 기숙사에 가지 않고 집으로 간다</p><p>닷새를 기숙사에서 보내고 이틀을 집에서 산다</p><p>두 개의 집을 오가는 삶은 이상하다</p><p>어느 쪽이 진짜 집인지 가끔 헷갈린다</p><p>그래도 두 개가 있으면 하나가 없어도 나머지가 있다</p></div>
+<div class="stanza"><p>금요일의 시간표는 조금 이상하다</p><p>1교시 스포츠과학</p><p>2교시 음악 감상과 비평</p><p>3교시 독서와 작문</p><p>4교시 영어Ⅱ</p><p>5교시와 6교시 창의적 체험활동</p><p>7교시 자기주도학습</p></div>
+<div class="stanza"><p>이 날은 3교시와 7교시가 바뀌어 있었다</p><p>그래서 실제로는 오후에 국어가 한 번 더 있었다</p><p>시간표라는 것은 종이에 인쇄된 것이고</p><p>학교는 그 종이를 매일 조금씩 고친다</p><p>고친 것을 아는 사람만 준비를 한다</p></div>
+<div class="stanza"><p>1교시 스포츠과학</p><p>체육관은 밖보다 따뜻했다</p><p>몸을 푸는 동작부터 시작해서</p><p>오늘은 팀을 나눠 공을 다루는 것을 했다</p><p>이마에 것이 아직 붙어 있어서 머리를 쓰는 동작은 피했다</p><p>선생님이 그것을 알고 있었는지 그 동작은 시키지 않았다</p><p>배려는 말로 하지 않을 때 더 잘 보인다</p></div>
+<div class="stanza"><p>스포츠과학 시간에 배운 것은 규칙이 아니라 역할이다</p><p>누가 어디를 맡고 누가 누구를 기다리는지</p><p>빨리 달리는 사람만 있으면 팀이 안 된다</p><p>느린 사람이 있어서 팀이 된다</p><p>느린 사람을 데리고 가는 방법을 배우는 시간이다</p></div>
+<div class="stanza"><p>체육관 바닥에는 네모난 금이 나 있었다</p><p>주차장에서 물이 스며든 자리였다</p><p>눈이 와서 바닥이 미끄러울 수 있다고 선생님이 다시 말했다</p><p>같은 말을 세 번 들어야 조심하는 사람도 있다</p></div>
+<div class="stanza"><p>공을 다루는 운동은 손을 쓴다</p><p>이마에 것이 붙은 지 나흘이 지나서 손을 써도 된다고 생각했다</p><p>몸이 어느 선부터 괜잖아지는지 아는 것은 의사가 아니라 나다</p><p>그래서 조금씩 해 봤다</p></div>
+<div class="stanza"><p>2교시 음악 감상과 비평</p><p>곡을 듣고 무엇을 느꼈는지 쓰는 시간</p><p>오늘 들은 곡은 조용한 것이었다</p><p>피아노가 주된 곡이었고 중간에 현이 들어왔다</p><p>감상문을 쓰라고 하면 대개 비슷한 말이 나온다</p><p>슬프다 맑다 따뜻하다</p><p>그 말을 쓰지 말라고 하면 그때부터 어려워진다</p><p>느낌을 느낌이 아닌 말로 옮기는 일은 원래 어렵다</p></div>
+<div class="stanza"><p>나는 곡을 들으면서 창밖을 봤다</p><p>눈이 아직 내리고 있었다</p><p>음악과 눈은 잘 어울린다</p><p>둘 다 소리가 작고 둘 다 멈추지 않는다</p></div>
+<div class="stanza"><p>감상 시간에 선생님이 물었다</p><p>이 곡을 들으면 무엇이 떠오르나</p><p>대부분 장면을 말한다</p><p>아무도 몸의 감각을 말하지 않는다</p><p>추워진다 손끝이 시리다 같은 말</p><p>그게 정답인지는 모르겠지만 그게 정직한 감상이다</p></div>
+<div class="stanza"><p>음악 시간에 배운 것은 음악을 들을 수 있는 기술이 아니라</p><p>귀를 기우리는 일이었다</p><p>같은 곡을 듣고도 아침에 들을 때와 저녁에 들을 때의 들림이 다르다</p><p>그래서 같은 곡이 두 번 새로워진다</p></div>
+<div class="stanza"><p>3교시 독서와 작문</p><p>오늘은 기사문을 쓰는 시간이었다</p><p>누가 언제 어디서 무엇을 어떻게 왜</p><p>그 여섯 가지를 먼저 정하고</p><p>표제와 부제와 전문을 쓰고</p><p>본문을 쓰고</p><p>마지막에 해설을 붙인다</p></div>
+<div class="stanza"><p>여섯 가지 중에 제일 어려운 것은 왜다</p><p>누가는 쉽고 언제는 쉽고 어디서도 쉽다</p><p>무엇을과 어떻게는 조금 어렵고</p><p>왜는 대개 모른다</p><p>기사를 쓰면 세상에 왜가 이렇게 많은지 알게 된다</p></div>
+<figure><img src="photos/05-worksheet.jpg" alt="독서와 작문 기사문 작성하기 — 그날 받은 양식" loading="lazy"><figcaption>독서와 작문 기사문 작성하기 — 그날 받은 양식</figcaption></figure>
+<div class="stanza"><p>기사를 쓰는 일은 사실을 순서대로 놓는 일이다</p><p>그런데 사실만 놓으면 글이 안 된다</p><p>읽히게 하려면 무엇을 앞에 놓을지 정해야 한다</p><p>그것이 편집이고 그것이 작문이다</p><p>진실을 쓰는 일과 읽히게 쓰는 일 사이에서 늘 고민한다</p></div>
+<div class="stanza"><p>나는 무엇에 대해 쓸지 한참을 정하지 못했다</p><p>오늘 있었던 일을 쓰면 좋겠다고 생각했지만</p><p>오늘은 아직 오전이었다</p><p>그래서 어제 일을 썼다</p><p>어제는 남의 건물을 쟀다</p><p>그걸 기사로 쓰면 이렇게 된다</p><p>한 고등학생이 병원 1층을 재서 3D로 다시 지었다</p><p>사실이고 이상하고 조금 웃긴 제목이다</p></div>
+<div class="stanza"><p>글을 쓰다 보면 내가 무엇을 중요하게 생각하는지 알게 된다</p><p>중요한 것을 앞에 쓰기 때문이다</p><p>오늘 내가 앞에 쓴 것은 숫자였다</p><p>20.6미터와 15미터</p><p>그 숫자를 앞에 놓은 이유는</p><p>그 숫자가 제일 확실하기 때문이다</p></div>
+<div class="stanza"><p>확실한 것부터 쓰고 나서</p><p>확실하지 않은 것을 뒤에 쓴다</p><p>추측은 뒤에 놓는다</p><p>이 순서를 지키면 문장이 거짓말을 덜 한다</p></div>
+<div class="stanza"><p>기사문을 쓰고 나서 선생님이 한 가지만 고치라고 했다</p><p>제목을 더 짧게</p><p>제목이 길면 읽히지 않는다</p><p>짧게 쓰는 것이 어려운 이유는</p><p>짧게 쓰려면 무엇을 버려야 할지 정해야 하기 때문이다</p><p>버리지 못하는 사람은 길게 쓴다</p></div>
+<div class="stanza"><p>수행평가 피드백도 이 시간에 나왔다</p><p>잘 쓴 것과 고칠 것이 하나씩 있었다</p><p>피드백은 늘 짧다</p><p>짧은데 오래 남는다</p><p>긴 칭찬보다 짧은 지적이 오래 남는 것은</p><p>고칠 것이 있기 때문이다</p></div>
+<div class="stanza"><p>눈이 많이 오면 학교 일정이 바뀌는 경우도 있다는 이야기가 잠깐 나왔다</p><p>아침에 눈이 왔으니 그 이야기가 나온 것이다</p><p>다행히 오늘은 바뀌지 않았다</p><p>세상의 일은 대개 바뀌지 않아서 고맙다</p></div>
+<div class="stanza"><p>점심시간에는 눈을 봤다</p><p>창가에 서서 보면 눈이 점처럼 보인다</p><p>손을 내밀면 손바닥에 닿아서 바로 녹는다</p><p>녹는 것을 잡으려고 하면 잡히지 않는다</p><p>그래서 눈은 잡는 것이 아니라 보는 것이다</p></div>
+<div class="stanza"><p>점심시간에 본 것이 하나 더 있다</p><p>운동장에 내린 눈이 한 시간 만에 녹아 없어졌다는 것이다</p><p>아침에 하예였다가 점심에는 초록이비쳤다</p><p>바뀌는 것이 이렇게 빨라도 되는지 모를 날이었다</p></div>
+<div class="stanza"><p>점심을 먹을 때 입김이 나왔다</p><p>급식실 안은 따뜻한데 밖에서 들어오는 사람 때에 문이 열리면 찬 바람이 들어온다</p><p>그 바람을 등지고 앉은 사람이 기분이 좋다</p><p>자리는 기분을 정한다</p></div>
+<div class="stanza"><p>점심을 마치고 나와서 창가에 잠깐 섰다</p><p>눈을 보는 시간은 짧다</p><p>삼 분이면 충분하고 삼 분을 넘기면 추워진다</p><p>짧은 것이 오래 남는 이유는 짧기 때문이다</p></div>
+<div class="stanza"><p>4교시 영어Ⅱ</p><p>오늘은 지문이 짧았다</p><p>짧은 지문에 어려운 단어가 많았다</p><p>문장이 길면 구조를 보면 되는데</p><p>짧으면 단어를 모르면 끝이다</p><p>그래서 단어를 외우라는 말을 또 들었다</p><p>외우는 것보다 쓰는 것이 낫다고 생각했다</p><p>쓰면 외워지고 외우면 잊힌다</p></div>
+<div class="stanza"><p>영어 시간에 지문을 읽다가 문득 생각한 것은</p><p>오늘 읽은 지문이 어제 읽은 지문과 이어지는가였다</p><p>이어지면 공부고 이어지지 않으면 숙제다</p><p>쓰는 쪽을 좋아한다</p></div>
+<div class="stanza"><p>4교시 영어 시간에 단어를 세어 봤다</p><p>한 지문에 모르는 단어가 서너 개 있었다</p><p>모르는 단어가 있어도 문장은 읽힌다</p><p>문장은 단어의 합이 아니기 때문이다</p><p>그런데 시험은 단어를 묻는다</p><p>읽는 능력과 시험 보는 능력이 다른 자리가 여기다</p></div>
+<div class="stanza"><p>오후에는 창의적 체험활동이 있었다</p><p>두 시간이 붙어 있어서 조금 길다</p><p>이 시간에 하는 일은 학급의 일을 정리하는 것이다</p><p>무엇을 준비하고 누가 무엇을 맡을지</p><p>이런 일은 재미없지만 하지 않으면 나중에 두 배로 온다</p></div>
+<div class="stanza"><p>오늘 창체에서 한 일은 표를 채우는 것이었다</p><p>이름과 날짜와 할 일</p><p>표는 재미없는데 표를 채우면 다음 주가 가벼워진다</p><p>미리 하는 일의 보상은 미래에만 있다</p><p>그래서 대개 미룬다</p></div>
+<div class="stanza"><p>7교시는 자기주도학습이었다</p><p>원래 3교시였던 국어가 이 시간에 왔다</p><p>그래서 하루에 국어를 두 번 했다</p><p>같은 과목을 두 번 하면 처음 것이 이해되고 두 번째 것이 정리된다</p><p>두 번이 한 번보다 나은 경우가 있다</p></div>
+<div class="stanza"><p>국어를 두 번 한 날은 처음으로 문장을 봤고</p><p>두 번째로 문장을 썼다</p><p>보는 것과 쓰는 것은 다른 공부다</p><p>보기만 하면 이해한 것 같고</p><p>쓰고 나면 이해하지 못한 것이 보인다</p></div>
+<div class="stanza"><p>학교가 끝나고 교문을 나섰다</p><p>눈이 그친 것 같았는데 다시 오고 있었다</p><p>오늘 하루가 눈으로 시작했으니 눈으로 끝나도 좋겠다고 생각했다</p><p>그 생각이 맞았다</p><p>밤에도 눈이 왔다</p></div>
+<div class="stanza"><p>집에 돌아와서 상자부터 열었다</p><p>낮 열한 시쯤 배송이 출발했다는 문자가 왔었다</p><p>학교에 있어서 받지는 못했고</p><p>집에 오니 문 앞에 상자가 두 개 있었다</p><p>하나는 크고 하나는 작았다</p><p>테무에서 시킨 것들이었다</p></div>
+<figure><img src="photos/02-diary-parcel.png" alt="상자를 여는 일 — 뽁뽁이를 걷으면 물건이 나온다" loading="lazy"><figcaption>상자를 여는 일 — 뽁뽁이를 걷으면 물건이 나온다</figcaption></figure>
+<div class="stanza"><p>큰 상자를 열었다</p><p>뽁뽁이가 절반을 차지하고 있었다</p><p>물건보다 포장이 큰 것은 늘 그렇다</p><p>뽁뽁이를 걷으면 작은 물건이 나온다</p><p>케이블 몇 개와 어댑터</p></div>
+<div class="stanza"><p>작은 상자는 더 작은 것이 들었다</p><p>손바닥에 올려놓고 봤다</p><p>주문한 것을 기억하지 못해서 그런지</p><p>막상 받으니 반갑기보다 어색했다</p><p>사는 일의 절반은 기다림이고 나머지 절반은 기억이다</p><p>나는 후자를 자주 잃는다</p></div>
+<div class="stanza"><p>상자 두 개를 앞에 놓고 하나씩 열었다</p><p>칼을 대면 테이프가 조금 저항하다가 끊어진다</p><p>그 소리가 좋아서 상자를 여는 일을 좋아한다</p><p>들어 있는 것보다 여는 순간이 더 좋다</p></div>
+<div class="stanza"><p>상자 안에서 이상한 것이 나왔다</p><p>주문하지 않은 것 같은 작은 부품이었다</p><p>아마 같이 온 것이나 내가 잊은 것일 것이다</p><p>그것을 어느 서랍에 넣을지 다섯 분을 고민했다</p><p>물건보다 자리가 비싼 시대다</p></div>
+<div class="stanza"><p>저녁을 먹고 나서 상자를 다시 보았다</p><p>상자 두 개를 다 열고 나면 빈 상자가 남는다</p><p>빈 상자를 보면 이상하게 아쉽다</p><p>기다린 것이 끝났기 때문이다</p><p>그래서 다음에 또 산다</p></div>
+<div class="stanza"><p>포장을 다 뜯고 나면 쓰레기가 남는다</p><p>뽁뽁이와 비닐과 종이</p><p>버리는 일까지가 사는 일이다</p><p>상자를 접어서 분리수거 자리에 높았다</p><p>눈 오는 날의 분리수거는 손이 시리다</p></div>
+<div class="stanza"><p>뽁뽁이는 터뜨리면 소리가 난다</p><p>그 소리가 좋아서 몇 개는 터뜨렸다</p><p>포장을 어는 데도 즐거움이 있다</p><p>그것이 포장의 목적은 아닐 텐데</p></div>
+<div class="stanza"><p>저녁을 먹었다</p><p>금요일 저녁은 집에서 먹는다</p><p>평일 내내 기숙사에서 먹고 금요일 저녁에 집에 오면</p><p>집 밥의 온도가 다르다</p><p>같은 국인데 조금 더 뜨겁다</p></div>
+<div class="stanza"><p>눈이 오는 날에는 국물이 두 배로 맛있다</p><p>창밖이 차가우면 안이 따뜻한 것이 더 따뜻하게 느껴진다</p><p>상대적인 것이 절대적인 것을 이기는 순간이다</p></div>
+<div class="stanza"><p>식구들이 다 모여 있었다</p><p>하영이가 창밖을 보며 눈을 세고 있었다</p><p>세다가 틀리면 처음부터 다시 셌다</p><p>눈을 세는 일은 어른도 못 한다</p><p>그런데 아이는 포기하지 않는다</p></div>
+<div class="stanza"><p>일곱 시 반쯤 교회에 갔다</p><p>정읍은혜교회 금요예배</p><p>금요일 저녁에 교회에 가는 것은 이 주에 한 번 있는 일이다</p><p>주일에 한 번 더 가니까 일주일에 두 번이 된다</p></div>
+<figure><img src="photos/03-diary-church.png" alt="금요예배 — 눈 오는 저녁의 예배당" loading="lazy"><figcaption>금요예배 — 눈 오는 저녁의 예배당</figcaption></figure>
+<div class="stanza"><p>예배당은 조금 추웠다</p><p>난방을 켜도 큰 방은 금방 따뜻해지지 않는다</p><p>앉아 있으면 발끝부터 시리다</p><p>그래도 앉아 있는 동안 몸이 적응한다</p></div>
+<div class="stanza"><p>내 옆자리에 앉은 사람이 졸고 있었다</p><p>졸음은 죄가 아니다</p><p>하루를 산 사람이 앉으면 눈이 감긴다</p><p>그래서 일어나 앉다가 다시 잠긴다</p><p>나는 그걸 보면서 나도 조금 졸았다</p></div>
+<div class="stanza"><p>오늘의 말씀은 눈과 닮아 있었다</p><p>눈이 내려서 모든 것이 하얗게 덮이는 것</p><p>덮이면 무엇이 있었는지 보이지 않는다</p><p>좋은 것도 나쁜 것도 같이 덮인다</p><p>그래서 눈은 공평하다</p></div>
+<div class="stanza"><p>덮인 것이 녹으면 다시 보인다</p><p>녹는 것이 두렵기도 하고 반갑기도 하다</p><p>오늘은 두렵지 않았다</p><p>내 것이 덮여 있지 않기 때문이다</p></div>
+<div class="stanza"><p>가족이 옆에 앉아 있었다</p><p>하루에 한 번은 가족과 나란히 앉아야 한다고 생각한다</p><p>같은 공간에 있는 것과 나란히 앉는 것은 다르다</p></div>
+<div class="stanza"><p>기도를 하는 시간이 있었다</p><p>기도는 말을 하는 일인데</p><p>오늘은 무슨 말을 해야 할지 몰랐다</p><p>그래서 오늘 있었던 일을 순서대로 생각했다</p><p>새벽 다섯 시에 눈이 왔고</p><p>상자 두 개를 열었고</p><p>기사문을 썼다</p><p>그것을 기도라고 부를 수 있다면 그것이 기도다</p></div>
+<div class="stanza"><p>말이 없어도 되는 자리가 필요하다</p><p>하루 종일 말을 해서 말이 지치는 날이 온다</p><p>그런 날에는 조용한 방에 앉는 것이 제일 낫다</p><p>예배당이 그런 곳이다</p></div>
+<div class="stanza"><p>예배가 끝나고 밖으로 나오면 추위가 먼저 온다</p><p>방 안에서 한 시간 동안 따뜻해진 몸이</p><p>밖으로 나오면 삼 분 만에 다시 추워진다</p><p>따뜻함은 빨리 사라지고 추위는 오래 간다</p><p>그래서 사람들이 따뜻한 것을 좋아한다</p></div>
+<div class="stanza"><p>예배에서 돌아오는 길에 하는 생각은 늘 같다</p><p>오늘 하루에 고칠 것이 무엇이었나</p><p>대개 하나는 있다</p><p>하나를 고치면 하루가 조금 나아진다</p><p>나아진 하루가 모이면 사람이 된다</p></div>
+<div class="stanza"><p>집에 돌아와 시계를 보니 밤 열 시가 넘었다</p><p>눈은 계속 오고 있었다</p><p>기온이 2도쯤이라 눈이 쌓이지는 않고 녹고 있었다</p><p>쌓이는 눈과 녹는 눈은 다르다</p><p>쌓이는 눈은 조용하고 녹는 눈은 축축하다</p></div>
+<div class="stanza"><p>눈을 밟으면 소리가 난다</p><p>쌓인 눈은 뽁뽁 소리가 나고</p><p>녹는 눈은 젖은 소리가 난다</p><p>같은 눈인데 밟으면 다른 소리다</p></div>
+<div class="stanza"><p>열한 시가 가까워졌다</p><p>전화가 왔다</p><p>한나가 도서관에 있다고 했다</p><p>공부를 하다가 시간이 늦어졌다는 것이었다</p></div>
+<div class="stanza"><p>늦은 시간에 부름을 받으면 대개 짜증이 난다</p><p>그런데 오늘은 짜증이 나지 않았다</p><p>눈이 와서 그런지 하루가 짧아서 그런지</p><p>나가서 사람을 데리고 오는 일이 심심하지 않았다</p></div>
+<div class="stanza"><p>밤 열한 시 삼십구 분</p><p>시립도서관에서 한나를 데리고 나왔다</p><p>도서관 문 앞에 서 있는데 눈이 얼굴에 닿았다</p><p>차가운 것이 오히려 하루를 깨웠다</p></div>
+<figure><img src="photos/04-diary-library.png" alt="밤 열한 시 삼십구 분, 시립도서관 앞" loading="lazy"><figcaption>밤 열한 시 삼십구 분, 시립도서관 앞</figcaption></figure>
+<div class="stanza"><p>도서관 앞은 조용했다</p><p>이 시간에 불이 켜져 있는 건물은 도서관뿐이었다</p><p>나머지는 다 꺼져 있었다</p><p>불이 켜진 창을 보면 누군가 아직 하고 있다는 걸 안다</p><p>그것이 위로가 되는 이유는</p><p>내가 아직 하고 있기 때문이다</p></div>
+<div class="stanza"><p>도서관이라는 곳은 시간을 빌리는 곳이다</p><p>책을 빌리는 것이 아니라 앉아 있을 시간을 빌린다</p><p>집에서는 앉아 있을 수가 없으니까</p><p>밖에 나와 앉을 자리를 만드는 것이다</p><p>좋은 자리는 사람을 바꾸는 것이 아니라</p><p>좋은 자리는 사람을 바꾸는 것이 아니라</p><p>사람이 바꿀 수 있게 해 준다</p></div>
+<div class="stanza"><p>한나가 책을 빌렸다</p><p>책을 빌리는 사람을 보면 그 사람이 무엇을 좋아하는지 알 수 있다</p><p>빌린 책은 나에게 읽어 보라고 하는 것과 비슷하다</p></div>
+<div class="stanza"><p>걸어서 돌아왔다</p><p>눈이 오는 밤에 걷는 것은 조금 특별하다</p><p>발자국이 남고 그 발자국이 곧 지워진다</p><p>남기려고 애쓰지 않아도 잠깐은 남는다</p><p>그게 오늘 하루와 비슷하다</p></div>
+<div class="stanza"><p>눈길을 걸으면 시선이 발끝으로 간다</p><p>미끄럽기 때문이다</p><p>고개를 들면 하늘이 보이고 고개를 숙이면 길이 보인다</p><p>오늘 밤 나는 고개를 반 정도만 들었다</p><p>하늘도 길도 다 보이지는 않았다</p></div>
+<div class="stanza"><p>가는 길에 한나가 학교 이야기를 했다</p><p>나는 오늘 들은 것 중에 재미있는 것을 하나 골라 말했다</p><p>기사문을 쓰면서 사실만 놓으면 글이 안 된다는 이야기</p><p>그걸 들은 한나가 웃었다</p><p>밤 열한 시의 대화는 낮의 대화보다 짧고 진하다</p></div>
+<div class="stanza"><p>한나는 책을 빌렸다</p><p>빌린 책을 보니 나도 읽어 보고 싶었다</p><p>도서관에서 나오면서 무슨 책이냐고 물었다</p><p>제목을 들었는데 기억나지 않는다</p><p>기억나지 않는 제목이 오히려 궁금했다</p></div>
+<div class="stanza"><p>집에 도착해서 시계를 봤다</p><p>열한 시 오십 분이 조금 넘었다</p><p>하루가 끝나기까지 십 분이 안 남아 있었다</p></div>
+<div class="stanza"><p>그 십 분에 오늘을 적었다</p><p>눈이 온 것</p><p>상자를 연 것</p><p>기사문을 쓴 것</p><p>예배를 드린 것</p><p>도서관에 간 것</p><p>다섯 줄이면 오늘의 뼈대가 된다</p></div>
+<div class="stanza"><p>쓰고 나서 창밖을 마지막으로 봤다</p><p>눈이 그쳤다</p><p>내일 아침에는 녹아 있을 것이다</p><p>녹은 자리에 물이 남고 그 물이 얼면 길이 미끄럽다</p><p>그것까지 걱정하는 것이 어른의 일이다</p></div>
+<div class="stanza"><p>십 분 남짓에 오늘을 적고 나서</p><p>이 글을 조금 더 쓰기로 했다</p><p>적는 것과 쓰는 것은 다르다</p><p>적는 것은 사실이고 쓰는 것은 그 사실과 나의 거리다</p><p>오늘의 거리는 가까웠고 그래서 글이 짧아졌다</p></div>
+<div class="stanza"><p>이 글을 다 쓰고 나면 내일이 온다</p><p>내일은 눈이 녹어 있을 것이다</p><p>녹은 길은 미끄럽고 미끄러운 길은 천천히 걷는다</p><p>오늘 하루가 그랬다</p></div>
+<div class="stanza"><p>오늘 하루를 한 줄로 줄이면 이렇다</p><p>눈으로 시작해서 눈으로 끝났다</p><p>그 사이에 상자와 기사문과 예배와 도서관이 있었다</p></div>
+<div class="stanza"><p>수능일 다음 날의 뉴스도 몇 개 읽었다</p><p>증시가 크게 빠지고</p><p>철도노조가 준법투장을 한다는 소식이 있었다</p><p>내일 기차를 타는 사람들에게는 그게 큰 뉴스다</p><p>나에게는 아직 남의 뉴스다</p></div>
+<div class="stanza"><p>눈이 오는 날은 하루가 짧다</p><p>해가 짧아서가 아니라 밖에 나갈 일이 줄어서다</p><p>줄어든 일만큼 안에 있는 시간이 길어지고</p><p>안에 있으면 시계를 덜 본다</p><p>그래서 짧게 느껴지고 실제로는 길다</p></div>
+<div class="stanza"><p>오늘 안에 있으면서 한 일은 별로 없다</p><p>신발을 말리고</p><p>젖은 양말을 갈아 신고</p><p>상자를 열고</p><p>글을 썼다</p><p>별로 없는 것이 오히려 좋다</p></div>
+<div class="stanza"><p>학교에서는 늘 무언가를 해야 한다</p><p>쉬는 시간에도 다음 시간을 준비하고</p><p>점심시간에도 어딘가로 가야 한다</p><p>집에 오면 아무것도 안 해도 되는 시간이 생긴다</p><p>그 시간이 금요일의 값이다</p></div>
+<div class="stanza"><p>오늘 본 눈은 첫눈은 아니었을 것이다</p><p>11월 중순에 눈이 오는 것은 이 지역에서 드문 일이 아니다</p><p>그런데 올해 처음 눈을 본 날 같았다</p><p>세는 사람이 없으면 첫눈은 늘 오늘 온다</p></div>
+<div class="stanza"><p>내일 아침에 눈이 남아 있으면 좋겠다고 생각했다</p><p>남아 있으면 아침에 또 볼 수 있으니까</p><p>남아 있지 않으면 오늘 본 것으로 끝난다</p><p>그래서 오늘 많이 봐 두었다</p></div>
+<div class="stanza"><p>눈을 보고 있으면 시간이 멈춘 것 같다</p><p>실제로는 계속 흐르고 있다</p><p>멈춘 것처럼 보이는 것은 같은 것이 반복되기 때문이다</p><p>같은 것이 반복되는 동안에는 시간이 잘 안 보인다</p><p>그래서 눈을 오래 보면 하루가 길어진다</p></div>
+<div class="stanza"><p>이 주를 돌아보면 병원이 많았다</p><p>월요일에 다치고</p><p>화요일에 소독하고</p><p>목요일에 진료받고</p><p>금요일은 가지 않았다</p><p>한 주에 세 번 간 셈이다</p></div>
+<div class="stanza"><p>처음 갔을 때는 무서웠고</p><p>두 번째에는 익숙했고</p><p>세 번째에는 반가웠다</p><p>같은 곳에 세 번 가면 그곳이 조금 내 것이 된다</p><p>그게 좋은 것인지 나쁜 것인지 모르겠다</p></div>
+<div class="stanza"><p>이 주에 만든 것도 세어 보자</p><p>노트 열 개를 화면으로 만들고</p><p>세 계정의 기록을 표로 만들고</p><p>남의 건물 일 층을 다시 지었다</p><p>숫자로 세면 셋인데 내용으로 세면 셋이 아니다</p></div>
+<div class="stanza"><p>이 주에 배운 것도 세어 보자</p><p>시간이 느려진다는 것</p><p>입법이 느린 이유</p><p>기록이 자서전보다 정확하다는 것</p><p>벽을 세우려면 기다려야 한다는 것</p><p>그리고 눈은 잡을 수 없다는 것</p></div>
+<div class="stanza"><p>다섯 개 중에 시험에 나올 것은 아마 둘이다</p><p>나머지 셋은 시험에 안 나오고 대신 오래 남는다</p><p>학교는 앞의 둘을 재고</p><p>인생은 뒤의 셋을 잰다</p><p>그래서 시험을 잘 보는 것과 잘 사는 것이 다르다</p></div>
+<div class="stanza"><p>다음 주에 실밥을 뺀다</p><p>그러면 이 주가 완전히 끝난다</p><p>이마에 것이 사라지면 이 주의 기억도 조금 흐려질 것이다</p><p>그래서 지금 적는다</p></div>
+<div class="stanza"><p>적는 이유는 잊기 위해서다</p><p>잊어도 되게 하려고 적는다</p><p>적어 두면 잊어도 다시 꺼낼 수 있다</p><p>그래서 마음 놓고 잊을 수 있다</p><p>기록은 기억의 반대말이 아니라 기억의 보험이다</p></div>
+<div class="stanza"><p>눈이 그친 밤은 조용하다</p><p>눈이 오는 동안에는 눈 소리가 없어서 조용하고</p><p>그친 뒤에는 물이 떨어지는 소리가 나서 조용하다</p><p>두 조용함이 다르다</p></div>
+<div class="stanza"><p>오늘 하루를 한 문장으로 쓰면 이렇다</p><p>새벽 다섯 시에 눈을 보고</p><p>낮에 기사를 쓰고</p><p>밤에 사람을 데리러 갔다</p><p>그 사이에 상자 두 개를 열었다</p></div>
+<div class="stanza"><p>이 문장에는 큰일이 없다</p><p>큰일이 없는 날을 잘 쓰는 것이 어렵다</p><p>큰일이 있는 날은 쓸 것이 정해져 있다</p><p>큰일이 없는 날은 무엇을 쓸지 내가 정해야 한다</p><p>그래서 이런 날의 글이 더 오래 걸린다</p></div>
+<div class="stanza"><p>지금 이 글을 쓰는 시간은 열한 시 오십 분을 넘겼다</p><p>하루가 십 분도 안 남았다</p><p>남은 시간에 무엇을 할 수 있을까 생각했다</p><p>긴 문장 하나를 쓸 수 있다</p><p>짧은 문장 셋을 쓸 수 있다</p><p>나는 짧은 것을 골랐다</p></div>
+<div class="stanza"><p>그리고 창밖을 한 번 더 봤다</p><p>눈이 그친 하늘은 별이 보이지 않았다</p><p>구름이 남아 있었기 때문이다</p><p>눈이 그쳤다고 맑아진 것은 아니다</p><p>그친 것과 맑아진 것은 다르다</p><p>사람도 그렇다</p><p>울음을 그쳤다고 마음이 맑아진 것은 아니다</p></div>
+<div class="stanza"><p>그리고 불을 껐다</p><p>어제는 일 층을 재다가 불을 껐고</p><p>오늘은 눈을 보다가 불을 껐다</p><p>이틀 연속 다른 일을 하고 같은 시각에 잤다</p><p>그게 규칙이 되면 좋겠다고 생각했다</p><p>내일은 토요일이다</p><p>토요일에는 토요일의 일이 있다</p></div>
+<div class="stanza"><p>글을 마치기 전에 오늘의 온도를 적어 둔다</p><p>최저 0도 최고 5도</p><p>새벽 다섯 시에 눈이 왔고 저녁에도 눈이 왔다</p><p>기온이 2도쯤일 때 눈이 왔다</p><p>눈이 오는 온도가 따로 있다는 것을 오늘 알았다</p><p>0도가 아니라 2도에서 왔다</p><p>세상은 늘 정해진 숫자대로 움직이지 않는다</p></div>
+<div class="stanza"><p>그리고 오늘의 눈을 세어 두었다</p><p>세다가 그만두었다</p><p>눈은 세는 것이 아니라 맞는 것이라는 말을 어디서 들었다</p><p>맞으면서 하루가 지나갔다</p></div>
+<div class="stanza"><p>이 주에 다섯 번 학교에 갔고 세 번 병원에 갔다</p><p>병원이 학교보다 적은 주였다</p><p>그런 주도 있다는 것을 기억해 두려고 한다</p></div>
+<div class="stanza"><p>그리고 내일은 토요일이다</p><p>토요일에는 늦게 일어나도 되는 권리가 있다</p><p>권리는 쓰지 않으면 사라진다</p></div>
+<div class="stanza"><p>그리고 오늘은 그걸로 끝이다</p><p>끝을 정하는 것도 하루의 일이다</p></div>
+<div class="stanza"><p>2026.11.20</p><p>태인과 정읍</p><p>눈이 오는 날의 여섯 시와 열한 시 삼십구 분</p></div>
+</article>
+<div class="end">2026-11-20 · 태인과 정읍<br>모든 글은 그날의 기록에서 옮겨 적었습니다. 원본 스캔과 개인정보는 올리지 않았습니다.</div>
+<div class="toast" id="toast"></div>
+<div class="lb" id="lb" onclick="closeLb(event)"><button class="x" onclick="closeLb(event)">×</button><img id="lbImg" src="" alt=""></div>
+<script>
+const RAW="https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/";
+const SLUG="2026-11-20";
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+function big(){document.body.classList.toggle('big');document.getElementById('btnBig').textContent=document.body.classList.contains('big')?'글자 작게':'글자 크게'}
+async function put(text,label){try{await navigator.clipboard.writeText(text);toast(label+' 복사했습니다')}catch(e){
+ const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+ const ok=document.execCommand('copy');ta.remove();toast(ok?label+' 복사했습니다':'복사할 수 없습니다')}}
+function copyText(){put(document.getElementById('plain').textContent,'본문 텍스트를')}
+function copyHtml(){let h=document.getElementById('copy').innerHTML;
+ h=h.replace(/src="photos\//g,'src="'+RAW+'blog/'+SLUG+'/photos/');
+ put(h,'HTML 서식을')}
+function download(){const a=document.createElement('a');a.href='post.txt';a.download="2026-11-20.txt";a.click()}
+</script>
+<div id="copy" style="display:none"><div class="stanza"><p>새벽 다섯 시에 눈이 왔다</p><p>알람보다 먼저 창이 밝았다</p><p>눈이 오는 밤은 어둡지 않다</p><p>하늘이 회색으로 남아 있어서 창이 조금 밝다</p><p>그 밝기로 잠이 깼다</p></div>
+<div class="stanza"><p>일어나서 창문을 열었다</p><p>열자마자 추웠다</p><p>최저 0도</p><p>11월 중순이 끝나가는 날의 0도는 겨울의 0도와 다르다</p><p>겨울의 0도는 이미 추운 것이고</p><p>11월의 0도는 갑자기 추워진 것이다</p><p>몸이 준비를 못 한 추위는 더 아프다</p></div>
+<div class="stanza"><p>눈은 굵지 않았다</p><p>조용히 내렸다</p><p>소리가 없는 비가 눈이다</p><p>비는 소리가 나고 눈은 소리가 없다</p><p>그래서 눈 오는 날은 세상이 조금 조용하다</p></div>
+<div class="stanza"><p>창문을 닫고 손을 봤다</p><p>손이 빨래비 같았다</p><p>겨울이 오면 손부터 겨울이 된다</p><p>장갑을 찾아야 하는 계절이다</p></div>
+<figure><img src="photos/01-diary-snow.png" alt="새벽 다섯 시, 창가 — 그날을 네 장면으로 그린 그림일기" loading="lazy"><figcaption>새벽 다섯 시, 창가 — 그날을 네 장면으로 그린 그림일기</figcaption></figure>
+<div class="stanza"><p>다시 이불에 들어갔다</p><p>들어가서 삼십 분을 더 있었다</p><p>일어나야 하는 것을 알면서도 일어나지 않는 시간</p><p>그 삼십 분이 하루에서 제일 따뜻하다</p><p>결국 일어났고 결국 늦지 않았다</p><p>그래서 그 삼십 분은 낭비가 아니다</p></div>
+<div class="stanza"><p>오늘 눈이 온 이유를 굳이 찾으면</p><p>기온이 0도까지 내려갔고 하늘에 구름이 있었기 때문이다</p><p>어제 최고가 7도였는데 오늘 0도다</p><p>하루에 일곱 도가 빠지면 계절이 하나 빠진 셈이다</p><p>그것이 눈으로 나타났다</p></div>
+<div class="stanza"><p>다섯 시에 깨는 것은 훈련이 아니라 습관이다</p><p>기숙사에서는 여섯 시 반에 일어난다</p><p>오늘이 다섯 시에 깬 것은 눈 때문이다</p><p>세상이 나를 깨운 날이다</p><p>그런 날은 하루가 기분 좋게 시작된다</p></div>
+<div class="stanza"><p>아침에 송장을 조회했다</p><p>대전 허브에서 상차했다고 나왔다</p><p>그러면 오늘 안에 온다</p><p>시킨 것을 기다리는 마음은 이상하다</p><p>기다린다고 빨리 오지 않는데도 자꾸 본다</p></div>
+<div class="stanza"><p>송장 번호는 열두 자리다</p><p>숫자 열두 개가 상자 하나의 위치를 정한다</p><p>세상의 것 중에 이렇게 긴 숫자로 불리는 것이 많다</p><p>계좌와 전화와 송장</p><p>중요한 것을 긴 숫자로 부르는 이유는</p><p>짧으면 남과 겹치기 때문이다</p></div>
+<div class="stanza"><p>오늘은 금요일이다</p><p>금요일은 이 주의 마지막 수업일이다</p><p>다음 주가 있으니 마지막은 아니지만</p><p>학교의 리듬에서는 금요일이 끝이다</p></div>
+<div class="stanza"><p>금요일이 좋은 이유는 단순하다</p><p>내일 학교가 없기 때문이다</p><p>토요일이 좋은 이유는 금요일 밤이 있기 때문이고</p><p>금요일 밤이 좋은 이유는 아직 아무것도 시작하지 않았기 때문이다</p><p>아무것도 시작하지 않은 시간이 제일 넓다</p></div>
+<div class="stanza"><p>그런데 오늘 금요일은 기숙사에 가지 않고 집으로 간다</p><p>닷새를 기숙사에서 보내고 이틀을 집에서 산다</p><p>두 개의 집을 오가는 삶은 이상하다</p><p>어느 쪽이 진짜 집인지 가끔 헷갈린다</p><p>그래도 두 개가 있으면 하나가 없어도 나머지가 있다</p></div>
+<div class="stanza"><p>금요일의 시간표는 조금 이상하다</p><p>1교시 스포츠과학</p><p>2교시 음악 감상과 비평</p><p>3교시 독서와 작문</p><p>4교시 영어Ⅱ</p><p>5교시와 6교시 창의적 체험활동</p><p>7교시 자기주도학습</p></div>
+<div class="stanza"><p>이 날은 3교시와 7교시가 바뀌어 있었다</p><p>그래서 실제로는 오후에 국어가 한 번 더 있었다</p><p>시간표라는 것은 종이에 인쇄된 것이고</p><p>학교는 그 종이를 매일 조금씩 고친다</p><p>고친 것을 아는 사람만 준비를 한다</p></div>
+<div class="stanza"><p>1교시 스포츠과학</p><p>체육관은 밖보다 따뜻했다</p><p>몸을 푸는 동작부터 시작해서</p><p>오늘은 팀을 나눠 공을 다루는 것을 했다</p><p>이마에 것이 아직 붙어 있어서 머리를 쓰는 동작은 피했다</p><p>선생님이 그것을 알고 있었는지 그 동작은 시키지 않았다</p><p>배려는 말로 하지 않을 때 더 잘 보인다</p></div>
+<div class="stanza"><p>스포츠과학 시간에 배운 것은 규칙이 아니라 역할이다</p><p>누가 어디를 맡고 누가 누구를 기다리는지</p><p>빨리 달리는 사람만 있으면 팀이 안 된다</p><p>느린 사람이 있어서 팀이 된다</p><p>느린 사람을 데리고 가는 방법을 배우는 시간이다</p></div>
+<div class="stanza"><p>체육관 바닥에는 네모난 금이 나 있었다</p><p>주차장에서 물이 스며든 자리였다</p><p>눈이 와서 바닥이 미끄러울 수 있다고 선생님이 다시 말했다</p><p>같은 말을 세 번 들어야 조심하는 사람도 있다</p></div>
+<div class="stanza"><p>공을 다루는 운동은 손을 쓴다</p><p>이마에 것이 붙은 지 나흘이 지나서 손을 써도 된다고 생각했다</p><p>몸이 어느 선부터 괜잖아지는지 아는 것은 의사가 아니라 나다</p><p>그래서 조금씩 해 봤다</p></div>
+<div class="stanza"><p>2교시 음악 감상과 비평</p><p>곡을 듣고 무엇을 느꼈는지 쓰는 시간</p><p>오늘 들은 곡은 조용한 것이었다</p><p>피아노가 주된 곡이었고 중간에 현이 들어왔다</p><p>감상문을 쓰라고 하면 대개 비슷한 말이 나온다</p><p>슬프다 맑다 따뜻하다</p><p>그 말을 쓰지 말라고 하면 그때부터 어려워진다</p><p>느낌을 느낌이 아닌 말로 옮기는 일은 원래 어렵다</p></div>
+<div class="stanza"><p>나는 곡을 들으면서 창밖을 봤다</p><p>눈이 아직 내리고 있었다</p><p>음악과 눈은 잘 어울린다</p><p>둘 다 소리가 작고 둘 다 멈추지 않는다</p></div>
+<div class="stanza"><p>감상 시간에 선생님이 물었다</p><p>이 곡을 들으면 무엇이 떠오르나</p><p>대부분 장면을 말한다</p><p>아무도 몸의 감각을 말하지 않는다</p><p>추워진다 손끝이 시리다 같은 말</p><p>그게 정답인지는 모르겠지만 그게 정직한 감상이다</p></div>
+<div class="stanza"><p>음악 시간에 배운 것은 음악을 들을 수 있는 기술이 아니라</p><p>귀를 기우리는 일이었다</p><p>같은 곡을 듣고도 아침에 들을 때와 저녁에 들을 때의 들림이 다르다</p><p>그래서 같은 곡이 두 번 새로워진다</p></div>
+<div class="stanza"><p>3교시 독서와 작문</p><p>오늘은 기사문을 쓰는 시간이었다</p><p>누가 언제 어디서 무엇을 어떻게 왜</p><p>그 여섯 가지를 먼저 정하고</p><p>표제와 부제와 전문을 쓰고</p><p>본문을 쓰고</p><p>마지막에 해설을 붙인다</p></div>
+<div class="stanza"><p>여섯 가지 중에 제일 어려운 것은 왜다</p><p>누가는 쉽고 언제는 쉽고 어디서도 쉽다</p><p>무엇을과 어떻게는 조금 어렵고</p><p>왜는 대개 모른다</p><p>기사를 쓰면 세상에 왜가 이렇게 많은지 알게 된다</p></div>
+<figure><img src="photos/05-worksheet.jpg" alt="독서와 작문 기사문 작성하기 — 그날 받은 양식" loading="lazy"><figcaption>독서와 작문 기사문 작성하기 — 그날 받은 양식</figcaption></figure>
+<div class="stanza"><p>기사를 쓰는 일은 사실을 순서대로 놓는 일이다</p><p>그런데 사실만 놓으면 글이 안 된다</p><p>읽히게 하려면 무엇을 앞에 놓을지 정해야 한다</p><p>그것이 편집이고 그것이 작문이다</p><p>진실을 쓰는 일과 읽히게 쓰는 일 사이에서 늘 고민한다</p></div>
+<div class="stanza"><p>나는 무엇에 대해 쓸지 한참을 정하지 못했다</p><p>오늘 있었던 일을 쓰면 좋겠다고 생각했지만</p><p>오늘은 아직 오전이었다</p><p>그래서 어제 일을 썼다</p><p>어제는 남의 건물을 쟀다</p><p>그걸 기사로 쓰면 이렇게 된다</p><p>한 고등학생이 병원 1층을 재서 3D로 다시 지었다</p><p>사실이고 이상하고 조금 웃긴 제목이다</p></div>
+<div class="stanza"><p>글을 쓰다 보면 내가 무엇을 중요하게 생각하는지 알게 된다</p><p>중요한 것을 앞에 쓰기 때문이다</p><p>오늘 내가 앞에 쓴 것은 숫자였다</p><p>20.6미터와 15미터</p><p>그 숫자를 앞에 놓은 이유는</p><p>그 숫자가 제일 확실하기 때문이다</p></div>
+<div class="stanza"><p>확실한 것부터 쓰고 나서</p><p>확실하지 않은 것을 뒤에 쓴다</p><p>추측은 뒤에 놓는다</p><p>이 순서를 지키면 문장이 거짓말을 덜 한다</p></div>
+<div class="stanza"><p>기사문을 쓰고 나서 선생님이 한 가지만 고치라고 했다</p><p>제목을 더 짧게</p><p>제목이 길면 읽히지 않는다</p><p>짧게 쓰는 것이 어려운 이유는</p><p>짧게 쓰려면 무엇을 버려야 할지 정해야 하기 때문이다</p><p>버리지 못하는 사람은 길게 쓴다</p></div>
+<div class="stanza"><p>수행평가 피드백도 이 시간에 나왔다</p><p>잘 쓴 것과 고칠 것이 하나씩 있었다</p><p>피드백은 늘 짧다</p><p>짧은데 오래 남는다</p><p>긴 칭찬보다 짧은 지적이 오래 남는 것은</p><p>고칠 것이 있기 때문이다</p></div>
+<div class="stanza"><p>눈이 많이 오면 학교 일정이 바뀌는 경우도 있다는 이야기가 잠깐 나왔다</p><p>아침에 눈이 왔으니 그 이야기가 나온 것이다</p><p>다행히 오늘은 바뀌지 않았다</p><p>세상의 일은 대개 바뀌지 않아서 고맙다</p></div>
+<div class="stanza"><p>점심시간에는 눈을 봤다</p><p>창가에 서서 보면 눈이 점처럼 보인다</p><p>손을 내밀면 손바닥에 닿아서 바로 녹는다</p><p>녹는 것을 잡으려고 하면 잡히지 않는다</p><p>그래서 눈은 잡는 것이 아니라 보는 것이다</p></div>
+<div class="stanza"><p>점심시간에 본 것이 하나 더 있다</p><p>운동장에 내린 눈이 한 시간 만에 녹아 없어졌다는 것이다</p><p>아침에 하예였다가 점심에는 초록이비쳤다</p><p>바뀌는 것이 이렇게 빨라도 되는지 모를 날이었다</p></div>
+<div class="stanza"><p>점심을 먹을 때 입김이 나왔다</p><p>급식실 안은 따뜻한데 밖에서 들어오는 사람 때에 문이 열리면 찬 바람이 들어온다</p><p>그 바람을 등지고 앉은 사람이 기분이 좋다</p><p>자리는 기분을 정한다</p></div>
+<div class="stanza"><p>점심을 마치고 나와서 창가에 잠깐 섰다</p><p>눈을 보는 시간은 짧다</p><p>삼 분이면 충분하고 삼 분을 넘기면 추워진다</p><p>짧은 것이 오래 남는 이유는 짧기 때문이다</p></div>
+<div class="stanza"><p>4교시 영어Ⅱ</p><p>오늘은 지문이 짧았다</p><p>짧은 지문에 어려운 단어가 많았다</p><p>문장이 길면 구조를 보면 되는데</p><p>짧으면 단어를 모르면 끝이다</p><p>그래서 단어를 외우라는 말을 또 들었다</p><p>외우는 것보다 쓰는 것이 낫다고 생각했다</p><p>쓰면 외워지고 외우면 잊힌다</p></div>
+<div class="stanza"><p>영어 시간에 지문을 읽다가 문득 생각한 것은</p><p>오늘 읽은 지문이 어제 읽은 지문과 이어지는가였다</p><p>이어지면 공부고 이어지지 않으면 숙제다</p><p>쓰는 쪽을 좋아한다</p></div>
+<div class="stanza"><p>4교시 영어 시간에 단어를 세어 봤다</p><p>한 지문에 모르는 단어가 서너 개 있었다</p><p>모르는 단어가 있어도 문장은 읽힌다</p><p>문장은 단어의 합이 아니기 때문이다</p><p>그런데 시험은 단어를 묻는다</p><p>읽는 능력과 시험 보는 능력이 다른 자리가 여기다</p></div>
+<div class="stanza"><p>오후에는 창의적 체험활동이 있었다</p><p>두 시간이 붙어 있어서 조금 길다</p><p>이 시간에 하는 일은 학급의 일을 정리하는 것이다</p><p>무엇을 준비하고 누가 무엇을 맡을지</p><p>이런 일은 재미없지만 하지 않으면 나중에 두 배로 온다</p></div>
+<div class="stanza"><p>오늘 창체에서 한 일은 표를 채우는 것이었다</p><p>이름과 날짜와 할 일</p><p>표는 재미없는데 표를 채우면 다음 주가 가벼워진다</p><p>미리 하는 일의 보상은 미래에만 있다</p><p>그래서 대개 미룬다</p></div>
+<div class="stanza"><p>7교시는 자기주도학습이었다</p><p>원래 3교시였던 국어가 이 시간에 왔다</p><p>그래서 하루에 국어를 두 번 했다</p><p>같은 과목을 두 번 하면 처음 것이 이해되고 두 번째 것이 정리된다</p><p>두 번이 한 번보다 나은 경우가 있다</p></div>
+<div class="stanza"><p>국어를 두 번 한 날은 처음으로 문장을 봤고</p><p>두 번째로 문장을 썼다</p><p>보는 것과 쓰는 것은 다른 공부다</p><p>보기만 하면 이해한 것 같고</p><p>쓰고 나면 이해하지 못한 것이 보인다</p></div>
+<div class="stanza"><p>학교가 끝나고 교문을 나섰다</p><p>눈이 그친 것 같았는데 다시 오고 있었다</p><p>오늘 하루가 눈으로 시작했으니 눈으로 끝나도 좋겠다고 생각했다</p><p>그 생각이 맞았다</p><p>밤에도 눈이 왔다</p></div>
+<div class="stanza"><p>집에 돌아와서 상자부터 열었다</p><p>낮 열한 시쯤 배송이 출발했다는 문자가 왔었다</p><p>학교에 있어서 받지는 못했고</p><p>집에 오니 문 앞에 상자가 두 개 있었다</p><p>하나는 크고 하나는 작았다</p><p>테무에서 시킨 것들이었다</p></div>
+<figure><img src="photos/02-diary-parcel.png" alt="상자를 여는 일 — 뽁뽁이를 걷으면 물건이 나온다" loading="lazy"><figcaption>상자를 여는 일 — 뽁뽁이를 걷으면 물건이 나온다</figcaption></figure>
+<div class="stanza"><p>큰 상자를 열었다</p><p>뽁뽁이가 절반을 차지하고 있었다</p><p>물건보다 포장이 큰 것은 늘 그렇다</p><p>뽁뽁이를 걷으면 작은 물건이 나온다</p><p>케이블 몇 개와 어댑터</p></div>
+<div class="stanza"><p>작은 상자는 더 작은 것이 들었다</p><p>손바닥에 올려놓고 봤다</p><p>주문한 것을 기억하지 못해서 그런지</p><p>막상 받으니 반갑기보다 어색했다</p><p>사는 일의 절반은 기다림이고 나머지 절반은 기억이다</p><p>나는 후자를 자주 잃는다</p></div>
+<div class="stanza"><p>상자 두 개를 앞에 놓고 하나씩 열었다</p><p>칼을 대면 테이프가 조금 저항하다가 끊어진다</p><p>그 소리가 좋아서 상자를 여는 일을 좋아한다</p><p>들어 있는 것보다 여는 순간이 더 좋다</p></div>
+<div class="stanza"><p>상자 안에서 이상한 것이 나왔다</p><p>주문하지 않은 것 같은 작은 부품이었다</p><p>아마 같이 온 것이나 내가 잊은 것일 것이다</p><p>그것을 어느 서랍에 넣을지 다섯 분을 고민했다</p><p>물건보다 자리가 비싼 시대다</p></div>
+<div class="stanza"><p>저녁을 먹고 나서 상자를 다시 보았다</p><p>상자 두 개를 다 열고 나면 빈 상자가 남는다</p><p>빈 상자를 보면 이상하게 아쉽다</p><p>기다린 것이 끝났기 때문이다</p><p>그래서 다음에 또 산다</p></div>
+<div class="stanza"><p>포장을 다 뜯고 나면 쓰레기가 남는다</p><p>뽁뽁이와 비닐과 종이</p><p>버리는 일까지가 사는 일이다</p><p>상자를 접어서 분리수거 자리에 높았다</p><p>눈 오는 날의 분리수거는 손이 시리다</p></div>
+<div class="stanza"><p>뽁뽁이는 터뜨리면 소리가 난다</p><p>그 소리가 좋아서 몇 개는 터뜨렸다</p><p>포장을 어는 데도 즐거움이 있다</p><p>그것이 포장의 목적은 아닐 텐데</p></div>
+<div class="stanza"><p>저녁을 먹었다</p><p>금요일 저녁은 집에서 먹는다</p><p>평일 내내 기숙사에서 먹고 금요일 저녁에 집에 오면</p><p>집 밥의 온도가 다르다</p><p>같은 국인데 조금 더 뜨겁다</p></div>
+<div class="stanza"><p>눈이 오는 날에는 국물이 두 배로 맛있다</p><p>창밖이 차가우면 안이 따뜻한 것이 더 따뜻하게 느껴진다</p><p>상대적인 것이 절대적인 것을 이기는 순간이다</p></div>
+<div class="stanza"><p>식구들이 다 모여 있었다</p><p>하영이가 창밖을 보며 눈을 세고 있었다</p><p>세다가 틀리면 처음부터 다시 셌다</p><p>눈을 세는 일은 어른도 못 한다</p><p>그런데 아이는 포기하지 않는다</p></div>
+<div class="stanza"><p>일곱 시 반쯤 교회에 갔다</p><p>정읍은혜교회 금요예배</p><p>금요일 저녁에 교회에 가는 것은 이 주에 한 번 있는 일이다</p><p>주일에 한 번 더 가니까 일주일에 두 번이 된다</p></div>
+<figure><img src="photos/03-diary-church.png" alt="금요예배 — 눈 오는 저녁의 예배당" loading="lazy"><figcaption>금요예배 — 눈 오는 저녁의 예배당</figcaption></figure>
+<div class="stanza"><p>예배당은 조금 추웠다</p><p>난방을 켜도 큰 방은 금방 따뜻해지지 않는다</p><p>앉아 있으면 발끝부터 시리다</p><p>그래도 앉아 있는 동안 몸이 적응한다</p></div>
+<div class="stanza"><p>내 옆자리에 앉은 사람이 졸고 있었다</p><p>졸음은 죄가 아니다</p><p>하루를 산 사람이 앉으면 눈이 감긴다</p><p>그래서 일어나 앉다가 다시 잠긴다</p><p>나는 그걸 보면서 나도 조금 졸았다</p></div>
+<div class="stanza"><p>오늘의 말씀은 눈과 닮아 있었다</p><p>눈이 내려서 모든 것이 하얗게 덮이는 것</p><p>덮이면 무엇이 있었는지 보이지 않는다</p><p>좋은 것도 나쁜 것도 같이 덮인다</p><p>그래서 눈은 공평하다</p></div>
+<div class="stanza"><p>덮인 것이 녹으면 다시 보인다</p><p>녹는 것이 두렵기도 하고 반갑기도 하다</p><p>오늘은 두렵지 않았다</p><p>내 것이 덮여 있지 않기 때문이다</p></div>
+<div class="stanza"><p>가족이 옆에 앉아 있었다</p><p>하루에 한 번은 가족과 나란히 앉아야 한다고 생각한다</p><p>같은 공간에 있는 것과 나란히 앉는 것은 다르다</p></div>
+<div class="stanza"><p>기도를 하는 시간이 있었다</p><p>기도는 말을 하는 일인데</p><p>오늘은 무슨 말을 해야 할지 몰랐다</p><p>그래서 오늘 있었던 일을 순서대로 생각했다</p><p>새벽 다섯 시에 눈이 왔고</p><p>상자 두 개를 열었고</p><p>기사문을 썼다</p><p>그것을 기도라고 부를 수 있다면 그것이 기도다</p></div>
+<div class="stanza"><p>말이 없어도 되는 자리가 필요하다</p><p>하루 종일 말을 해서 말이 지치는 날이 온다</p><p>그런 날에는 조용한 방에 앉는 것이 제일 낫다</p><p>예배당이 그런 곳이다</p></div>
+<div class="stanza"><p>예배가 끝나고 밖으로 나오면 추위가 먼저 온다</p><p>방 안에서 한 시간 동안 따뜻해진 몸이</p><p>밖으로 나오면 삼 분 만에 다시 추워진다</p><p>따뜻함은 빨리 사라지고 추위는 오래 간다</p><p>그래서 사람들이 따뜻한 것을 좋아한다</p></div>
+<div class="stanza"><p>예배에서 돌아오는 길에 하는 생각은 늘 같다</p><p>오늘 하루에 고칠 것이 무엇이었나</p><p>대개 하나는 있다</p><p>하나를 고치면 하루가 조금 나아진다</p><p>나아진 하루가 모이면 사람이 된다</p></div>
+<div class="stanza"><p>집에 돌아와 시계를 보니 밤 열 시가 넘었다</p><p>눈은 계속 오고 있었다</p><p>기온이 2도쯤이라 눈이 쌓이지는 않고 녹고 있었다</p><p>쌓이는 눈과 녹는 눈은 다르다</p><p>쌓이는 눈은 조용하고 녹는 눈은 축축하다</p></div>
+<div class="stanza"><p>눈을 밟으면 소리가 난다</p><p>쌓인 눈은 뽁뽁 소리가 나고</p><p>녹는 눈은 젖은 소리가 난다</p><p>같은 눈인데 밟으면 다른 소리다</p></div>
+<div class="stanza"><p>열한 시가 가까워졌다</p><p>전화가 왔다</p><p>한나가 도서관에 있다고 했다</p><p>공부를 하다가 시간이 늦어졌다는 것이었다</p></div>
+<div class="stanza"><p>늦은 시간에 부름을 받으면 대개 짜증이 난다</p><p>그런데 오늘은 짜증이 나지 않았다</p><p>눈이 와서 그런지 하루가 짧아서 그런지</p><p>나가서 사람을 데리고 오는 일이 심심하지 않았다</p></div>
+<div class="stanza"><p>밤 열한 시 삼십구 분</p><p>시립도서관에서 한나를 데리고 나왔다</p><p>도서관 문 앞에 서 있는데 눈이 얼굴에 닿았다</p><p>차가운 것이 오히려 하루를 깨웠다</p></div>
+<figure><img src="photos/04-diary-library.png" alt="밤 열한 시 삼십구 분, 시립도서관 앞" loading="lazy"><figcaption>밤 열한 시 삼십구 분, 시립도서관 앞</figcaption></figure>
+<div class="stanza"><p>도서관 앞은 조용했다</p><p>이 시간에 불이 켜져 있는 건물은 도서관뿐이었다</p><p>나머지는 다 꺼져 있었다</p><p>불이 켜진 창을 보면 누군가 아직 하고 있다는 걸 안다</p><p>그것이 위로가 되는 이유는</p><p>내가 아직 하고 있기 때문이다</p></div>
+<div class="stanza"><p>도서관이라는 곳은 시간을 빌리는 곳이다</p><p>책을 빌리는 것이 아니라 앉아 있을 시간을 빌린다</p><p>집에서는 앉아 있을 수가 없으니까</p><p>밖에 나와 앉을 자리를 만드는 것이다</p><p>좋은 자리는 사람을 바꾸는 것이 아니라</p><p>좋은 자리는 사람을 바꾸는 것이 아니라</p><p>사람이 바꿀 수 있게 해 준다</p></div>
+<div class="stanza"><p>한나가 책을 빌렸다</p><p>책을 빌리는 사람을 보면 그 사람이 무엇을 좋아하는지 알 수 있다</p><p>빌린 책은 나에게 읽어 보라고 하는 것과 비슷하다</p></div>
+<div class="stanza"><p>걸어서 돌아왔다</p><p>눈이 오는 밤에 걷는 것은 조금 특별하다</p><p>발자국이 남고 그 발자국이 곧 지워진다</p><p>남기려고 애쓰지 않아도 잠깐은 남는다</p><p>그게 오늘 하루와 비슷하다</p></div>
+<div class="stanza"><p>눈길을 걸으면 시선이 발끝으로 간다</p><p>미끄럽기 때문이다</p><p>고개를 들면 하늘이 보이고 고개를 숙이면 길이 보인다</p><p>오늘 밤 나는 고개를 반 정도만 들었다</p><p>하늘도 길도 다 보이지는 않았다</p></div>
+<div class="stanza"><p>가는 길에 한나가 학교 이야기를 했다</p><p>나는 오늘 들은 것 중에 재미있는 것을 하나 골라 말했다</p><p>기사문을 쓰면서 사실만 놓으면 글이 안 된다는 이야기</p><p>그걸 들은 한나가 웃었다</p><p>밤 열한 시의 대화는 낮의 대화보다 짧고 진하다</p></div>
+<div class="stanza"><p>한나는 책을 빌렸다</p><p>빌린 책을 보니 나도 읽어 보고 싶었다</p><p>도서관에서 나오면서 무슨 책이냐고 물었다</p><p>제목을 들었는데 기억나지 않는다</p><p>기억나지 않는 제목이 오히려 궁금했다</p></div>
+<div class="stanza"><p>집에 도착해서 시계를 봤다</p><p>열한 시 오십 분이 조금 넘었다</p><p>하루가 끝나기까지 십 분이 안 남아 있었다</p></div>
+<div class="stanza"><p>그 십 분에 오늘을 적었다</p><p>눈이 온 것</p><p>상자를 연 것</p><p>기사문을 쓴 것</p><p>예배를 드린 것</p><p>도서관에 간 것</p><p>다섯 줄이면 오늘의 뼈대가 된다</p></div>
+<div class="stanza"><p>쓰고 나서 창밖을 마지막으로 봤다</p><p>눈이 그쳤다</p><p>내일 아침에는 녹아 있을 것이다</p><p>녹은 자리에 물이 남고 그 물이 얼면 길이 미끄럽다</p><p>그것까지 걱정하는 것이 어른의 일이다</p></div>
+<div class="stanza"><p>십 분 남짓에 오늘을 적고 나서</p><p>이 글을 조금 더 쓰기로 했다</p><p>적는 것과 쓰는 것은 다르다</p><p>적는 것은 사실이고 쓰는 것은 그 사실과 나의 거리다</p><p>오늘의 거리는 가까웠고 그래서 글이 짧아졌다</p></div>
+<div class="stanza"><p>이 글을 다 쓰고 나면 내일이 온다</p><p>내일은 눈이 녹어 있을 것이다</p><p>녹은 길은 미끄럽고 미끄러운 길은 천천히 걷는다</p><p>오늘 하루가 그랬다</p></div>
+<div class="stanza"><p>오늘 하루를 한 줄로 줄이면 이렇다</p><p>눈으로 시작해서 눈으로 끝났다</p><p>그 사이에 상자와 기사문과 예배와 도서관이 있었다</p></div>
+<div class="stanza"><p>수능일 다음 날의 뉴스도 몇 개 읽었다</p><p>증시가 크게 빠지고</p><p>철도노조가 준법투장을 한다는 소식이 있었다</p><p>내일 기차를 타는 사람들에게는 그게 큰 뉴스다</p><p>나에게는 아직 남의 뉴스다</p></div>
+<div class="stanza"><p>눈이 오는 날은 하루가 짧다</p><p>해가 짧아서가 아니라 밖에 나갈 일이 줄어서다</p><p>줄어든 일만큼 안에 있는 시간이 길어지고</p><p>안에 있으면 시계를 덜 본다</p><p>그래서 짧게 느껴지고 실제로는 길다</p></div>
+<div class="stanza"><p>오늘 안에 있으면서 한 일은 별로 없다</p><p>신발을 말리고</p><p>젖은 양말을 갈아 신고</p><p>상자를 열고</p><p>글을 썼다</p><p>별로 없는 것이 오히려 좋다</p></div>
+<div class="stanza"><p>학교에서는 늘 무언가를 해야 한다</p><p>쉬는 시간에도 다음 시간을 준비하고</p><p>점심시간에도 어딘가로 가야 한다</p><p>집에 오면 아무것도 안 해도 되는 시간이 생긴다</p><p>그 시간이 금요일의 값이다</p></div>
+<div class="stanza"><p>오늘 본 눈은 첫눈은 아니었을 것이다</p><p>11월 중순에 눈이 오는 것은 이 지역에서 드문 일이 아니다</p><p>그런데 올해 처음 눈을 본 날 같았다</p><p>세는 사람이 없으면 첫눈은 늘 오늘 온다</p></div>
+<div class="stanza"><p>내일 아침에 눈이 남아 있으면 좋겠다고 생각했다</p><p>남아 있으면 아침에 또 볼 수 있으니까</p><p>남아 있지 않으면 오늘 본 것으로 끝난다</p><p>그래서 오늘 많이 봐 두었다</p></div>
+<div class="stanza"><p>눈을 보고 있으면 시간이 멈춘 것 같다</p><p>실제로는 계속 흐르고 있다</p><p>멈춘 것처럼 보이는 것은 같은 것이 반복되기 때문이다</p><p>같은 것이 반복되는 동안에는 시간이 잘 안 보인다</p><p>그래서 눈을 오래 보면 하루가 길어진다</p></div>
+<div class="stanza"><p>이 주를 돌아보면 병원이 많았다</p><p>월요일에 다치고</p><p>화요일에 소독하고</p><p>목요일에 진료받고</p><p>금요일은 가지 않았다</p><p>한 주에 세 번 간 셈이다</p></div>
+<div class="stanza"><p>처음 갔을 때는 무서웠고</p><p>두 번째에는 익숙했고</p><p>세 번째에는 반가웠다</p><p>같은 곳에 세 번 가면 그곳이 조금 내 것이 된다</p><p>그게 좋은 것인지 나쁜 것인지 모르겠다</p></div>
+<div class="stanza"><p>이 주에 만든 것도 세어 보자</p><p>노트 열 개를 화면으로 만들고</p><p>세 계정의 기록을 표로 만들고</p><p>남의 건물 일 층을 다시 지었다</p><p>숫자로 세면 셋인데 내용으로 세면 셋이 아니다</p></div>
+<div class="stanza"><p>이 주에 배운 것도 세어 보자</p><p>시간이 느려진다는 것</p><p>입법이 느린 이유</p><p>기록이 자서전보다 정확하다는 것</p><p>벽을 세우려면 기다려야 한다는 것</p><p>그리고 눈은 잡을 수 없다는 것</p></div>
+<div class="stanza"><p>다섯 개 중에 시험에 나올 것은 아마 둘이다</p><p>나머지 셋은 시험에 안 나오고 대신 오래 남는다</p><p>학교는 앞의 둘을 재고</p><p>인생은 뒤의 셋을 잰다</p><p>그래서 시험을 잘 보는 것과 잘 사는 것이 다르다</p></div>
+<div class="stanza"><p>다음 주에 실밥을 뺀다</p><p>그러면 이 주가 완전히 끝난다</p><p>이마에 것이 사라지면 이 주의 기억도 조금 흐려질 것이다</p><p>그래서 지금 적는다</p></div>
+<div class="stanza"><p>적는 이유는 잊기 위해서다</p><p>잊어도 되게 하려고 적는다</p><p>적어 두면 잊어도 다시 꺼낼 수 있다</p><p>그래서 마음 놓고 잊을 수 있다</p><p>기록은 기억의 반대말이 아니라 기억의 보험이다</p></div>
+<div class="stanza"><p>눈이 그친 밤은 조용하다</p><p>눈이 오는 동안에는 눈 소리가 없어서 조용하고</p><p>그친 뒤에는 물이 떨어지는 소리가 나서 조용하다</p><p>두 조용함이 다르다</p></div>
+<div class="stanza"><p>오늘 하루를 한 문장으로 쓰면 이렇다</p><p>새벽 다섯 시에 눈을 보고</p><p>낮에 기사를 쓰고</p><p>밤에 사람을 데리러 갔다</p><p>그 사이에 상자 두 개를 열었다</p></div>
+<div class="stanza"><p>이 문장에는 큰일이 없다</p><p>큰일이 없는 날을 잘 쓰는 것이 어렵다</p><p>큰일이 있는 날은 쓸 것이 정해져 있다</p><p>큰일이 없는 날은 무엇을 쓸지 내가 정해야 한다</p><p>그래서 이런 날의 글이 더 오래 걸린다</p></div>
+<div class="stanza"><p>지금 이 글을 쓰는 시간은 열한 시 오십 분을 넘겼다</p><p>하루가 십 분도 안 남았다</p><p>남은 시간에 무엇을 할 수 있을까 생각했다</p><p>긴 문장 하나를 쓸 수 있다</p><p>짧은 문장 셋을 쓸 수 있다</p><p>나는 짧은 것을 골랐다</p></div>
+<div class="stanza"><p>그리고 창밖을 한 번 더 봤다</p><p>눈이 그친 하늘은 별이 보이지 않았다</p><p>구름이 남아 있었기 때문이다</p><p>눈이 그쳤다고 맑아진 것은 아니다</p><p>그친 것과 맑아진 것은 다르다</p><p>사람도 그렇다</p><p>울음을 그쳤다고 마음이 맑아진 것은 아니다</p></div>
+<div class="stanza"><p>그리고 불을 껐다</p><p>어제는 일 층을 재다가 불을 껐고</p><p>오늘은 눈을 보다가 불을 껐다</p><p>이틀 연속 다른 일을 하고 같은 시각에 잤다</p><p>그게 규칙이 되면 좋겠다고 생각했다</p><p>내일은 토요일이다</p><p>토요일에는 토요일의 일이 있다</p></div>
+<div class="stanza"><p>글을 마치기 전에 오늘의 온도를 적어 둔다</p><p>최저 0도 최고 5도</p><p>새벽 다섯 시에 눈이 왔고 저녁에도 눈이 왔다</p><p>기온이 2도쯤일 때 눈이 왔다</p><p>눈이 오는 온도가 따로 있다는 것을 오늘 알았다</p><p>0도가 아니라 2도에서 왔다</p><p>세상은 늘 정해진 숫자대로 움직이지 않는다</p></div>
+<div class="stanza"><p>그리고 오늘의 눈을 세어 두었다</p><p>세다가 그만두었다</p><p>눈은 세는 것이 아니라 맞는 것이라는 말을 어디서 들었다</p><p>맞으면서 하루가 지나갔다</p></div>
+<div class="stanza"><p>이 주에 다섯 번 학교에 갔고 세 번 병원에 갔다</p><p>병원이 학교보다 적은 주였다</p><p>그런 주도 있다는 것을 기억해 두려고 한다</p></div>
+<div class="stanza"><p>그리고 내일은 토요일이다</p><p>토요일에는 늦게 일어나도 되는 권리가 있다</p><p>권리는 쓰지 않으면 사라진다</p></div>
+<div class="stanza"><p>그리고 오늘은 그걸로 끝이다</p><p>끝을 정하는 것도 하루의 일이다</p></div>
+<div class="stanza"><p>2026.11.20</p><p>태인과 정읍</p><p>눈이 오는 날의 여섯 시와 열한 시 삼십구 분</p></div></div>
+<script type="text/plain" id="plain">
+새벽 다섯 시에 눈이 왔다
+알람보다 먼저 창이 밝았다
+눈이 오는 밤은 어둡지 않다
+하늘이 회색으로 남아 있어서 창이 조금 밝다
+그 밝기로 잠이 깼다
+
+일어나서 창문을 열었다
+열자마자 추웠다
+최저 0도
+11월 중순이 끝나가는 날의 0도는 겨울의 0도와 다르다
+겨울의 0도는 이미 추운 것이고
+11월의 0도는 갑자기 추워진 것이다
+몸이 준비를 못 한 추위는 더 아프다
+
+눈은 굵지 않았다
+조용히 내렸다
+소리가 없는 비가 눈이다
+비는 소리가 나고 눈은 소리가 없다
+그래서 눈 오는 날은 세상이 조금 조용하다
+
+창문을 닫고 손을 봤다
+손이 빨래비 같았다
+겨울이 오면 손부터 겨울이 된다
+장갑을 찾아야 하는 계절이다
+
+[사진] 새벽 다섯 시, 창가 — 그날을 네 장면으로 그린 그림일기
+
+다시 이불에 들어갔다
+들어가서 삼십 분을 더 있었다
+일어나야 하는 것을 알면서도 일어나지 않는 시간
+그 삼십 분이 하루에서 제일 따뜻하다
+결국 일어났고 결국 늦지 않았다
+그래서 그 삼십 분은 낭비가 아니다
+
+오늘 눈이 온 이유를 굳이 찾으면
+기온이 0도까지 내려갔고 하늘에 구름이 있었기 때문이다
+어제 최고가 7도였는데 오늘 0도다
+하루에 일곱 도가 빠지면 계절이 하나 빠진 셈이다
+그것이 눈으로 나타났다
+
+다섯 시에 깨는 것은 훈련이 아니라 습관이다
+기숙사에서는 여섯 시 반에 일어난다
+오늘이 다섯 시에 깬 것은 눈 때문이다
+세상이 나를 깨운 날이다
+그런 날은 하루가 기분 좋게 시작된다
+
+아침에 송장을 조회했다
+대전 허브에서 상차했다고 나왔다
+그러면 오늘 안에 온다
+시킨 것을 기다리는 마음은 이상하다
+기다린다고 빨리 오지 않는데도 자꾸 본다
+
+송장 번호는 열두 자리다
+숫자 열두 개가 상자 하나의 위치를 정한다
+세상의 것 중에 이렇게 긴 숫자로 불리는 것이 많다
+계좌와 전화와 송장
+중요한 것을 긴 숫자로 부르는 이유는
+짧으면 남과 겹치기 때문이다
+
+오늘은 금요일이다
+금요일은 이 주의 마지막 수업일이다
+다음 주가 있으니 마지막은 아니지만
+학교의 리듬에서는 금요일이 끝이다
+
+금요일이 좋은 이유는 단순하다
+내일 학교가 없기 때문이다
+토요일이 좋은 이유는 금요일 밤이 있기 때문이고
+금요일 밤이 좋은 이유는 아직 아무것도 시작하지 않았기 때문이다
+아무것도 시작하지 않은 시간이 제일 넓다
+
+그런데 오늘 금요일은 기숙사에 가지 않고 집으로 간다
+닷새를 기숙사에서 보내고 이틀을 집에서 산다
+두 개의 집을 오가는 삶은 이상하다
+어느 쪽이 진짜 집인지 가끔 헷갈린다
+그래도 두 개가 있으면 하나가 없어도 나머지가 있다
+
+금요일의 시간표는 조금 이상하다
+1교시 스포츠과학
+2교시 음악 감상과 비평
+3교시 독서와 작문
+4교시 영어Ⅱ
+5교시와 6교시 창의적 체험활동
+7교시 자기주도학습
+
+이 날은 3교시와 7교시가 바뀌어 있었다
+그래서 실제로는 오후에 국어가 한 번 더 있었다
+시간표라는 것은 종이에 인쇄된 것이고
+학교는 그 종이를 매일 조금씩 고친다
+고친 것을 아는 사람만 준비를 한다
+
+1교시 스포츠과학
+체육관은 밖보다 따뜻했다
+몸을 푸는 동작부터 시작해서
+오늘은 팀을 나눠 공을 다루는 것을 했다
+이마에 것이 아직 붙어 있어서 머리를 쓰는 동작은 피했다
+선생님이 그것을 알고 있었는지 그 동작은 시키지 않았다
+배려는 말로 하지 않을 때 더 잘 보인다
+
+스포츠과학 시간에 배운 것은 규칙이 아니라 역할이다
+누가 어디를 맡고 누가 누구를 기다리는지
+빨리 달리는 사람만 있으면 팀이 안 된다
+느린 사람이 있어서 팀이 된다
+느린 사람을 데리고 가는 방법을 배우는 시간이다
+
+체육관 바닥에는 네모난 금이 나 있었다
+주차장에서 물이 스며든 자리였다
+눈이 와서 바닥이 미끄러울 수 있다고 선생님이 다시 말했다
+같은 말을 세 번 들어야 조심하는 사람도 있다
+
+공을 다루는 운동은 손을 쓴다
+이마에 것이 붙은 지 나흘이 지나서 손을 써도 된다고 생각했다
+몸이 어느 선부터 괜잖아지는지 아는 것은 의사가 아니라 나다
+그래서 조금씩 해 봤다
+
+2교시 음악 감상과 비평
+곡을 듣고 무엇을 느꼈는지 쓰는 시간
+오늘 들은 곡은 조용한 것이었다
+피아노가 주된 곡이었고 중간에 현이 들어왔다
+감상문을 쓰라고 하면 대개 비슷한 말이 나온다
+슬프다 맑다 따뜻하다
+그 말을 쓰지 말라고 하면 그때부터 어려워진다
+느낌을 느낌이 아닌 말로 옮기는 일은 원래 어렵다
+
+나는 곡을 들으면서 창밖을 봤다
+눈이 아직 내리고 있었다
+음악과 눈은 잘 어울린다
+둘 다 소리가 작고 둘 다 멈추지 않는다
+
+감상 시간에 선생님이 물었다
+이 곡을 들으면 무엇이 떠오르나
+대부분 장면을 말한다
+아무도 몸의 감각을 말하지 않는다
+추워진다 손끝이 시리다 같은 말
+그게 정답인지는 모르겠지만 그게 정직한 감상이다
+
+음악 시간에 배운 것은 음악을 들을 수 있는 기술이 아니라
+귀를 기우리는 일이었다
+같은 곡을 듣고도 아침에 들을 때와 저녁에 들을 때의 들림이 다르다
+그래서 같은 곡이 두 번 새로워진다
+
+3교시 독서와 작문
+오늘은 기사문을 쓰는 시간이었다
+누가 언제 어디서 무엇을 어떻게 왜
+그 여섯 가지를 먼저 정하고
+표제와 부제와 전문을 쓰고
+본문을 쓰고
+마지막에 해설을 붙인다
+
+여섯 가지 중에 제일 어려운 것은 왜다
+누가는 쉽고 언제는 쉽고 어디서도 쉽다
+무엇을과 어떻게는 조금 어렵고
+왜는 대개 모른다
+기사를 쓰면 세상에 왜가 이렇게 많은지 알게 된다
+
+[사진] 독서와 작문 기사문 작성하기 — 그날 받은 양식
+
+기사를 쓰는 일은 사실을 순서대로 놓는 일이다
+그런데 사실만 놓으면 글이 안 된다
+읽히게 하려면 무엇을 앞에 놓을지 정해야 한다
+그것이 편집이고 그것이 작문이다
+진실을 쓰는 일과 읽히게 쓰는 일 사이에서 늘 고민한다
+
+나는 무엇에 대해 쓸지 한참을 정하지 못했다
+오늘 있었던 일을 쓰면 좋겠다고 생각했지만
+오늘은 아직 오전이었다
+그래서 어제 일을 썼다
+어제는 남의 건물을 쟀다
+그걸 기사로 쓰면 이렇게 된다
+한 고등학생이 병원 1층을 재서 3D로 다시 지었다
+사실이고 이상하고 조금 웃긴 제목이다
+
+글을 쓰다 보면 내가 무엇을 중요하게 생각하는지 알게 된다
+중요한 것을 앞에 쓰기 때문이다
+오늘 내가 앞에 쓴 것은 숫자였다
+20.6미터와 15미터
+그 숫자를 앞에 놓은 이유는
+그 숫자가 제일 확실하기 때문이다
+
+확실한 것부터 쓰고 나서
+확실하지 않은 것을 뒤에 쓴다
+추측은 뒤에 놓는다
+이 순서를 지키면 문장이 거짓말을 덜 한다
+
+기사문을 쓰고 나서 선생님이 한 가지만 고치라고 했다
+제목을 더 짧게
+제목이 길면 읽히지 않는다
+짧게 쓰는 것이 어려운 이유는
+짧게 쓰려면 무엇을 버려야 할지 정해야 하기 때문이다
+버리지 못하는 사람은 길게 쓴다
+
+수행평가 피드백도 이 시간에 나왔다
+잘 쓴 것과 고칠 것이 하나씩 있었다
+피드백은 늘 짧다
+짧은데 오래 남는다
+긴 칭찬보다 짧은 지적이 오래 남는 것은
+고칠 것이 있기 때문이다
+
+눈이 많이 오면 학교 일정이 바뀌는 경우도 있다는 이야기가 잠깐 나왔다
+아침에 눈이 왔으니 그 이야기가 나온 것이다
+다행히 오늘은 바뀌지 않았다
+세상의 일은 대개 바뀌지 않아서 고맙다
+
+점심시간에는 눈을 봤다
+창가에 서서 보면 눈이 점처럼 보인다
+손을 내밀면 손바닥에 닿아서 바로 녹는다
+녹는 것을 잡으려고 하면 잡히지 않는다
+그래서 눈은 잡는 것이 아니라 보는 것이다
+
+점심시간에 본 것이 하나 더 있다
+운동장에 내린 눈이 한 시간 만에 녹아 없어졌다는 것이다
+아침에 하예였다가 점심에는 초록이비쳤다
+바뀌는 것이 이렇게 빨라도 되는지 모를 날이었다
+
+점심을 먹을 때 입김이 나왔다
+급식실 안은 따뜻한데 밖에서 들어오는 사람 때에 문이 열리면 찬 바람이 들어온다
+그 바람을 등지고 앉은 사람이 기분이 좋다
+자리는 기분을 정한다
+
+점심을 마치고 나와서 창가에 잠깐 섰다
+눈을 보는 시간은 짧다
+삼 분이면 충분하고 삼 분을 넘기면 추워진다
+짧은 것이 오래 남는 이유는 짧기 때문이다
+
+4교시 영어Ⅱ
+오늘은 지문이 짧았다
+짧은 지문에 어려운 단어가 많았다
+문장이 길면 구조를 보면 되는데
+짧으면 단어를 모르면 끝이다
+그래서 단어를 외우라는 말을 또 들었다
+외우는 것보다 쓰는 것이 낫다고 생각했다
+쓰면 외워지고 외우면 잊힌다
+
+영어 시간에 지문을 읽다가 문득 생각한 것은
+오늘 읽은 지문이 어제 읽은 지문과 이어지는가였다
+이어지면 공부고 이어지지 않으면 숙제다
+쓰는 쪽을 좋아한다
+
+4교시 영어 시간에 단어를 세어 봤다
+한 지문에 모르는 단어가 서너 개 있었다
+모르는 단어가 있어도 문장은 읽힌다
+문장은 단어의 합이 아니기 때문이다
+그런데 시험은 단어를 묻는다
+읽는 능력과 시험 보는 능력이 다른 자리가 여기다
+
+오후에는 창의적 체험활동이 있었다
+두 시간이 붙어 있어서 조금 길다
+이 시간에 하는 일은 학급의 일을 정리하는 것이다
+무엇을 준비하고 누가 무엇을 맡을지
+이런 일은 재미없지만 하지 않으면 나중에 두 배로 온다
+
+오늘 창체에서 한 일은 표를 채우는 것이었다
+이름과 날짜와 할 일
+표는 재미없는데 표를 채우면 다음 주가 가벼워진다
+미리 하는 일의 보상은 미래에만 있다
+그래서 대개 미룬다
+
+7교시는 자기주도학습이었다
+원래 3교시였던 국어가 이 시간에 왔다
+그래서 하루에 국어를 두 번 했다
+같은 과목을 두 번 하면 처음 것이 이해되고 두 번째 것이 정리된다
+두 번이 한 번보다 나은 경우가 있다
+
+국어를 두 번 한 날은 처음으로 문장을 봤고
+두 번째로 문장을 썼다
+보는 것과 쓰는 것은 다른 공부다
+보기만 하면 이해한 것 같고
+쓰고 나면 이해하지 못한 것이 보인다
+
+학교가 끝나고 교문을 나섰다
+눈이 그친 것 같았는데 다시 오고 있었다
+오늘 하루가 눈으로 시작했으니 눈으로 끝나도 좋겠다고 생각했다
+그 생각이 맞았다
+밤에도 눈이 왔다
+
+집에 돌아와서 상자부터 열었다
+낮 열한 시쯤 배송이 출발했다는 문자가 왔었다
+학교에 있어서 받지는 못했고
+집에 오니 문 앞에 상자가 두 개 있었다
+하나는 크고 하나는 작았다
+테무에서 시킨 것들이었다
+
+[사진] 상자를 여는 일 — 뽁뽁이를 걷으면 물건이 나온다
+
+큰 상자를 열었다
+뽁뽁이가 절반을 차지하고 있었다
+물건보다 포장이 큰 것은 늘 그렇다
+뽁뽁이를 걷으면 작은 물건이 나온다
+케이블 몇 개와 어댑터
+
+작은 상자는 더 작은 것이 들었다
+손바닥에 올려놓고 봤다
+주문한 것을 기억하지 못해서 그런지
+막상 받으니 반갑기보다 어색했다
+사는 일의 절반은 기다림이고 나머지 절반은 기억이다
+나는 후자를 자주 잃는다
+
+상자 두 개를 앞에 놓고 하나씩 열었다
+칼을 대면 테이프가 조금 저항하다가 끊어진다
+그 소리가 좋아서 상자를 여는 일을 좋아한다
+들어 있는 것보다 여는 순간이 더 좋다
+
+상자 안에서 이상한 것이 나왔다
+주문하지 않은 것 같은 작은 부품이었다
+아마 같이 온 것이나 내가 잊은 것일 것이다
+그것을 어느 서랍에 넣을지 다섯 분을 고민했다
+물건보다 자리가 비싼 시대다
+
+저녁을 먹고 나서 상자를 다시 보았다
+상자 두 개를 다 열고 나면 빈 상자가 남는다
+빈 상자를 보면 이상하게 아쉽다
+기다린 것이 끝났기 때문이다
+그래서 다음에 또 산다
+
+포장을 다 뜯고 나면 쓰레기가 남는다
+뽁뽁이와 비닐과 종이
+버리는 일까지가 사는 일이다
+상자를 접어서 분리수거 자리에 높았다
+눈 오는 날의 분리수거는 손이 시리다
+
+뽁뽁이는 터뜨리면 소리가 난다
+그 소리가 좋아서 몇 개는 터뜨렸다
+포장을 어는 데도 즐거움이 있다
+그것이 포장의 목적은 아닐 텐데
+
+저녁을 먹었다
+금요일 저녁은 집에서 먹는다
+평일 내내 기숙사에서 먹고 금요일 저녁에 집에 오면
+집 밥의 온도가 다르다
+같은 국인데 조금 더 뜨겁다
+
+눈이 오는 날에는 국물이 두 배로 맛있다
+창밖이 차가우면 안이 따뜻한 것이 더 따뜻하게 느껴진다
+상대적인 것이 절대적인 것을 이기는 순간이다
+
+식구들이 다 모여 있었다
+하영이가 창밖을 보며 눈을 세고 있었다
+세다가 틀리면 처음부터 다시 셌다
+눈을 세는 일은 어른도 못 한다
+그런데 아이는 포기하지 않는다
+
+일곱 시 반쯤 교회에 갔다
+정읍은혜교회 금요예배
+금요일 저녁에 교회에 가는 것은 이 주에 한 번 있는 일이다
+주일에 한 번 더 가니까 일주일에 두 번이 된다
+
+[사진] 금요예배 — 눈 오는 저녁의 예배당
+
+예배당은 조금 추웠다
+난방을 켜도 큰 방은 금방 따뜻해지지 않는다
+앉아 있으면 발끝부터 시리다
+그래도 앉아 있는 동안 몸이 적응한다
+
+내 옆자리에 앉은 사람이 졸고 있었다
+졸음은 죄가 아니다
+하루를 산 사람이 앉으면 눈이 감긴다
+그래서 일어나 앉다가 다시 잠긴다
+나는 그걸 보면서 나도 조금 졸았다
+
+오늘의 말씀은 눈과 닮아 있었다
+눈이 내려서 모든 것이 하얗게 덮이는 것
+덮이면 무엇이 있었는지 보이지 않는다
+좋은 것도 나쁜 것도 같이 덮인다
+그래서 눈은 공평하다
+
+덮인 것이 녹으면 다시 보인다
+녹는 것이 두렵기도 하고 반갑기도 하다
+오늘은 두렵지 않았다
+내 것이 덮여 있지 않기 때문이다
+
+가족이 옆에 앉아 있었다
+하루에 한 번은 가족과 나란히 앉아야 한다고 생각한다
+같은 공간에 있는 것과 나란히 앉는 것은 다르다
+
+기도를 하는 시간이 있었다
+기도는 말을 하는 일인데
+오늘은 무슨 말을 해야 할지 몰랐다
+그래서 오늘 있었던 일을 순서대로 생각했다
+새벽 다섯 시에 눈이 왔고
+상자 두 개를 열었고
+기사문을 썼다
+그것을 기도라고 부를 수 있다면 그것이 기도다
+
+말이 없어도 되는 자리가 필요하다
+하루 종일 말을 해서 말이 지치는 날이 온다
+그런 날에는 조용한 방에 앉는 것이 제일 낫다
+예배당이 그런 곳이다
+
+예배가 끝나고 밖으로 나오면 추위가 먼저 온다
+방 안에서 한 시간 동안 따뜻해진 몸이
+밖으로 나오면 삼 분 만에 다시 추워진다
+따뜻함은 빨리 사라지고 추위는 오래 간다
+그래서 사람들이 따뜻한 것을 좋아한다
+
+예배에서 돌아오는 길에 하는 생각은 늘 같다
+오늘 하루에 고칠 것이 무엇이었나
+대개 하나는 있다
+하나를 고치면 하루가 조금 나아진다
+나아진 하루가 모이면 사람이 된다
+
+집에 돌아와 시계를 보니 밤 열 시가 넘었다
+눈은 계속 오고 있었다
+기온이 2도쯤이라 눈이 쌓이지는 않고 녹고 있었다
+쌓이는 눈과 녹는 눈은 다르다
+쌓이는 눈은 조용하고 녹는 눈은 축축하다
+
+눈을 밟으면 소리가 난다
+쌓인 눈은 뽁뽁 소리가 나고
+녹는 눈은 젖은 소리가 난다
+같은 눈인데 밟으면 다른 소리다
+
+열한 시가 가까워졌다
+전화가 왔다
+한나가 도서관에 있다고 했다
+공부를 하다가 시간이 늦어졌다는 것이었다
+
+늦은 시간에 부름을 받으면 대개 짜증이 난다
+그런데 오늘은 짜증이 나지 않았다
+눈이 와서 그런지 하루가 짧아서 그런지
+나가서 사람을 데리고 오는 일이 심심하지 않았다
+
+밤 열한 시 삼십구 분
+시립도서관에서 한나를 데리고 나왔다
+도서관 문 앞에 서 있는데 눈이 얼굴에 닿았다
+차가운 것이 오히려 하루를 깨웠다
+
+[사진] 밤 열한 시 삼십구 분, 시립도서관 앞
+
+도서관 앞은 조용했다
+이 시간에 불이 켜져 있는 건물은 도서관뿐이었다
+나머지는 다 꺼져 있었다
+불이 켜진 창을 보면 누군가 아직 하고 있다는 걸 안다
+그것이 위로가 되는 이유는
+내가 아직 하고 있기 때문이다
+
+도서관이라는 곳은 시간을 빌리는 곳이다
+책을 빌리는 것이 아니라 앉아 있을 시간을 빌린다
+집에서는 앉아 있을 수가 없으니까
+밖에 나와 앉을 자리를 만드는 것이다
+좋은 자리는 사람을 바꾸는 것이 아니라
+좋은 자리는 사람을 바꾸는 것이 아니라
+사람이 바꿀 수 있게 해 준다
+
+한나가 책을 빌렸다
+책을 빌리는 사람을 보면 그 사람이 무엇을 좋아하는지 알 수 있다
+빌린 책은 나에게 읽어 보라고 하는 것과 비슷하다
+
+걸어서 돌아왔다
+눈이 오는 밤에 걷는 것은 조금 특별하다
+발자국이 남고 그 발자국이 곧 지워진다
+남기려고 애쓰지 않아도 잠깐은 남는다
+그게 오늘 하루와 비슷하다
+
+눈길을 걸으면 시선이 발끝으로 간다
+미끄럽기 때문이다
+고개를 들면 하늘이 보이고 고개를 숙이면 길이 보인다
+오늘 밤 나는 고개를 반 정도만 들었다
+하늘도 길도 다 보이지는 않았다
+
+가는 길에 한나가 학교 이야기를 했다
+나는 오늘 들은 것 중에 재미있는 것을 하나 골라 말했다
+기사문을 쓰면서 사실만 놓으면 글이 안 된다는 이야기
+그걸 들은 한나가 웃었다
+밤 열한 시의 대화는 낮의 대화보다 짧고 진하다
+
+한나는 책을 빌렸다
+빌린 책을 보니 나도 읽어 보고 싶었다
+도서관에서 나오면서 무슨 책이냐고 물었다
+제목을 들었는데 기억나지 않는다
+기억나지 않는 제목이 오히려 궁금했다
+
+집에 도착해서 시계를 봤다
+열한 시 오십 분이 조금 넘었다
+하루가 끝나기까지 십 분이 안 남아 있었다
+
+그 십 분에 오늘을 적었다
+눈이 온 것
+상자를 연 것
+기사문을 쓴 것
+예배를 드린 것
+도서관에 간 것
+다섯 줄이면 오늘의 뼈대가 된다
+
+쓰고 나서 창밖을 마지막으로 봤다
+눈이 그쳤다
+내일 아침에는 녹아 있을 것이다
+녹은 자리에 물이 남고 그 물이 얼면 길이 미끄럽다
+그것까지 걱정하는 것이 어른의 일이다
+
+십 분 남짓에 오늘을 적고 나서
+이 글을 조금 더 쓰기로 했다
+적는 것과 쓰는 것은 다르다
+적는 것은 사실이고 쓰는 것은 그 사실과 나의 거리다
+오늘의 거리는 가까웠고 그래서 글이 짧아졌다
+
+이 글을 다 쓰고 나면 내일이 온다
+내일은 눈이 녹어 있을 것이다
+녹은 길은 미끄럽고 미끄러운 길은 천천히 걷는다
+오늘 하루가 그랬다
+
+오늘 하루를 한 줄로 줄이면 이렇다
+눈으로 시작해서 눈으로 끝났다
+그 사이에 상자와 기사문과 예배와 도서관이 있었다
+
+수능일 다음 날의 뉴스도 몇 개 읽었다
+증시가 크게 빠지고
+철도노조가 준법투장을 한다는 소식이 있었다
+내일 기차를 타는 사람들에게는 그게 큰 뉴스다
+나에게는 아직 남의 뉴스다
+
+눈이 오는 날은 하루가 짧다
+해가 짧아서가 아니라 밖에 나갈 일이 줄어서다
+줄어든 일만큼 안에 있는 시간이 길어지고
+안에 있으면 시계를 덜 본다
+그래서 짧게 느껴지고 실제로는 길다
+
+오늘 안에 있으면서 한 일은 별로 없다
+신발을 말리고
+젖은 양말을 갈아 신고
+상자를 열고
+글을 썼다
+별로 없는 것이 오히려 좋다
+
+학교에서는 늘 무언가를 해야 한다
+쉬는 시간에도 다음 시간을 준비하고
+점심시간에도 어딘가로 가야 한다
+집에 오면 아무것도 안 해도 되는 시간이 생긴다
+그 시간이 금요일의 값이다
+
+오늘 본 눈은 첫눈은 아니었을 것이다
+11월 중순에 눈이 오는 것은 이 지역에서 드문 일이 아니다
+그런데 올해 처음 눈을 본 날 같았다
+세는 사람이 없으면 첫눈은 늘 오늘 온다
+
+내일 아침에 눈이 남아 있으면 좋겠다고 생각했다
+남아 있으면 아침에 또 볼 수 있으니까
+남아 있지 않으면 오늘 본 것으로 끝난다
+그래서 오늘 많이 봐 두었다
+
+눈을 보고 있으면 시간이 멈춘 것 같다
+실제로는 계속 흐르고 있다
+멈춘 것처럼 보이는 것은 같은 것이 반복되기 때문이다
+같은 것이 반복되는 동안에는 시간이 잘 안 보인다
+그래서 눈을 오래 보면 하루가 길어진다
+
+이 주를 돌아보면 병원이 많았다
+월요일에 다치고
+화요일에 소독하고
+목요일에 진료받고
+금요일은 가지 않았다
+한 주에 세 번 간 셈이다
+
+처음 갔을 때는 무서웠고
+두 번째에는 익숙했고
+세 번째에는 반가웠다
+같은 곳에 세 번 가면 그곳이 조금 내 것이 된다
+그게 좋은 것인지 나쁜 것인지 모르겠다
+
+이 주에 만든 것도 세어 보자
+노트 열 개를 화면으로 만들고
+세 계정의 기록을 표로 만들고
+남의 건물 일 층을 다시 지었다
+숫자로 세면 셋인데 내용으로 세면 셋이 아니다
+
+이 주에 배운 것도 세어 보자
+시간이 느려진다는 것
+입법이 느린 이유
+기록이 자서전보다 정확하다는 것
+벽을 세우려면 기다려야 한다는 것
+그리고 눈은 잡을 수 없다는 것
+
+다섯 개 중에 시험에 나올 것은 아마 둘이다
+나머지 셋은 시험에 안 나오고 대신 오래 남는다
+학교는 앞의 둘을 재고
+인생은 뒤의 셋을 잰다
+그래서 시험을 잘 보는 것과 잘 사는 것이 다르다
+
+다음 주에 실밥을 뺀다
+그러면 이 주가 완전히 끝난다
+이마에 것이 사라지면 이 주의 기억도 조금 흐려질 것이다
+그래서 지금 적는다
+
+적는 이유는 잊기 위해서다
+잊어도 되게 하려고 적는다
+적어 두면 잊어도 다시 꺼낼 수 있다
+그래서 마음 놓고 잊을 수 있다
+기록은 기억의 반대말이 아니라 기억의 보험이다
+
+눈이 그친 밤은 조용하다
+눈이 오는 동안에는 눈 소리가 없어서 조용하고
+그친 뒤에는 물이 떨어지는 소리가 나서 조용하다
+두 조용함이 다르다
+
+오늘 하루를 한 문장으로 쓰면 이렇다
+새벽 다섯 시에 눈을 보고
+낮에 기사를 쓰고
+밤에 사람을 데리러 갔다
+그 사이에 상자 두 개를 열었다
+
+이 문장에는 큰일이 없다
+큰일이 없는 날을 잘 쓰는 것이 어렵다
+큰일이 있는 날은 쓸 것이 정해져 있다
+큰일이 없는 날은 무엇을 쓸지 내가 정해야 한다
+그래서 이런 날의 글이 더 오래 걸린다
+
+지금 이 글을 쓰는 시간은 열한 시 오십 분을 넘겼다
+하루가 십 분도 안 남았다
+남은 시간에 무엇을 할 수 있을까 생각했다
+긴 문장 하나를 쓸 수 있다
+짧은 문장 셋을 쓸 수 있다
+나는 짧은 것을 골랐다
+
+그리고 창밖을 한 번 더 봤다
+눈이 그친 하늘은 별이 보이지 않았다
+구름이 남아 있었기 때문이다
+눈이 그쳤다고 맑아진 것은 아니다
+그친 것과 맑아진 것은 다르다
+사람도 그렇다
+울음을 그쳤다고 마음이 맑아진 것은 아니다
+
+그리고 불을 껐다
+어제는 일 층을 재다가 불을 껐고
+오늘은 눈을 보다가 불을 껐다
+이틀 연속 다른 일을 하고 같은 시각에 잤다
+그게 규칙이 되면 좋겠다고 생각했다
+내일은 토요일이다
+토요일에는 토요일의 일이 있다
+
+글을 마치기 전에 오늘의 온도를 적어 둔다
+최저 0도 최고 5도
+새벽 다섯 시에 눈이 왔고 저녁에도 눈이 왔다
+기온이 2도쯤일 때 눈이 왔다
+눈이 오는 온도가 따로 있다는 것을 오늘 알았다
+0도가 아니라 2도에서 왔다
+세상은 늘 정해진 숫자대로 움직이지 않는다
+
+그리고 오늘의 눈을 세어 두었다
+세다가 그만두었다
+눈은 세는 것이 아니라 맞는 것이라는 말을 어디서 들었다
+맞으면서 하루가 지나갔다
+
+이 주에 다섯 번 학교에 갔고 세 번 병원에 갔다
+병원이 학교보다 적은 주였다
+그런 주도 있다는 것을 기억해 두려고 한다
+
+그리고 내일은 토요일이다
+토요일에는 늦게 일어나도 되는 권리가 있다
+권리는 쓰지 않으면 사라진다
+
+그리고 오늘은 그걸로 끝이다
+끝을 정하는 것도 하루의 일이다
+
+2026.11.20
+태인과 정읍
+눈이 오는 날의 여섯 시와 열한 시 삼십구 분
+
+</script>
+</body></html>
