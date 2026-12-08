@@ -915,7 +915,7 @@
     else if (tab === "read") body = readHTML();
     else body = photoHTML();
     return '<div class="wrap">' +
-      '<div class="dhead"><h1>3일차 카드</h1><div class="dmeta"><span class="tag acc">생명과학 15 · 미적분 27</span><span class="tag">손필기 26장 → 53카드</span></div></div>' +
+      '<div class="dhead"><h1>3일차 카드</h1><div class="dmeta"><span class="tag acc">생명과학 15 · 미적분 27</span><span class="tag">손필기 26장 → ' + (HW.items || []).length + '카드</span></div></div>' +
       '<div class="chips" style="padding-bottom:4px">' + schips + "</div>" +
       '<div class="ctabs">' + chips + "</div>" +
       (tab === "hand" || tab === "hw" ? '<div class="chidebar"><span class="small muted">' + (tab === "hw" ? "추출 카드" : "정리 카드") + '만 봅니다 — 원본 촬영 사진은 이 공개 페이지에 없습니다.</span><span class="grow"></span>' +
