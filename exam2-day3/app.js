@@ -155,7 +155,7 @@
     var slots = examSlots();
     return '' +
       '<section class="hero-band">' +
-        '' + HERO_SVG_HTML + '' +
+        '' + HERO_SVG_HTML() + '' +
         '<div class="wrap hero-in">' +
           '<div class="eyebrow">2026 2학기 2차고사 · 3일차 · 마지막 날</div>' +
           '<div class="hero-line">' +
@@ -1249,7 +1249,7 @@
   else if (location.hash === "#scope") go("scope");
 
   /* ---------------- 3일차 그림(SVG) ---------------- */
-  var HERO_SVG_HTML = '<svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+  function HERO_SVG_HTML() { return '<svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
     '<rect width="1200" height="320" fill="#0E7C86" fill-opacity=".10"/>' +
     '<path d="M0 300 C 180 300 240 120 420 120 S 660 300 840 300 S 1080 80 1200 80" fill="none" stroke="#0E7C86" stroke-opacity=".55" stroke-width="2"/>' +
     '<path d="M0 300 C 180 300 240 120 420 120 S 660 300 840 300 S 1080 80 1200 80 L1200 320 L0 320 Z" fill="#0E7C86" fill-opacity=".10"/>' +
@@ -1257,7 +1257,7 @@
     '<path d="M900 40 C 940 90 860 140 900 190 C 940 240 860 280 900 310"/>' +
     '<path d="M960 40 C 920 90 1000 140 960 190 C 920 240 1000 280 960 310"/>' +
     '<path d="M930 65 L960 65 M930 95 L960 95 M930 125 L960 125 M930 155 L960 155 M930 185 L960 185 M930 215 L960 215 M930 245 L960 245 M930 275 L960 275"/>' +
-    '</g></svg>';
+    '</g></svg>'; }
 
   function hwfig(kind) {
     var W = 'viewBox="0 0 340 140" xmlns="http://www.w3.org/2000/svg" class="hwsvg" aria-hidden="true"';
