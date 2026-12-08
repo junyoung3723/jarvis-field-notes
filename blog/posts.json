@@ -40,45 +40,6 @@
     "videos": 1
   },
   {
-    "dir": "2026-11-20-daily-jeonju",
-    "date": "2026-11-24",
-    "title": "이마에 남은 한 주",
-    "subtitle": "11월 16일부터 24일, 전주로 네 번",
-    "cover": "img/04-week-timeline.png",
-    "excerpt": "11월 셋째 주는 원래 시험이 없는 주였다. 수능이 끼어 있어서 학교도 하루 비었다. 그런 주에 나는 전주를 네 번 갔다. 처음 간 이유는 좋은 이유가 아니었다.",
-    "tags": [
-      "일상",
-      "전주",
-      "병원",
-      "2026-11"
-    ],
-    "num": "05",
-    "reading": "약 10분",
-    "chars_nospace": 7639,
-    "chars_total": 11218,
-    "images": 8,
-    "videos": 0
-  },
-  {
-    "dir": "2026-11-26-night-run",
-    "date": "2026-11-26",
-    "title": "슬리퍼로 열두 바퀴",
-    "subtitle": "11월 26일 밤, 태인 트랙 3km",
-    "cover": "img/01-run-card.png",
-    "excerpt": "한 바퀴가 몇 미터인지 아직 확실하지 않다. 그런데 그날 밤 나는 열두 바퀴를 세면서 뛰었다. 슬리퍼를 신고, 10도의 바람 속에서.",
-    "tags": [
-      "달리기",
-      "태인",
-      "2026-11"
-    ],
-    "num": "04",
-    "reading": "약 10분",
-    "chars_nospace": 7660,
-    "chars_total": 11062,
-    "images": 2,
-    "videos": 0
-  },
-  {
     "dir": "2026-11-27-housing-fair",
     "date": "2026-11-27",
     "title": "15분을 보려고 하루를 썼다",
@@ -99,6 +60,45 @@
     "videos": 1
   },
   {
+    "dir": "2026-11-26-night-run",
+    "date": "2026-11-26",
+    "title": "슬리퍼로 열두 바퀴",
+    "subtitle": "11월 26일 밤, 태인 트랙 3km",
+    "cover": "img/01-run-card.png",
+    "excerpt": "한 바퀴가 몇 미터인지 아직 확실하지 않다. 그런데 그날 밤 나는 열두 바퀴를 세면서 뛰었다. 슬리퍼를 신고, 10도의 바람 속에서.",
+    "tags": [
+      "달리기",
+      "태인",
+      "2026-11"
+    ],
+    "num": "04",
+    "reading": "약 10분",
+    "chars_nospace": 7659,
+    "chars_total": 11060,
+    "images": 2,
+    "videos": 0
+  },
+  {
+    "dir": "2026-11-20-daily-jeonju",
+    "date": "2026-11-24",
+    "title": "이마에 남은 한 주",
+    "subtitle": "11월 16일부터 24일, 전주로 네 번",
+    "cover": "img/04-week-timeline.png",
+    "excerpt": "11월 셋째 주는 원래 시험이 없는 주였다. 수능이 끼어 있어서 학교도 하루 비었다. 그런 주에 나는 전주를 네 번 갔다. 처음 간 이유는 좋은 이유가 아니었다.",
+    "tags": [
+      "일상",
+      "전주",
+      "병원",
+      "2026-11"
+    ],
+    "num": "05",
+    "reading": "약 10분",
+    "chars_nospace": 7639,
+    "chars_total": 11218,
+    "images": 8,
+    "videos": 0
+  },
+  {
     "dir": "2026-12-07-exam2-ai",
     "date": "2026-12-08",
     "title": "백서른 번째 버전",
@@ -113,8 +113,8 @@
     ],
     "num": "06",
     "reading": "약 10분",
-    "chars_nospace": 7682,
-    "chars_total": 11523,
+    "chars_nospace": 7678,
+    "chars_total": 11518,
     "images": 8,
     "videos": 3
   }
