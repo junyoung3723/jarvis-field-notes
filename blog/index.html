@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기록 · field notes</title>
+<meta name="description" content="태인과 정읍에서 남긴 기록. 달리기, 병원, 시험, 그리고 앱을 만든 밤들.">
+<style>
+:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e6e4df;--bg:#fbfaf7;--accent:#2f6f63}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.95;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px 120px}
+.topbar{max-width:720px;margin:0 auto;padding:26px 22px 0;font-size:13px;color:var(--sub);letter-spacing:.06em;display:flex;justify-content:space-between}
+.hero{padding:70px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
+.hero .k{font-size:12px;letter-spacing:.28em;color:var(--sub)}
+.hero h1{font-size:32px;letter-spacing:-.02em;margin-top:18px}
+.hero p{margin-top:16px;font-size:14px;color:var(--sub);line-height:1.95}
+.list{margin-top:6px}
+.card{display:block;padding:34px 0;border-top:1px solid var(--line)}
+.card:first-child{border-top:0}
+.card .n{font-size:12px;letter-spacing:.2em;color:var(--sub)}
+.card h2{font-size:23px;font-weight:700;margin-top:12px;letter-spacing:-.02em}
+.card .s{font-size:14px;color:var(--sub);margin-top:8px}
+.card .e{font-size:14.5px;color:#3a3a3c;margin-top:14px;line-height:1.95}
+.card .t{margin-top:14px;font-size:12px;color:var(--sub);letter-spacing:.05em}
+.foot{margin-top:60px;padding-top:30px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);text-align:center;line-height:1.9}
+@media(max-width:560px){.hero h1{font-size:25px}.card h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../">jarvis-field-notes</a><span>기록</span></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="k">FIELD NOTES</div>
+    <h1>기록</h1>
+    <p>태인과 정읍에서 남긴 것들<br>달리기, 병원, 시험, 그리고 앱을 만든 밤</p>
+  </div>
+  <div class="list" id="list"><noscript>
+    <a class="card" href="2026-12-07-exam2-ai/"><div class="n">06</div><h2>백서른 번째 버전</h2></a>
+    <a class="card" href="2026-11-20-daily-jeonju/"><div class="n">05</div><h2>이마에 남은 한 주</h2></a>
+    <a class="card" href="2026-11-26-night-run/"><div class="n">04</div><h2>슬리퍼로 열두 바퀴</h2></a>
+  </noscript></div>
+  <div class="foot">모든 글은 그날의 기록에서 옮겨 적었습니다<br>사진과 영상은 확인된 것만, 원본 스캔과 개인정보는 올리지 않았습니다</div>
+</div>
+<script>
+fetch('posts.json', {cache:'no-store'}).then(r => r.json()).then(posts => {
+  posts.sort((a, b) => (b.date + b.num).localeCompare(a.date + a.num));
+  const el = document.getElementById('list');
+  el.innerHTML = posts.map(p => `
+    <a class="card" href="${p.dir}/">
+      <div class="n">${p.num} · ${p.date}</div>
+      <h2>${p.title}</h2>
+      <div class="s">${p.subtitle}</div>
+      <div class="e">${p.excerpt}</div>
+      <div class="t">${(p.tags || []).join(' · ')} · ${p.reading}</div>
+    </a>`).join('');
+}).catch(() => {});
+</script>
+</body>
+</html>

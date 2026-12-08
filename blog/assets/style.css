@@ -1,0 +1,45 @@
+:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e6e4df;--bg:#fbfaf7;--accent:#2f6f63}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.95;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px 120px}
+.topbar{max-width:720px;margin:0 auto;padding:26px 22px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub);letter-spacing:.06em}
+.topbar a{text-decoration:none}
+header.post{padding:64px 0 26px;text-align:center;border-bottom:1px solid var(--line)}
+.post-kicker{font-size:12px;letter-spacing:.28em;color:var(--sub);text-transform:uppercase}
+.post-title{font-size:34px;line-height:1.42;font-weight:700;margin-top:20px;letter-spacing:-.02em}
+.post-sub{margin-top:14px;font-size:15px;color:var(--sub)}
+.post-meta{margin-top:22px;font-size:13px;color:var(--sub);letter-spacing:.04em}
+article{padding-top:14px}
+article p{margin:0;text-align:center}
+.p{white-space:pre-line;text-align:center;margin:0 0 1.55em}
+.p + .p{margin-top:0}
+hr.sep{border:0;width:34px;height:1px;background:#c9c5bb;margin:46px auto 46px}
+h2.sec{font-size:19px;font-weight:600;text-align:center;margin:44px 0 26px;letter-spacing:-.01em}
+h2.sec:before{content:"";display:block;width:18px;height:1px;background:#c9c5bb;margin:0 auto 20px}
+figure{margin:44px 0}
+figure img{width:100%;height:auto;display:block;border-radius:2px}
+figcaption{margin-top:12px;font-size:12.5px;color:var(--sub);text-align:center;line-height:1.7}
+figure video{width:100%;display:block;background:#000;border-radius:2px}
+.vd{margin-top:8px;text-align:center;font-size:12px;color:var(--sub)}
+.vd a{text-decoration:underline;text-underline-offset:3px}
+blockquote{margin:44px auto;max-width:520px;text-align:center;color:#3a3a3c;font-size:17px;line-height:2}
+blockquote p{margin:0}
+.end{padding:60px 0 0;text-align:center;border-top:1px solid var(--line);margin-top:60px;font-size:13px;color:var(--sub)}
+.nav{max-width:720px;margin:40px auto 0;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-size:13.5px}
+.nav a{text-decoration:none;color:var(--sub)}
+.nav a b{display:block;color:var(--ink);font-weight:600;margin-top:4px}
+/* index */
+.hero{padding:74px 0 46px;text-align:center}
+.hero h1{font-size:30px;letter-spacing:-.02em}
+.hero p{margin-top:16px;font-size:14px;color:var(--sub);line-height:1.9}
+.list{margin-top:10px}
+.card{display:block;text-decoration:none;padding:34px 0;border-top:1px solid var(--line)}
+.card:last-child{border-bottom:1px solid var(--line)}
+.card .n{font-size:12px;letter-spacing:.2em;color:var(--sub)}
+.card h2{font-size:23px;font-weight:700;margin-top:12px;letter-spacing:-.02em}
+.card .s{font-size:14px;color:var(--sub);margin-top:8px}
+.card .e{font-size:14.5px;color:#3a3a3c;margin-top:14px;line-height:1.95}
+.card .t{margin-top:14px;font-size:12px;color:var(--sub);letter-spacing:.05em}
+@media(max-width:560px){.post-title{font-size:27px}.hero h1{font-size:24px}header.post{padding:44px 0 22px}}
