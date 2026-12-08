@@ -1,14 +1,19 @@
 {
-  "title": "2026.10.9 - 킨텍스에서 나는 뒤에서 봤다",
-  "subtitle": "2026 G2A in KINTEX · 일산 킨텍스 제1전시장",
+  "dir": "2026-10-09-g2a-kintex",
   "date": "2026-10-09",
-  "chars": 10633,
-  "minutes": 11,
-  "photos": 14,
-  "videos": 3,
-  "num": "01",
-  "chars_nospace": 7105,
-  "nospace": 7105,
-  "place": "일산 킨텍스",
-  "chars_total": 10633
+  "title": "킨텍스에서 나는 뒤에서 봤다",
+  "subtitle": "2026 G2A in KINTEX · 일산 킨텍스 제1전시장",
+  "cover": "media/01-hall-stage.jpg",
+  "excerpt": "10월 9일은 한글날이었다. 학교가 쉬는 날이라 하루가 길었고, 나는 그 긴 하루의 끝에 일산에 있었다. 사람 많은 곳은 그다지 좋아하지 않는다. 나는 폰을 3번 꺼냈고, 그것이 그날 내가 남긴 전부다.",
+  "tags": [
+    "킨텍스",
+    "G2A",
+    "예배",
+    "2026-10"
+  ],
+  "reading": "약 11분",
+  "chars_nospace": 6774,
+  "chars_total": 8871,
+  "images": 14,
+  "videos": 3
 }

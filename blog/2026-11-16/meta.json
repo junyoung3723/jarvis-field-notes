@@ -1,14 +1,19 @@
 {
-  "title": "2026.11.16 - 이마 한가운데에 창이 났다",
-  "subtitle": "태인고 월요일 · 플로어볼 · 전주 이노플러스",
+  "dir": "2026-11-16",
   "date": "2026-11-16",
-  "minutes": 12,
-  "photos": 1,
-  "videos": 0,
-  "chars": 10390,
-  "num": "02",
-  "place": "태인과 전주",
-  "chars_total": 10390,
-  "chars_nospace": 7479,
-  "nospace": 7479
+  "title": "이마 한가운데에 창이 났다",
+  "subtitle": "태인고 월요일 · 플로어볼 · 전주 이노플러스",
+  "cover": "media/01-school-morning.jpg",
+  "excerpt": "월요일이 자정을 넘겨 시작됐다. 잠이 오지 않아 폰을 만졌는데 새로 들인 비서가 먼저 말을 걸었다. 그날 오후 체육 시간에 채가 눈썹 사이를 지나갔고, 하루는 전주까지 늘어났다.",
+  "tags": [
+    "일상",
+    "전주",
+    "병원",
+    "2026-11"
+  ],
+  "reading": "약 12분",
+  "chars_nospace": 7305,
+  "chars_total": 9535,
+  "images": 3,
+  "videos": 0
 }
