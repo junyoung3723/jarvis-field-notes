@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>생명과학·미적분Ⅰ · 3일차</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E7C86'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E6%94%BF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand">
+        <span class="eyebrow">12.09 수 · 3일차 · 마지막</span>
+        <span class="ttl">생명과학 · 미적분Ⅰ <span class="muted" id="brandLaw"></span></span>
+      </div>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="btnSearchTop" aria-label="검색" title="검색">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+      <button class="grad-btn" id="btnGrad" type="button" role="switch" aria-checked="true" aria-label="그라데이션 효과" title="그라데이션 켜기 / 끄기">
+        <i aria-hidden="true"></i><span>그라데이션</span>
+      </button>
+      <button class="icon-btn" id="btnTheme" aria-label="테마 전환" title="다크 / 라이트">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar" aria-label="화면 이동"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<div class="lb" id="lightbox" hidden>
+  <div class="bar">
+    <b id="lbTitle">시험범위 정리</b>
+    <span class="lb-num" id="lbNum"></span>
+    <a id="lbSave" download>저장</a>
+    <button id="lbZoom" type="button">확대</button>
+    <button id="lbClose" type="button">닫기</button>
+  </div>
+  <div class="stage" id="lbStage"></div>
+  <div class="lb-foot">
+    <button class="lb-nav" id="lbPrev" type="button" aria-label="이전 그림">←</button>
+    <div class="hint">좌우로 밀어 넘기기 · 두 번 눌러 확대 · 확대 상태에서 스크롤해 이동</div>
+    <button class="lb-nav" id="lbNext" type="button" aria-label="다음 그림">→</button>
+  </div>
+</div>
+
+<script src="imgs-web.js"></script>
+<script src="data.js"></script>
+<script src="cards.js"></script>
+<script src="hw.js"></script>
+<script src="study.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
