@@ -3,7 +3,7 @@
   "date": "2026-12-04",
   "title": "빠진 날을 세는 일",
   "subtitle": "12월 4일 금요일 · 152교시 중 68교시",
-  "cover": "",
+  "cover": "media/01_빈_교실.jpg",
   "excerpt": "152교시 중 68교시가 비어 있었다. 나는 매일 학교에 갔는데 기록은 절반만 남았다.",
   "tags": [
     "기록",
@@ -11,9 +11,9 @@
     "태인",
     "2026-12"
   ],
-  "reading": "약 10분",
-  "chars_nospace": 7007,
-  "chars_total": 9848,
-  "images": 0,
+  "reading": "약 9분",
+  "chars_nospace": 6483,
+  "chars_total": 9315,
+  "images": 3,
   "videos": 0
 }
