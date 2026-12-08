@@ -2,9 +2,9 @@
   "dir": "2026-12-01-first-hand",
   "date": "2026-12-01",
   "title": "처음 손을 잡은 날",
-  "subtitle": "12월 1일 · 영어 말하기와 첫 협동",
-  "cover": "",
-  "excerpt": "새벽 1시에 온 제안을 받았다. 같은 날 영어로 말하고, 물리학과 정치를 골랐다.",
+  "subtitle": "12월 1일 화요일 · 영어 말하기와 첫 협동",
+  "cover": "media/01_저녁_노을.jpg",
+  "excerpt": "새벽에 온 제안을 받아들였다. 같은 날 영어로 말하고, 물리학과 정치를 골랐다.",
   "tags": [
     "협업",
     "깃허브",
@@ -12,9 +12,9 @@
     "12월",
     "2026-12"
   ],
-  "reading": "약 6분",
-  "chars_nospace": 4324,
-  "chars_total": 6196,
-  "images": 0,
+  "reading": "약 5분",
+  "chars_nospace": 3580,
+  "chars_total": 5229,
+  "images": 3,
   "videos": 0
 }
