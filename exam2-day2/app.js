@@ -32,6 +32,21 @@
     state.theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   }
 
+  /* v3 (2026-12-08) — 2일차 시험이 끝나 정치·영어Ⅱ 회차를 기본 '완료'로 시작한다.
+     처음 여는 브라우저에서도 과목별 진도가 100%·완료 배지로 보이고,
+     사용자가 회차에서 '완료 표시'를 끄면 그 선택이 기기에 저장된다. */
+  (function seedDay2Done() {
+    try {
+      if (lsGet(K.done + "__seed2", "0") === "1") return;
+      ["정치", "영어Ⅱ"].forEach(function (s) {
+        var sub = D.subjects[s];
+        if (!sub) return;
+        (sub.lectures || []).forEach(function (l) { lsSet(K.done + l.id, "1"); });
+      });
+      lsSet(K.done + "__seed2", "1");
+    } catch (e) {}
+  })();
+
   /* ---------------- utils ---------------- */
   var view = document.getElementById("view");
   function esc(s) {
@@ -53,6 +68,11 @@
     var lecs = D.subjects[s].lectures, done = 0;
     lecs.forEach(function (l) { if (lsGet(K.done + l.id, "0") === "1") done++; });
     return { done: done, total: lecs.length, pct: lecs.length ? Math.round(done / lecs.length * 100) : 0 };
+  }
+  /* v3 — 응시 두 과목(정치·영어Ⅱ)을 모두 완료했는지. 법과사회는 참고 과목이라 세지 않는다. */
+  function day2Done() {
+    var subs = D.order.filter(function (s) { return s !== "법과사회"; });
+    return subs.length > 0 && subs.every(function (s) { return progressOf(s).pct === 100; });
   }
   var IMG = { a: false, b: false };
   function isrc(k) {
@@ -166,7 +186,7 @@
       '<section class="hero-band">' +
         '<img class="hero-art" src="img/hero.jpg" alt="" aria-hidden="true">' +
         '<div class="wrap hero-in">' +
-          '<div class="eyebrow">2026 2학기 2차고사 · 2일차</div>' +
+          '<div class="eyebrow">2026 2학기 2차고사 · 2일차' + (day2Done() ? ' <span class="tag ok">✓ 완료</span>' : '') + '</div>' +
           '<div class="hero-line">' +
             '<div class="hdate">' + d[1] + "." + d[2] + "<span>" + D.meta.weekday + "요일</span></div>" +
             '<div class="hclock"><span class="lab">' + esc(lab) + '</span><span class="' + cls + '" id="countdown">' + esc(val) + "</span></div>" +
@@ -210,6 +230,7 @@
         '<div class="meta">' +
           '<span class="tag acc">' + x.period + "교시 · " + x.time + "</span>" +
           (law ? '<span class="tag">옵션</span>' : '<span class="tag">응시</span>') +
+          (p.total && p.pct === 100 ? '<span class="tag ok">✓ 완료</span>' : '') +
         "</div>" +
         "<h3>" + esc(s) + "</h3>" +
         '<div class="sc">' + esc(x.scope) + "</div>" +
@@ -279,8 +300,8 @@
     var fc = subs.map(forecastHTML).join("");
     return heroHTML() + lawBarHTML() +
         '<section class="sec"><div class="sec-head"><h2>시험 직전 암기 카드</h2><span class="sub">오늘 새로 올린 자료</span></div>' + cardBandHTML() + "</section>" +
-        '<section class="sec"><div class="sec-head"><h2>오늘 밤 빠른 복습 루트</h2><span class="sub">시험 직전 30분</span></div>' + routeHTML() + "</section>" +
-        '<section class="sec"><div class="sec-head"><h2>' + (state.law ? "내일의 두 교시 + 법과사회" : "내일의 두 교시") + '</h2><span class="sub">12.08 TUE</span></div>' +
+        '<section class="sec"><div class="sec-head"><h2>' + (day2Done() ? "2일차 복기 루트" : "오늘 밤 빠른 복습 루트") + '</h2><span class="sub">' + (day2Done() ? "치른 두 교시 · 오답과 함정만" : "시험 직전 30분") + '</span></div>' + routeHTML() + "</section>" +
+        '<section class="sec"><div class="sec-head"><h2>' + (state.law ? "2일차 두 교시 + 법과사회" : "2일차 두 교시") + '</h2><span class="sub">12.08 TUE · ' + (day2Done() ? "✓ 완료" : "진행 중") + '</span></div>' +
           '<div class="subgrid">' + cards + "</div></section>" +
         '<section class="sec">' + subs.map(galleryStripHTML).join("") + "</section>" +
         fc +
