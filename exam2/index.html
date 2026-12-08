@@ -11166,7 +11166,9 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
     const x = parseD(dateStr);
     const I = examInfo();
     const dd = Math.round((I.first - x) / 86400000);
-    const tag = dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : 'D+' + (-dd);
+    // v133 — 시험 당일은 '3일차 · 12/09 (수)'처럼 시험 일차로 적는다(D+2 같은 어긋난 표기 방지).
+    const ed = EXAM_DAYS.find(d => d.d === dateStr);
+    const tag = ed ? ed.note : dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : 'D+' + (-dd);
     return { dd, lab: `${tag} · ${x.getMonth() + 1}/${pad(x.getDate())} (${WD[x.getDay()]})` };
   }
   function planDays() {
@@ -15300,15 +15302,18 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
     </div>`;
   }
   function v95Table3() {
-    const rows = v95SubjRows().filter(r => r.ex).map(r => Object.assign({}, r, { dt: v95ExamDT(r) }))
+    const allRows = v95SubjRows().filter(r => r.ex).map(r => Object.assign({}, r, { dt: v95ExamDT(r) }))
       .sort((a, b) => (a.dt - b.dt) || (b.unreadChars - a.unreadChars));
+    // v133 — 시험이 끝난 과목(1·2일차)은 우선순위에서 빼고 아래 캡션에 완료로 적는다.
+    const doneSubs = allRows.filter(r => examDone(r.subj)).map(r => r.subj);
+    const rows = allRows.filter(r => !examDone(r.subj));
     const I = examInfo();
     return `<div class="v95-tblock">
       <div class="v95-tb-hd"><h3>표 3 · ${esc(I.label)} 회독 우선순위</h3><p>시험이 이른 순 → 남은 분량이 많은 순 · 지금 ${esc(I.nextDay ? I.nextDay.lab : '')} ${esc(I.next ? I.next.p + '교시' : '')}</p></div>
       <div class="v95-tw"><table class="v95-t">
         <thead><tr><th>순위</th><th>과목</th><th>시험</th><th>남은 회차</th><th>남은 원문</th><th>회독</th><th>바로가기</th></tr></thead>
         <tbody>
-        ${rows.map((r, i) => `<tr>
+        ${rows.length ? rows.map((r, i) => `<tr>
           <td data-l="순위"><span class="v95-rank">${i + 1}</span></td>
           <td data-l="과목"><span class="subj"><i style="background:${G[r.subj]}"></i>${esc(r.subj)}</span><br><span class="v95-mini">${esc(r.scope).slice(0, 34)}${esc(r.scope).length > 34 ? '…' : ''}</span></td>
           <td data-l="시험"><span class="v95-mini">${esc(r.ex.day.lab)}<br>${r.ex.slot.p}교시 ${esc(String(r.ex.slot.time || '').split('–')[0])}</span></td>
@@ -15316,10 +15321,10 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
           <td data-l="남은 원문" class="num">${nf(r.unreadChars)}자</td>
           <td data-l="회독" class="num">${r.rounds}회</td>
           <td data-l="바로가기"><span class="v95-lnk"><a href="#/course/${encodeURIComponent(r.subj)}">강의</a><a href="#/cheat">치트</a><a href="#/comments">코멘트</a><a href="#/mock">실전</a></span></td>
-        </tr>`).join('')}
+        </tr>`).join('') : `<tr><td data-l="순위">✓</td><td data-l="과목" colspan="6">남은 시험이 없습니다. 치른 과목은 가채점·회고로 남겨 두세요. <button class="btn btn-sm" data-tool="post">가채점·회고</button></td></tr>`}
         </tbody>
       </table></div>
-      <p class="v95-tcap">남은 회차·글자는 이 기기에서 아직 읽지 않은 것 기준입니다. ${esc(NON_EXAM.join('·'))}는 참고 과목이라 순위에서 뺐습니다. <a href="#/progress">준비도 대시보드 →</a></p>
+      <p class="v95-tcap">남은 회차·글자는 이 기기에서 아직 읽지 않은 것 기준입니다. ${esc(NON_EXAM.join('·'))}는 참고 과목이라 순위에서 뺐습니다.${doneSubs.length ? ' 시험이 끝난 ' + esc(doneSubs.join('·')) + '도 뺐습니다.' : ''} <a href="#/progress">준비도 대시보드 →</a></p>
     </div>`;
   }
   function v95Tables() {
@@ -15898,24 +15903,43 @@ function v99BannerData() {
   const first = d1.slots[0];
   const themes = Object.keys(SKINS).length;
   return [
-    {
-      id: 'd1', badge: `최종 점검 · ${v99Dday()}`, b: ['#0B3B46', '#0E7490', '#2DD4BF'],
-      title: `${v99Dday()} 1교시 ${first.subjs[0]}`,
-      desc: `${d1.lab} ${first.time} · ${esc((S[first.subjs[0]] || {}).scope || '시험범위 보드에서 범위·쪽수를 확인하세요.')}`,
-      go: '시험범위 보드 →', href: '#/scope', i: '01'
-    },
+    (function () {
+      // v133 — 1일차를 이미 치렀으면 '최종 점검' 대신 완료 배너로 바꾼다.
+      const done1 = d1.slots.every(sl => sl.subjs.every(sj => examDone(sj)));
+      return done1 ? {
+        id: 'd1', badge: '1일차 완료 · 12/07 (월)', b: ['#0B3B46', '#0E7490', '#2DD4BF'],
+        title: '독서와작문 · 물리학 완료',
+        desc: '치른 과목은 진도 100%·완료로 표시했습니다. 남은 시험은 3일차 생명과학·미적분Ⅰ뿐입니다.',
+        go: '남은 시험 보기 →', href: '#/progress', i: '01'
+      } : {
+        id: 'd1', badge: `최종 점검 · ${v99Dday()}`, b: ['#0B3B46', '#0E7490', '#2DD4BF'],
+        title: `${v99Dday()} 1교시 ${first.subjs[0]}`,
+        desc: `${d1.lab} ${first.time} · ${esc((S[first.subjs[0]] || {}).scope || '시험범위 보드에서 범위·쪽수를 확인하세요.')}`,
+        go: '시험범위 보드 →', href: '#/scope', i: '01'
+      };
+    })(),
     {
       id: 'phy', badge: '2교시 · 물리학', b: ['#0C2A4A', '#155E75', '#7DD3FC'],
       title: '축전기 · 특수상대성 치트시트',
       desc: `${V7CHEAT.subjects.includes('물리학') ? 'C=Q/V · U=½CV² · 시간 팽창·길이 수축까지 한 페이지' : '치트시트에서 핵심 공식만 모아 봅니다.'}`,
       go: '10분 치트시트 →', href: '#/cheat', i: '02'
     },
-    {
-      id: 'day2', badge: '2일차 · 12/08 (화)', b: ['#12283A', '#155E75', '#34D399'],
-      title: '정치 · 영어Ⅱ 2일차 전략',
-      desc: '10:30 정치(법과사회 대체) → 11:50 영어Ⅱ. 두 과목 사이 30분으로 정치 키워드를 마지막 점검.',
-      go: '3일 플랜 →', href: '#/d3', i: '03'
-    },
+    (function () {
+      // v133 — 2일차를 이미 치렀으면 전략 대신 완료 배너로.
+      const d2 = EXAM_DAYS[1];
+      const done2 = d2 && d2.slots.every(sl => sl.subjs.every(sj => examDone(sj)));
+      return done2 ? {
+        id: 'day2', badge: '2일차 완료 · 12/08 (화)', b: ['#12283A', '#155E75', '#34D399'],
+        title: '정치 · 영어Ⅱ 완료',
+        desc: '두 교시를 모두 치렀습니다. 오답과 함정만 복기하고 3일차 생명과학·미적분Ⅰ로 넘어갑니다.',
+        go: '오답 복기 →', href: '#/review', i: '03'
+      } : {
+        id: 'day2', badge: '2일차 · 12/08 (화)', b: ['#12283A', '#155E75', '#34D399'],
+        title: '정치 · 영어Ⅱ 2일차 전략',
+        desc: '10:30 정치(법과사회 대체) → 11:50 영어Ⅱ. 두 과목 사이 30분으로 정치 키워드를 마지막 점검.',
+        go: '3일 플랜 →', href: '#/d3', i: '03'
+      };
+    })(),
     {
       id: 'day3', badge: '3일차 · 12/09 (수)', b: ['#0F3A34', '#0E7490', '#E3B25B'],
       title: '생명과학 · 미적분Ⅰ 마무리',
