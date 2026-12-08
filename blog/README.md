@@ -39,7 +39,7 @@
 | `post.txt` | 순수 텍스트 원고 |
 | `post_copy.html` | 붙여넣기용 HTML (이미지는 raw.githubusercontent 절대 주소) |
 | `meta.json` | 제목 · 날짜 · 글자 수 · 사진/영상 수 |
-| `photos/`, `videos/`, `gallery/` | 쓰인 미디어 |
+| `media/` (또는 `photos/`, `videos/`) | 쓰인 실제 사진·영상 |
 
 ## 원본 영상 (릴리스)
 
