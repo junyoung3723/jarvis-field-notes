@@ -659,3 +659,5 @@ html[data-theme="dark"] .hero-band .hero-art{opacity:.5}
 }
 .hero-band > svg{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none}
 html[data-theme="dark"] .hero-band > svg{opacity:.42}
+.figwrap .hwsvg{height:132px;width:auto;max-width:100%;margin:0 auto}
+@media (max-width:520px){.figwrap .hwsvg{height:104px}}
