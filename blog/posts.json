@@ -1,22 +1,43 @@
 [
   {
-    "dir": "2026-11-26-night-run",
-    "date": "2026-11-26",
-    "title": "슬리퍼로 열두 바퀴",
-    "subtitle": "11월 26일 밤, 태인 트랙 3km",
-    "cover": "img/01-run-card.png",
-    "excerpt": "한 바퀴가 몇 미터인지 아직 확실하지 않다. 그런데 그날 밤 나는 열두 바퀴를 세면서 뛰었다. 슬리퍼를 신고, 10도의 바람 속에서.",
+    "dir": "2026-10-09-g2a-kintex",
+    "date": "2026-10-09",
+    "title": "킨텍스에서 남긴 스물세 초",
+    "subtitle": "2026 G2A in KINTEX · 일산 킨텍스 제1전시장",
+    "cover": "photos/01_입장_무대_전경.jpg",
+    "excerpt": "폰 안에 세 편의 영상이 남아 있다. 10.8초, 7.0초, 5.5초. 합쳐서 스물세 초. 그 스물세 초가 하루보다 길었다.",
     "tags": [
-      "달리기",
-      "태인",
+      "킨텍스",
+      "G2A",
+      "예배",
+      "2026-10"
+    ],
+    "num": "01",
+    "reading": "약 14분",
+    "chars_nospace": 7540,
+    "chars_total": 7920,
+    "images": 18,
+    "videos": 3
+  },
+  {
+    "dir": "2026-11-22-tebah",
+    "date": "2026-11-22",
+    "title": "테바, 생명을 담는 그릇",
+    "subtitle": "소설(小雪)의 주일 · 잠언 2장과 저녁 설교",
+    "cover": "photos/01_테바_인포그래픽.jpg",
+    "excerpt": "이 단어가 성경에 딱 두 번 나온다. 한 번은 노아의 방주, 또 한 번은 모세의 갈대상자. 둘 다 돛도 키도 없었다.",
+    "tags": [
+      "테바",
+      "설교",
+      "주일",
       "2026-11"
     ],
-    "num": "04",
-    "reading": "약 10분",
-    "chars_nospace": 7660,
-    "chars_total": 11062,
-    "images": 2,
-    "videos": 0
+    "num": "02",
+    "reading": "약 14분",
+    "chars_nospace": 7498,
+    "chars_total": 7643,
+    "images": 5,
+    "videos": 1
   },
   {
     "dir": "2026-11-20-daily-jeonju",
@@ -37,6 +58,45 @@
     "chars_total": 11215,
     "images": 8,
     "videos": 0
+  },
+  {
+    "dir": "2026-11-26-night-run",
+    "date": "2026-11-26",
+    "title": "슬리퍼로 열두 바퀴",
+    "subtitle": "11월 26일 밤, 태인 트랙 3km",
+    "cover": "img/01-run-card.png",
+    "excerpt": "한 바퀴가 몇 미터인지 아직 확실하지 않다. 그런데 그날 밤 나는 열두 바퀴를 세면서 뛰었다. 슬리퍼를 신고, 10도의 바람 속에서.",
+    "tags": [
+      "달리기",
+      "태인",
+      "2026-11"
+    ],
+    "num": "04",
+    "reading": "약 10분",
+    "chars_nospace": 7660,
+    "chars_total": 11062,
+    "images": 2,
+    "videos": 0
+  },
+  {
+    "dir": "2026-11-27-housing-fair",
+    "date": "2026-11-27",
+    "title": "15분을 보려고 하루를 썼다",
+    "subtitle": "광주 경향하우징페어 · 태인에서 광주까지 245.2km",
+    "cover": "photos/00_입구_잡지존.jpg",
+    "excerpt": "45분짜리 동선이 지하철을 한 번 놓친 것으로 삼분의 일이 됐다. 그런데 이상하게 허무하지는 않았다.",
+    "tags": [
+      "하우징페어",
+      "광주",
+      "일상",
+      "2026-11"
+    ],
+    "num": "03",
+    "reading": "약 14분",
+    "chars_nospace": 7563,
+    "chars_total": 7790,
+    "images": 16,
+    "videos": 1
   },
   {
     "dir": "2026-12-07-exam2-ai",

@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<title>2026.11.27 - 15분을 보려고 하루를 썼다</title>
+<style>
+:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;--red:#9c3d33;
+--serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%);}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:10px;padding:9px 16px;font-family:var(--sans);font-size:12.5px}
+.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.bar-in .sp{flex:1}
+.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);
+border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
+.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
+article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
+body.big article{font-size:19px;line-height:2.15}
+article p{margin:0;text-align:center;word-break:keep-all}
+article .stanza{margin:0 0 26px}
+article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
+article h2{text-align:center;font-size:18.5px;margin:36px 0 18px;font-weight:700}
+article blockquote{margin:30px auto;padding:18px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+text-align:center;color:#3a3f3c;font-size:16.5px}
+article blockquote p{margin:0}
+figure{margin:34px 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+video{width:100%;max-width:100%;border-radius:3px;background:#000}
+.vcap{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:8px}
+.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.gal{max-width:960px;margin:10px auto 0;padding:0 18px 60px}
+.gal h3{font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--muted);text-align:center;margin:36px 0 18px}
+.gal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.gal img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;display:block;background:#e7e1d4}
+.lb{position:fixed;inset:0;background:rgba(16,14,12,.93);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;border-radius:3px}
+.lb .x{position:absolute;top:14px;right:18px;color:#fff;font-size:26px;background:none;border:0;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:#1f2220;color:#fff;
+font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:70}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.idx{max-width:820px;margin:0 auto;padding:0 20px 70px}
+.card{display:block;border-top:1px solid var(--line);padding:26px 4px;color:var(--ink)}
+.card:last-of-type{border-bottom:1px solid var(--line)}
+.card .d{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.card h3{margin:8px 0 8px;font-size:20px;line-height:1.5;font-weight:700}
+.card p{margin:0;font-size:14px;color:#4d514d;line-height:1.75;font-family:var(--sans)}
+.card .m{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:10px}
+.card:hover h3{color:var(--accent)}
+.thumb{float:right;width:132px;height:92px;object-fit:cover;border-radius:3px;margin:0 0 10px 18px}
+@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}.thumb{width:96px;height:70px}.gal .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+<a class="home" href="../index.html">← 기록 목록</a><span class="sp"></span>
+<button class="btn" id="btnBig" onclick="big()">글자 크게</button>
+<button class="btn" onclick="copyText()">텍스트 복사</button>
+<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
+<button class="btn" onclick="download()" title="원고 txt 내려받기">원고</button>
+</div></div><header class="head">
+<div class="kicker">2026.11.27</div>
+<h1>2026.11.27 - 15분을 보려고 하루를 썼다</h1>
+<div class="sub">광주 경향하우징페어 · 태인에서 광주까지 245.2km</div>
+<div class="rule"></div>
+<div class="meta">사진 16장 · 영상 1편 · 본문 7,790자 · 약 14분</div>
+</header><article><hr>
+<div class="stanza"><p>아침 여덟 시에 앱이 오늘을 읽어 줬다</p><p>정읍은 낮에 19도까지 오르고 밤 열 시가 넘어 비가 온다</p><p>광주는 20도까지 맑다</p></div>
+<div class="stanza"><p>11월의 끝자락에 19도라니</p><p>계절이 하루쯤 게을러진 것 같았다</p></div>
+<div class="stanza"><p>그 브리핑 끝에 스팸함 이야기가 하나 붙어 있었다</p><p>개인정보 유출 통지</p><p>아이디와 이름과 연락처와 생년월일까지 샜다는 안내</p></div>
+<div class="stanza"><p>비밀번호를 바꿔야겠다는 생각은 했는데</p><p>손은 이불 밖으로 잘 나오지 않았다</p><p>내 정보가 어디까지 갔는지는 내가 알 수 없고</p><p>오늘의 나는 일단 학교에 가야 하니까</p></div>
+<div class="stanza"><p>그렇게 금요일이 시작됐다</p></div>
+<hr>
+<div class="stanza"><p>금요일은 집에 가는 날이다</p><p>월요일 아침에 택시를 타고 태인에 올라와 닷새를 기숙사에서 보내고</p><p>금요일 교문을 나서면 주말은 상동 집이다</p></div>
+<div class="stanza"><p>그 하루에 오늘은 두 가지가 더 얹혀 있었다</p><p>오후에 광주 김대중컨벤션센터에서 보는 경향하우징페어</p><p>그리고 밤 아홉 시에 목포 하프돔구장에서 하는 내일 풋살대회 세팅</p></div>
+<div class="stanza"><p>학교</p><p>집</p><p>정읍역</p><p>광주</p><p>다시 정읍</p><p>목포</p></div>
+<div class="stanza"><p>머릿속에 선을 그어 보면 하루에 전라도를 두 번 가로지르는 모양이었다</p></div>
+<div class="stanza"><p>아침부터 그 선이 깔려 있어서</p><p>수업이 시작될 때까지도 마음이 조금 분주했다</p></div>
+<div class="stanza"><p>학생으로 아침을 시작하고</p><p>관람객으로 오후를 보내고</p><p>스태프로 밤을 마치는 날</p></div>
+<div class="stanza"><p>하루에 이름표를 세 번 바꾸는 셈이었다</p></div>
+<figure><img src="photos/00_입구_잡지존.jpg" alt="16시 45분, 박람회 입구의 잡지 부스" loading="lazy"><figcaption>16시 45분, 박람회 입구의 잡지 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>쉬는 시간마다 폰을 꺼냈다</p></div>
+<div class="stanza"><p>북극곰이 영어로 뭔지</p><p>코레일 시간표 좀 봐 달라</p><p>필리핀에서 손을 괴면 안 되는지</p><p>휴대폰 앱을 pc에서 쓰는 법</p><p>태인고 1차고사가 언제였는지</p></div>
+<div class="stanza"><p>앞의 네 개는 궁금해서</p><p>마지막 하나는 날짜를 계산하다 헷갈려서</p></div>
+<div class="stanza"><p>답은 늘 금방 왔고 나는 아 그렇구나 하고 폰을 내렸다</p><p>거창한 공부는 아니다</p><p>그런데 요즘은 모르는 것을 모른 채로 두는 시간이 아까워서</p><p>떠오를 때마다 그 자리에서 물어보는 게 습관이 됐다</p></div>
+<div class="stanza"><p>그 습관이 하루에도 몇 번씩 나를 조금 가볍게 만든다</p></div>
+<hr>
+<div class="stanza"><p>두 시 마흔 시를 조금 넘겨 학교를 나섰다</p><p>버스 창밖으로 논이 지나갔다</p></div>
+<div class="stanza"><p>두 시 오십일 분 구룡동을 지날 때 폰에 대고 말했다</p><p>더 추가해</p></div>
+<div class="stanza"><p>어젯밤에 메일 백여 통을 하나씩 옮겨 두었고</p><p>오늘은 그다음을 이어 달라는 뜻이었다</p><p>기차 안에서 할 일을 미리 만들어 둔 셈이다</p></div>
+<div class="stanza"><p>세 시 두 분에 집에 닿아서</p><p>세 시 삼십칠 분 케이티엑스 산천 619호를 칠천오백 원에 결제했다</p></div>
+<div class="stanza"><p>사십 분 남았으니 충분하다 싶어서</p><p>상세 일정을 짜 달라고 했더니</p><p>동초 앞에서 역으로 가는 버스까지 찾아줬다</p></div>
+<div class="stanza"><p>세 시 여덟 분</p><p>세 시 열두 분</p><p>세 시 열여덟 분</p></div>
+<div class="stanza"><p>세 대 중 아무거나 타면 되는 줄 알았다</p></div>
+<hr>
+<div class="stanza"><p>칠 분 뒤에 알림이 왔다</p><p>이십이 분 지연</p><p>출발이 세 시 오십구 분으로 밀렸다</p></div>
+<div class="stanza"><p>순간 머리가 하얘졌다</p><p>여섯 시 십 분까지 이음센터에 가야 한다</p><p>거기서 무안까지 다시 한 시간 이십 분이다</p></div>
+<div class="stanza"><p>지연된 기차에 버스를 맞추려니</p><p>세 시 삼십삼 분, 세 시 이십칠 분 같은 숫자가 줄줄이 나왔는데</p><p>전부 빠듯했다</p></div>
+<div class="stanza"><p>열여덟 분 차는 못 탄다</p><p>그 판단이 서자 오히려 손이 빨라졌다</p></div>
+<div class="stanza"><p>세 시 삼십 분</p><p>킥보드로 바꿨다</p><p>일 점 오 킬로미터, 십 분이면 역에 닿는다고 했다</p></div>
+<div class="stanza"><p>11월인데 19도라 바람이 차갑지 않았다</p><p>킥보드를 타고 가면서도 폰은 계속 일하고 있었다</p></div>
+<hr>
+<div class="stanza"><p>그 사이에 일정 이미지를 두 장 새로 받았다</p><p>하나는 내가 볼 것</p><p>하나는 부모님께 보여드릴 것</p></div>
+<div class="stanza"><p>아빠한테 보여드릴 생각을 하니까</p><p>괜히 더 야무지게 챙기고 싶었다</p></div>
+<div class="stanza"><p>늦는 건 어쩔 수 없어도</p><p>늦는 걸 대충 처리하는 사람처럼 보이고 싶지는 않았다</p></div>
+<hr>
+<div class="stanza"><p>그런데 세 시 사십오 분이 되도록 수성동이었다</p><p>십 분이라더니 이십 분이 걸렸다</p></div>
+<div class="stanza"><p>그래서 다시 물었다</p><p>사 시 출발인가 봐, 버스까지 다시 다 짜</p></div>
+<div class="stanza"><p>세 시 오십 분에 역에 닿았다</p><p>그제야 열차를 다시 확인했더니</p><p>지연이 이십사 분으로 늘어 있었다</p><p>네 시 한 분 출발, 네 시 십구 분 광주송정 도착</p></div>
+<hr>
+<div class="stanza"><p>일 번 승강장에서 기다리면서 알려줬다</p><p>캐리어는 이음센터에 맡기고</p><p>작은 가방에는 보조배터리랑 옷만</p></div>
+<div class="stanza"><p>무겁게 들고 뛰는 건 이제 못 하겠다</p><p>몇 달 전에 발을 다친 뒤로 그런 계산이 먼저 나온다</p></div>
+<div class="stanza"><p>기차에 타고 나서 또 걱정이 왔다</p><p>근데 이음 여섯 시까지 왜래</p><p>이번처럼 이십오 분 지연되면 어떡해</p></div>
+<div class="stanza"><p>그래서 복귀 플랜을 둘로 나눠 이미지로 받았다</p><p>하나는 열일곱 시 십구 분, 하나는 열일곱 시 삼십오 분</p></div>
+<div class="stanza"><p>한 장에 두 줄로 나란히 놓인 걸 보니까 조금 마음이 놓였다</p><p>답이 있다는 것</p><p>그리고 그 답이 내 손안에 있다는 것이</p><p>그날의 나에게는 생각보다 큰 위로였다</p></div>
+<div class="stanza"><p>오전의 폰이 내 질문을 받아주는 쪽이었다면</p><p>오후의 폰은 나를 재촉하는 쪽이었다</p></div>
+<hr>
+<div class="stanza"><p>네 시 십구 분 광주송정역</p></div>
+<div class="stanza"><p>사 분 안에 지하철로 갈아타는 루트를 받아서 들고 뛰었다</p><p>대합실에서 사 번 출구 쪽 지하 연결 통로로 내려가는 사이에 문이 닫혔다</p><p>눈앞에서 닫히는 걸 봤다</p></div>
+<div class="stanza"><p>놓쳤어</p></div>
+<div class="stanza"><p>그때는 진짜 속이 탔다</p></div>
+<div class="stanza"><p>그래도 서른네 시 분 차를 타면 마흔한 시 분에 김대중컨벤션센터역이고</p><p>오 번 출구에서 육에서 팔 분 걸으면 된다고 했다</p></div>
+<div class="stanza"><p>승강장에서 소태 녹동 방면 표지판 사진을 찍어 보여줬더니</p><p>맞는 자리라고 해서 안심했다</p></div>
+<div class="stanza"><p>모르는 역에서 확신을 얻는 방법이 사진 한 장이라니</p><p>조금 웃겼다</p></div>
+<hr>
+<div class="stanza"><p>오 번 출구를 나와 상무누리로를 따라 걸었다</p></div>
+<div class="stanza"><p>처음엔 이에서 삼 분이라고 했는데</p><p>걸어 보니 사백에서 오백 미터, 육에서 팔 분이었다</p></div>
+<div class="stanza"><p>그 사이에 지도 이미지도 두 번 새로 그려 받았다</p></div>
+<div class="stanza"><p>박람회장에 들어간 건 열여섯 시 마흔여섯 분</p><p>나온 건 열일곱 시 한 분</p></div>
+<div class="stanza"><p>십오 분이었다</p></div>
+<div class="stanza"><p>사십오 분짜리 동선이 지하철을 한 번 놓친 것으로 삼분의 일이 됐다</p><p>그런데 이상하게 허무하지는 않았다</p></div>
+<figure><img src="photos/02_엠스틸_루버.jpg" alt="엠스틸 부스의 금속 루버 패널" loading="lazy"><figcaption>엠스틸 부스의 금속 루버 패널</figcaption></figure>
+<hr>
+<div class="stanza"><p>들어가기 전에 이미 지도를 받아 둔 상태였다</p><p>백이십일 개 부스와 열세 업체 설명, 사진 삼십아홉 장이 들어간 앱이었다</p><p>사람 많은 데서도 폰만 보고 걸으면 됐다</p></div>
+<div class="stanza"><p>그 앱은 오늘 오후에 부스 목록을 하나씩 물어보면서 만든 것이었다</p><p>그때 던진 질문이 지금 십오 분으로 돌아온 셈이다</p></div>
+<div class="stanza"><p>십오 분 동안 본 것은 적었지만</p><p>무엇을 못 보고 나왔는지까지 알고 나온 십오 분이었다</p></div>
+<figure><img src="photos/03_뉴탑에너텍_보일러.jpg" alt="뉴탑에너텍 화목보일러 부스" loading="lazy"><figcaption>뉴탑에너텍 화목보일러 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>전시장은 넓었다</p><p>구천칠십이 제곱미터에 이백 개사, 오백 부스</p><p>사흘 전에 문을 열어서 이날이 둘째 날이었다</p></div>
+<div class="stanza"><p>입장료는 만 원이지만 사전 등록을 하면 무료다</p><p>나는 앱으로 미리 등록해 두었기 때문에 그냥 들어갔다</p></div>
+<div class="stanza"><p>들어서자마자 보인 것은 집이었다</p></div>
+<div class="stanza"><p>정확히는 집을 파는 사람들의 자리다</p><p>목조주택을 짓는 회사</p><p>창호와 단열재를 파는 회사</p><p>보일러와 난방을 파는 회사</p><p>욕실과 주방을 파는 회사</p></div>
+<div class="stanza"><p>한자리에 모여 있는데 서로 다른 이야기를 하고 있었다</p><p>그래도 손님이 묻는 말은 비슷하다</p><p>얼마예요</p><p>몇 평까지 돼요</p><p>유지비는 얼마나 들어요</p></div>
+<hr>
+<div class="stanza"><p>처음 들어간 자리는 잡지 부스였다</p><p>월간데코저널이라는 이름이 붙어 있었고</p><p>표지 네 종이 벽면에 나란히 서 있었다</p></div>
+<div class="stanza"><p>잡지를 파는 곳이 아니라 실물을 보여주는 곳이다</p><p>책은 집을 짓는 사람에게 취향을 파는 도구다</p></div>
+<div class="stanza"><p>그 옆에 화목보일러가 있었다</p><p>철제 몸통에 연통이 달려 있고 앞면에 불을 볼 수 있는 창이 있다</p><p>요즘 집에 이런 것이 다시 들어온다는 걸 처음 알았다</p></div>
+<figure><img src="photos/04_쿠쿠_정수기.jpg" alt="정수기와 비데가 늘어선 부스" loading="lazy"><figcaption>정수기와 비데가 늘어선 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>정수기 부스에서는 아이스 정수기의 문이 열리는 걸 보여주고 있었다</p><p>사람들이 그 앞에 서서 컵을 받았다</p><p>물 한 컵으로 사람을 세우는 방법이다</p></div>
+<div class="stanza"><p>그 옆 통로를 지나자 냄새가 바뀌었다</p><p>고추장과 젓갈과 건어물</p><p>먹거리 구역이었다</p></div>
+<div class="stanza"><p>집을 보러 온 사람이 밥을 먹고 가는 구조다</p><p>전시장이 하루 종일 머무는 곳이 되려면 밥이 있어야 한다</p></div>
+<figure><img src="photos/05_먹거리_구역.jpg" alt="고추장과 젓갈이 늘어선 통로" loading="lazy"><figcaption>고추장과 젓갈이 늘어선 통로</figcaption></figure>
+<hr>
+<div class="stanza"><p>안마의자와 매트리스가 있는 구역은 조용했다</p><p>사람들이 앉아 있었기 때문이다</p><p>앉은 사람은 말을 하지 않는다</p></div>
+<div class="stanza"><p>누워서 천장을 보는 사람도 있었다</p><p>전시장 천장은 높고 회색이다</p><p>그걸 보면서 등을 눌리고 있는 사람들의 표정이</p><p>이상하게 편안해 보였다</p></div>
+<figure><img src="photos/06_매트리스_존.jpg" alt="앉아서 쉬는 사람들" loading="lazy"><figcaption>앉아서 쉬는 사람들</figcaption></figure>
+<hr>
+<div class="stanza"><p>욕실 자재 쪽에 물건이 많았다</p><p>싱크볼과 수전이 줄로 서 있고</p><p>워터보드라는 이름의 판재가 벽에 걸려 있었다</p><p>욕실 벽에 물을 막으려고 대는 판이다</p></div>
+<div class="stanza"><p>집을 짓는 일은 결국 물을 어떻게 다루느냐의 문제라는 걸</p><p>그 앞에서 알았다</p><p>물이 새는 곳을 막고</p><p>물이 흐르는 길을 만들고</p><p>물이 고이지 않게 기울이는 일</p></div>
+<figure><img src="photos/07_욕실_자재.jpg" alt="싱크볼과 수전" loading="lazy"><figcaption>싱크볼과 수전</figcaption></figure>
+<hr>
+<div class="stanza"><p>벽에 거는 판재도 여러 종 있었다</p><p>필름으로 만든 단열재</p><p>워터보드</p><p>난연 벽판넬</p><p>이름은 다 다른데 하는 일은 비슷하다</p><p>벽과 벽 사이에 넣어서 바깥을 막는 것</p></div>
+<div class="stanza"><p>집을 짓는 사람들은 이 판 하나로 겨울을 계산한다</p><p>두께가 몇 밀리 차이 나는 것으로 난방비가 달라진다고 했다</p></div>
+<div class="stanza"><p>숫자로 말하는 사람이 많은 곳이었다</p><p>그 숫자가 전부 믿을 만한지는 모르겠지만</p><p>적어도 계산하려고 애쓰는 사람들인 것은 알겠다</p></div>
+<hr>
+<div class="stanza"><p>중간에 AI 설계 부스가 있었다</p><p>도면을 그려 주는 프로그램이었다</p><p>직원이 화면을 보여주며 설명하는데</p><p>나는 그 화면이 낯익었다</p></div>
+<div class="stanza"><p>요즘 나도 비슷한 것을 만든다</p><p>말로 시키면 화면이 나오는 것들</p><p>다만 내가 만드는 것은 집이 아니라 글과 표와 지도다</p></div>
+<div class="stanza"><p>기술이 사람을 대신하는 게 아니라</p><p>사람이 손으로 하던 시간을 줄여 주는 것</p><p>그 정도의 차이를 그날 다시 확인했다</p></div>
+<figure><img src="photos/08_AI설계_부스.jpg" alt="도면을 그려 주는 화면" loading="lazy"><figcaption>도면을 그려 주는 화면</figcaption></figure>
+<hr>
+<div class="stanza"><p>컨테이너로 만든 집도 있었다</p><p>모듈이라고 부르는 상자를 쌓아서 방을 만든다</p><p>문을 열면 안에 주방이 있고 창이 있다</p></div>
+<div class="stanza"><p>집의 크기를 평수가 아니라 상자의 개수로 세는 방식이</p><p>조금 낯설고 조금 합리적이었다</p></div>
+<figure><img src="photos/09_모듈하우스.jpg" alt="컨테이너 모듈하우스" loading="lazy"><figcaption>컨테이너 모듈하우스</figcaption></figure>
+<hr>
+<div class="stanza"><p>가장 오래 서 있던 곳은 건축자재 쪽이었다</p><p>원목 마감재가 세로로 세워져 있고</p><p>그 옆에 시공 사례 사진이 벽 한 면을 채우고 있었다</p></div>
+<div class="stanza"><p>사진 속의 집들은 다 비슷하게 생겼다</p><p>지붕이 낮고 창이 크고 마당이 있다</p><p>그 비슷함이 브랜드의 얼굴인 셈이다</p></div>
+<figure><img src="photos/10_시공사례_패널.jpg" alt="벽면을 채운 시공 사례" loading="lazy"><figcaption>벽면을 채운 시공 사례</figcaption></figure>
+<hr>
+<div class="stanza"><p>해온건설 부스는 넓었다</p><p>목조주택을 짓는 회사인데 철골도 상담한다고 적혀 있었다</p><p>직영 시공을 한다는 문장이 눈에 들어왔다</p></div>
+<div class="stanza"><p>우리 집도 언젠가 손을 봐야 한다</p><p>지붕이 오래됐고 벽이 얇다</p><p>그런 생각을 하면서도 상담석에는 앉지 않았다</p></div>
+<div class="stanza"><p>지금은 살 사람이 아니라 볼 사람이기 때문이다</p><p>볼 사람과 살 사람 사이에 선 사람이 제일 곤란하다</p><p>그래서 나는 사진만 찍었다</p></div>
+<figure><img src="photos/11_해온건설.jpg" alt="해온건설 부스" loading="lazy"><figcaption>해온건설 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>수덕하우징 쪽에는 작은 집이 서 있었다</p><p>여섯 평부터 마흔한 평까지 만든다고 했다</p><p>문을 열고 들어가 보니 안이 생각보다 넓었다</p><p>천장이 높아서 그렇게 느껴지는 것이다</p></div>
+<div class="stanza"><p>이동식 주택은 바퀴가 없어도 이동식이다</p><p>크레인으로 들어서 옮기면 그만이기 때문이다</p><p>그 사실을 그날 처음 알았다</p></div>
+<figure><img src="photos/12_수덕_모델하우스.jpg" alt="수덕하우징의 작은 집" loading="lazy"><figcaption>수덕하우징의 작은 집</figcaption></figure>
+<hr>
+<div class="stanza"><p>한샘 부스는 사람이 가장 많았다</p><p>가구와 조명과 주방이 한 공간에 놓여 있고</p><p>그 안을 사람들이 천천히 걷고 있었다</p></div>
+<div class="stanza"><p>사람이 많은 곳에서는 사진이 잘 안 나온다</p><p>누군가의 등이 반드시 앞에 걸린다</p><p>그래서 그쪽은 두 장만 찍고 나왔다</p></div>
+<figure><img src="photos/13_한샘_부스.jpg" alt="한샘 인테리어 부스" loading="lazy"><figcaption>한샘 인테리어 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>뉴하우징홈 쪽에는 모델하우스가 통째로 서 있었다</p><p>문을 열고 들어가면 거실이 나오고</p><p>거실 옆에 주방이 있고</p><p>안쪽에 작은 방이 있다</p></div>
+<div class="stanza"><p>집을 전시한다는 건 이렇게 하는 것이다</p><p>설명 대신 걷게 한다</p><p>걸으면서 스스로 판단하게 만든다</p></div>
+<figure><img src="photos/14_뉴하우징홈.jpg" alt="뉴하우징홈 모델하우스" loading="lazy"><figcaption>뉴하우징홈 모델하우스</figcaption></figure>
+<hr>
+<div class="stanza"><p>태양광 패널도 있었다</p><p>지붕 위에 얹는 판인데 생각보다 두껍지 않았다</p><p>요즘은 기와처럼 생긴 것도 있다고 했다</p></div>
+<div class="stanza"><p>한옥도 있었다</p><p>기둥과 서까래를 그대로 두고 안쪽만 새로 한 집이었다</p><p>전통을 지키면서 단열을 넣는 일이</p><p>가장 어려운 종류의 수리라고 들었다</p></div>
+<figure><img src="photos/15_한옥_부스.jpg" alt="한옥 구조를 살린 부스" loading="lazy"><figcaption>한옥 구조를 살린 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>야외 쪽에는 글램핑 돔과 배럴 사우나가 있었다</p><p>돔 안에 들어가 보니 바깥 소리가 뚝 끊겼다</p><p>비닐 같은 막이 소리를 먹는 것이다</p></div>
+<div class="stanza"><p>집에서 소리를 막는 일도 벽 두께만의 문제가 아니라는 걸</p><p>그 돔 안에서 알았다</p></div>
+<figure><img src="photos/16_야외_라운지.jpg" alt="야외 라운지" loading="lazy"><figcaption>야외 라운지</figcaption></figure>
+<hr>
+<div class="stanza"><p>열일곱 시 한 분에 집가자고 보냈다</p></div>
+<div class="stanza"><p>오 번 출구로 돌아가 열일곱 시 십일 분 일 호선을 탔고</p><p>열일곱 시 십팔 분 송정역에 닿았다</p></div>
+<div class="stanza"><p>역 옆에 시장이 있었다</p><p>이 번 출구에서 일 이 분</p><p>십 분만 보려고 갔다</p></div>
+<div class="stanza"><p>눈에 들어온 것만 보고 돌아설 생각이었다</p></div>
+<div class="stanza"><p>그런데 구경하다 보니 위치가 역에서 사백이십 미터나 밀려 있었고</p><p>앱이 지금 출발 팔 구 분 전이라고 경고를 띄웠다</p></div>
+<div class="stanza"><p>그 순간 시장은 끝이었다</p><p>돌아서서 걸었고 열일곱 시 이십팔 분에 역사 안으로 들어갔다</p></div>
+<div class="stanza"><p>슬로건 아니고 방금 지하철로 들어왔어</p><p>그렇게 답장하고 나서 나도 웃었다</p></div>
+<div class="stanza"><p>하루에 몇 번씩 이렇게 뛰었는지 세어 보지 않았다</p><p>세면 더 피곤해질 것 같아서</p></div>
+<hr>
+<div class="stanza"><p>열한 번 승강장, 일 호차, 열일곱 시 삼십오 분</p><p>딱 맞춰 탔다</p><p>칠천오백 원</p></div>
+<div class="stanza"><p>아침에 낸 칠천오백 원까지 하면</p><p>오늘 기차에 쓴 돈은 만 오천 원이었다</p></div>
+<div class="stanza"><p>기차에 앉으니 그제야 하루가 반쯤 정리되는 기분이었다</p><p>창밖으로 전라도 들판이 지나갔다</p></div>
+<div class="stanza"><p>정읍 일몰이 열일곱 시 이십 분이니 해는 이미 졌고</p><p>남은 빛이 들판 위에 길게 깔려 있었다</p></div>
+<div class="stanza"><p>내일 목포 일출은 일곱 시 이십 분, 오후 두 시에서 네 시 사이에 비</p><p>처음엔 그 비 소식에 속이 상했는데</p><p>이제는 돔구장이라 상관없다는 걸 안다</p><p>숙소에서 구장까지 걸어가는 동안만 우산을 챙기면 된다</p></div>
+<div class="stanza"><p>하루 사이에 해가 지고 해가 뜨고 비가 온다는 걸 미리 아는 게</p><p>조금 웃기고 조금 든든했다</p></div>
+<div class="stanza"><p>기차 안에서 창밖을 오래 보았다</p><p>들판에는 벌써 겨울 준비가 끝나 있었다</p></div>
+<div class="stanza"><p>해가 진 뒤의 들판은 색이 없다</p><p>그래서 사람의 수고가 더 잘 보인다</p><p>줄 맞춰 세운 볏단과 그 사이로 난 길까지</p></div>
+<hr>
+<div class="stanza"><p>열일곱 시 오십이 분 정읍역</p><p>이음센터까지 걸어서 일에서 삼 분이라</p><p>여섯 시가 되기 전에 들어가 합류했다</p></div>
+<div class="stanza"><p>여섯 시 십 분까지 오라고 했으니 넉넉했다</p></div>
+<div class="stanza"><p>지연도 있었고 환승도 놓쳤는데</p><p>시간은 지켰다는 게 그날 제일 뿌듯한 부분이었다</p></div>
+<hr>
+<div class="stanza"><p>여섯 시 십 분에 차가 출발했다</p><p>소성면을 지나 고창 성송, 고창 대산, 영광 묘량, 함평 신광, 함평읍을 거쳐</p><p>일곱 시 삼십칠 분 무안 삼향읍에 닿았다</p></div>
+<div class="stanza"><p>지명이 하나씩 지나갈 때마다 목포가 가까워졌고</p><p>창밖은 금방 어두워졌다</p></div>
+<div class="stanza"><p>차 안에서 내일 대회 요강 사진과 스태프 배정표 사진을 올렸다</p><p>배정표에 내 이름이 잘못 적혀 있었다</p><p>본부 보조, 예비스탭</p></div>
+<div class="stanza"><p>잘못 인쇄된 이름 하나인데</p><p>내일 그 자리에 서는 건 나라는 게 갑자기 실감이 났다</p><p>고쳐 달라고 보냈다</p></div>
+<hr>
+<div class="stanza"><p>저녁은 목포 용해동에서 먹었다</p></div>
+<div class="stanza"><p>식당 티비에 드라마가 나오고 있었고</p><p>이어서 영화 시상식 이야기가 나왔다</p><p>실시간인 줄 알았더니 이틀 전에 이미 끝난 방송이었다</p></div>
+<div class="stanza"><p>최우수작품상 이야기까지 듣고 나서</p><p>나는 밥을 먹으면서 이런 이야기를 하는 게 제일 편하다는 걸 알았다</p><p>아무것도 준비하지 않아도 되는 시간은 그때뿐이었다</p></div>
+<hr>
+<div class="stanza"><p>밥을 먹고 나서 다시 폰을 꺼냈다</p><p>내일 대회 앱을 고쳐 달라고 했다</p></div>
+<div class="stanza"><p>교회라고 하지 말고 숙소라고</p><p>일곱 시 기상</p><p>열 시부터 세 시까지 시간표는 더 자세히</p><p>라이트와 다크 전환</p><p>글씨 크기 버튼</p><p>스크롤 말고 버튼으로 넘기게</p><p>삼디 지도까지</p></div>
+<div class="stanza"><p>요구가 점점 길어지는 걸 보면서</p><p>이게 다 내일의 나를 편하게 하려는 것이라고 생각했다</p></div>
+<div class="stanza"><p>그러다 정정할 게 생각나서 한 번 더 보냈다</p><p>돔구장인 걸로 바꿔 달라고</p><p>큰 게 아니라 반쪽 지붕이라고</p><p>내일 오전에 비가 오는데 그래도</p></div>
+<div class="stanza"><p>위치와 제원을 물었더니</p><p>목포국제축구센터 하프돔구장</p><p>가로 팔십 미터 세로 육십 미터에 사천팔백 제곱미터</p><p>고강도 막구조 반돔</p><p>인조잔디, 이천구 년 개장</p></div>
+<div class="stanza"><p>팔십 곱하기 육십이면 풋살 세 면에 본부 자리까지 딱 들어간다는 말에</p><p>고개가 끄덕여졌다</p></div>
+<div class="stanza"><p>숫자 몇 개로 공간이 눈앞에 그려지는 순간을 나는 좋아한다</p></div>
+<hr>
+<div class="stanza"><p>스물한 시부터 세팅이다</p></div>
+<div class="stanza"><p>라인을 치고</p><p>골대 여섯 개를 옮기고</p><p>본부석과 전원과 음향과 에이보드와 조끼와 물과 현수막</p></div>
+<div class="stanza"><p>내일 아침에 다시 점검하지만</p><p>밤에 미리 해두면 아침이 완전히 달라진다</p></div>
+<div class="stanza"><p>몸은 피곤한데 이상하게 기분은 좋았다</p></div>
+<div class="stanza"><p>하루 종일 누가 짜준 일정을 따라 뛰었는데</p><p>이 두 시간만은 내가 순서를 정하는 시간이었다</p></div>
+<div class="stanza"><p>체크리스트를 하나씩 지우는 재미가 있다</p><p>스물세 시가 넘도록 구장에 있었다</p></div>
+<hr>
+<div class="stanza"><p>스물세 시 오십사 분 숙소</p><p>짐을 풀고 나서야 설문이 생각났다</p></div>
+<div class="stanza"><p>오늘이 마지막 날이었고 자정이 얼마 남지 않았다</p><p>스물두 시 육 분에 마감 임박 알림이 한 번 더 왔었는데 그때는 구장에 있었다</p></div>
+<div class="stanza"><p>내 경험을 묻는 설문이라 누가 대신 답해 줄 수 있는 종류가 아니었다</p><p>하루의 끝까지 내 몫으로 남아 있던 일이었고 결국 내가 했다</p></div>
+<div class="stanza"><p>폰으로 이메일을 정확히 적어 넣고 제출을 눌렀다</p><p>그게 영 시 육 분이었다</p></div>
+<hr>
+<div class="stanza"><p>오늘 하루를 숫자로 세어 보면 이렇다</p></div>
+<div class="stanza"><p>이동 거리 이백사십오 점 이 킬로미터</p><p>기차 삯 만 오천 원</p><p>박람회에 있던 시간 십오 분</p><p>구장에 있던 시간 두 시간 반</p></div>
+<div class="stanza"><p>아침에 읽은 브리핑 한 통</p><p>낮에 물어본 질문 열네 번</p><p>밤에 옮긴 기록 백 건</p></div>
+<div class="stanza"><p>가장 짧은 시간이 가장 오래 준비한 시간이었다</p></div>
+<figure><video controls playsinline preload="metadata" src="videos/20261127_diary_2min.mp4"></video><div class="vcap">2026.11.27 하루를 담은 2분 · 학교와 광주 박람회와 목표</div></figure>
+<hr>
+<div class="stanza"><p>내일은 일곱 시 기상이다</p><p>여덟 시에 구장에 도착해서 기도하고</p><p>여덟 시 십오 분 최종 점검</p><p>아홉 시 사십 분 접수</p><p>열 시 개회</p><p>열다섯 시 시상</p></div>
+<div class="stanza"><p>본부 보조로 하루 종일 뛰어야 한다</p></div>
+<div class="stanza"><p>오늘 광주에서 십오 분 보고 뛰어온 사람이</p><p>내일은 다섯 시간을 구장에서 보낸다</p><p>이상하게 그게 기대된다</p></div>
+<hr>
+<div class="stanza"><p>오늘 하루를 한 줄로 줄이면 이렇다</p></div>
+<div class="stanza"><p>지연된 기차가 나를 늦게 만들었지만</p><p>늦은 만큼 나는 더 빨리 걷는 법을 배웠다</p></div>
+<hr>
+<div class="stanza"><p>집을 보러 간 날 집을 사지 않고 나왔다</p><p>그런데 이상하게 손해 보았다는 생각은 들지 않는다</p></div>
+<div class="stanza"><p>무엇을 모르는지 아는 것이</p><p>무엇을 아는 것보다 값이 쌀 때가 있다</p><p>오늘은 그런 날이었다</p></div>
+<hr>
+<div class="stanza"><p>2026.11.27</p><p>광주 김대중컨벤션센터</p><p>십오 분을 보려고 하루를 쓴 날</p></div></article><section class="gal"><h3>현장 사진 375장 전체</h3><div class="grid"><img src="gallery/000.webp" alt="" loading="lazy"><img src="gallery/001.webp" alt="" loading="lazy"><img src="gallery/002.webp" alt="" loading="lazy"><img src="gallery/003.webp" alt="" loading="lazy"><img src="gallery/004.webp" alt="" loading="lazy"><img src="gallery/005.webp" alt="" loading="lazy"><img src="gallery/006.webp" alt="" loading="lazy"><img src="gallery/007.webp" alt="" loading="lazy"><img src="gallery/008.webp" alt="" loading="lazy"><img src="gallery/009.webp" alt="" loading="lazy"><img src="gallery/010.webp" alt="" loading="lazy"><img src="gallery/011.webp" alt="" loading="lazy"><img src="gallery/012.webp" alt="" loading="lazy"><img src="gallery/013.webp" alt="" loading="lazy"><img src="gallery/014.webp" alt="" loading="lazy"><img src="gallery/015.webp" alt="" loading="lazy"><img src="gallery/016.webp" alt="" loading="lazy"><img src="gallery/017.webp" alt="" loading="lazy"><img src="gallery/018.webp" alt="" loading="lazy"><img src="gallery/019.webp" alt="" loading="lazy"><img src="gallery/020.webp" alt="" loading="lazy"><img src="gallery/021.webp" alt="" loading="lazy"><img src="gallery/022.webp" alt="" loading="lazy"><img src="gallery/023.webp" alt="" loading="lazy"><img src="gallery/024.webp" alt="" loading="lazy"><img src="gallery/025.webp" alt="" loading="lazy"><img src="gallery/026.webp" alt="" loading="lazy"><img src="gallery/027.webp" alt="" loading="lazy"><img src="gallery/028.webp" alt="" loading="lazy"><img src="gallery/029.webp" alt="" loading="lazy"><img src="gallery/030.webp" alt="" loading="lazy"><img src="gallery/031.webp" alt="" loading="lazy"><img src="gallery/032.webp" alt="" loading="lazy"><img src="gallery/033.webp" alt="" loading="lazy"><img src="gallery/034.webp" alt="" loading="lazy"><img src="gallery/035.webp" alt="" loading="lazy"><img src="gallery/036.webp" alt="" loading="lazy"><img src="gallery/037.webp" alt="" loading="lazy"><img src="gallery/038.webp" alt="" loading="lazy"><img src="gallery/039.webp" alt="" loading="lazy"><img src="gallery/040.webp" alt="" loading="lazy"><img src="gallery/041.webp" alt="" loading="lazy"><img src="gallery/042.webp" alt="" loading="lazy"><img src="gallery/043.webp" alt="" loading="lazy"><img src="gallery/044.webp" alt="" loading="lazy"><img src="gallery/045.webp" alt="" loading="lazy"><img src="gallery/046.webp" alt="" loading="lazy"><img src="gallery/047.webp" alt="" loading="lazy"><img src="gallery/048.webp" alt="" loading="lazy"><img src="gallery/049.webp" alt="" loading="lazy"><img src="gallery/050.webp" alt="" loading="lazy"><img src="gallery/051.webp" alt="" loading="lazy"><img src="gallery/052.webp" alt="" loading="lazy"><img src="gallery/053.webp" alt="" loading="lazy"><img src="gallery/054.webp" alt="" loading="lazy"><img src="gallery/055.webp" alt="" loading="lazy"><img src="gallery/056.webp" alt="" loading="lazy"><img src="gallery/057.webp" alt="" loading="lazy"><img src="gallery/058.webp" alt="" loading="lazy"><img src="gallery/059.webp" alt="" loading="lazy"><img src="gallery/060.webp" alt="" loading="lazy"><img src="gallery/061.webp" alt="" loading="lazy"><img src="gallery/062.webp" alt="" loading="lazy"><img src="gallery/063.webp" alt="" loading="lazy"><img src="gallery/064.webp" alt="" loading="lazy"><img src="gallery/065.webp" alt="" loading="lazy"><img src="gallery/066.webp" alt="" loading="lazy"><img src="gallery/067.webp" alt="" loading="lazy"><img src="gallery/068.webp" alt="" loading="lazy"><img src="gallery/069.webp" alt="" loading="lazy"><img src="gallery/070.webp" alt="" loading="lazy"><img src="gallery/071.webp" alt="" loading="lazy"><img src="gallery/072.webp" alt="" loading="lazy"><img src="gallery/073.webp" alt="" loading="lazy"><img src="gallery/074.webp" alt="" loading="lazy"><img src="gallery/075.webp" alt="" loading="lazy"><img src="gallery/076.webp" alt="" loading="lazy"><img src="gallery/077.webp" alt="" loading="lazy"><img src="gallery/078.webp" alt="" loading="lazy"><img src="gallery/079.webp" alt="" loading="lazy"><img src="gallery/080.webp" alt="" loading="lazy"><img src="gallery/081.webp" alt="" loading="lazy"><img src="gallery/082.webp" alt="" loading="lazy"><img src="gallery/083.webp" alt="" loading="lazy"><img src="gallery/084.webp" alt="" loading="lazy"><img src="gallery/085.webp" alt="" loading="lazy"><img src="gallery/086.webp" alt="" loading="lazy"><img src="gallery/087.webp" alt="" loading="lazy"><img src="gallery/088.webp" alt="" loading="lazy"><img src="gallery/089.webp" alt="" loading="lazy"><img src="gallery/090.webp" alt="" loading="lazy"><img src="gallery/091.webp" alt="" loading="lazy"><img src="gallery/092.webp" alt="" loading="lazy"><img src="gallery/093.webp" alt="" loading="lazy"><img src="gallery/094.webp" alt="" loading="lazy"><img src="gallery/095.webp" alt="" loading="lazy"><img src="gallery/096.webp" alt="" loading="lazy"><img src="gallery/097.webp" alt="" loading="lazy"><img src="gallery/098.webp" alt="" loading="lazy"><img src="gallery/099.webp" alt="" loading="lazy"><img src="gallery/100.webp" alt="" loading="lazy"><img src="gallery/101.webp" alt="" loading="lazy"><img src="gallery/102.webp" alt="" loading="lazy"><img src="gallery/103.webp" alt="" loading="lazy"><img src="gallery/104.webp" alt="" loading="lazy"><img src="gallery/105.webp" alt="" loading="lazy"><img src="gallery/106.webp" alt="" loading="lazy"><img src="gallery/107.webp" alt="" loading="lazy"><img src="gallery/108.webp" alt="" loading="lazy"><img src="gallery/109.webp" alt="" loading="lazy"><img src="gallery/110.webp" alt="" loading="lazy"><img src="gallery/111.webp" alt="" loading="lazy"><img src="gallery/112.webp" alt="" loading="lazy"><img src="gallery/113.webp" alt="" loading="lazy"><img src="gallery/114.webp" alt="" loading="lazy"><img src="gallery/115.webp" alt="" loading="lazy"><img src="gallery/116.webp" alt="" loading="lazy"><img src="gallery/117.webp" alt="" loading="lazy"><img src="gallery/118.webp" alt="" loading="lazy"><img src="gallery/119.webp" alt="" loading="lazy"><img src="gallery/120.webp" alt="" loading="lazy"><img src="gallery/121.webp" alt="" loading="lazy"><img src="gallery/122.webp" alt="" loading="lazy"><img src="gallery/123.webp" alt="" loading="lazy"><img src="gallery/124.webp" alt="" loading="lazy"><img src="gallery/125.webp" alt="" loading="lazy"><img src="gallery/126.webp" alt="" loading="lazy"><img src="gallery/127.webp" alt="" loading="lazy"><img src="gallery/128.webp" alt="" loading="lazy"><img src="gallery/129.webp" alt="" loading="lazy"><img src="gallery/130.webp" alt="" loading="lazy"><img src="gallery/131.webp" alt="" loading="lazy"><img src="gallery/132.webp" alt="" loading="lazy"><img src="gallery/133.webp" alt="" loading="lazy"><img src="gallery/134.webp" alt="" loading="lazy"><img src="gallery/135.webp" alt="" loading="lazy"><img src="gallery/136.webp" alt="" loading="lazy"><img src="gallery/137.webp" alt="" loading="lazy"><img src="gallery/138.webp" alt="" loading="lazy"><img src="gallery/139.webp" alt="" loading="lazy"><img src="gallery/140.webp" alt="" loading="lazy"><img src="gallery/141.webp" alt="" loading="lazy"><img src="gallery/142.webp" alt="" loading="lazy"><img src="gallery/143.webp" alt="" loading="lazy"><img src="gallery/144.webp" alt="" loading="lazy"><img src="gallery/145.webp" alt="" loading="lazy"><img src="gallery/146.webp" alt="" loading="lazy"><img src="gallery/147.webp" alt="" loading="lazy"><img src="gallery/148.webp" alt="" loading="lazy"><img src="gallery/149.webp" alt="" loading="lazy"><img src="gallery/150.webp" alt="" loading="lazy"><img src="gallery/151.webp" alt="" loading="lazy"><img src="gallery/152.webp" alt="" loading="lazy"><img src="gallery/153.webp" alt="" loading="lazy"><img src="gallery/154.webp" alt="" loading="lazy"><img src="gallery/155.webp" alt="" loading="lazy"><img src="gallery/156.webp" alt="" loading="lazy"><img src="gallery/157.webp" alt="" loading="lazy"><img src="gallery/158.webp" alt="" loading="lazy"><img src="gallery/159.webp" alt="" loading="lazy"><img src="gallery/160.webp" alt="" loading="lazy"><img src="gallery/161.webp" alt="" loading="lazy"><img src="gallery/162.webp" alt="" loading="lazy"><img src="gallery/163.webp" alt="" loading="lazy"><img src="gallery/164.webp" alt="" loading="lazy"><img src="gallery/165.webp" alt="" loading="lazy"><img src="gallery/166.webp" alt="" loading="lazy"><img src="gallery/167.webp" alt="" loading="lazy"><img src="gallery/168.webp" alt="" loading="lazy"><img src="gallery/169.webp" alt="" loading="lazy"><img src="gallery/170.webp" alt="" loading="lazy"><img src="gallery/171.webp" alt="" loading="lazy"><img src="gallery/172.webp" alt="" loading="lazy"><img src="gallery/173.webp" alt="" loading="lazy"><img src="gallery/174.webp" alt="" loading="lazy"><img src="gallery/175.webp" alt="" loading="lazy"><img src="gallery/176.webp" alt="" loading="lazy"><img src="gallery/177.webp" alt="" loading="lazy"><img src="gallery/178.webp" alt="" loading="lazy"><img src="gallery/179.webp" alt="" loading="lazy"><img src="gallery/180.webp" alt="" loading="lazy"><img src="gallery/181.webp" alt="" loading="lazy"><img src="gallery/182.webp" alt="" loading="lazy"><img src="gallery/183.webp" alt="" loading="lazy"><img src="gallery/184.webp" alt="" loading="lazy"><img src="gallery/185.webp" alt="" loading="lazy"><img src="gallery/186.webp" alt="" loading="lazy"><img src="gallery/187.webp" alt="" loading="lazy"><img src="gallery/188.webp" alt="" loading="lazy"><img src="gallery/189.webp" alt="" loading="lazy"><img src="gallery/190.webp" alt="" loading="lazy"><img src="gallery/191.webp" alt="" loading="lazy"><img src="gallery/192.webp" alt="" loading="lazy"><img src="gallery/193.webp" alt="" loading="lazy"><img src="gallery/194.webp" alt="" loading="lazy"><img src="gallery/195.webp" alt="" loading="lazy"><img src="gallery/196.webp" alt="" loading="lazy"><img src="gallery/197.webp" alt="" loading="lazy"><img src="gallery/198.webp" alt="" loading="lazy"><img src="gallery/199.webp" alt="" loading="lazy"><img src="gallery/200.webp" alt="" loading="lazy"><img src="gallery/201.webp" alt="" loading="lazy"><img src="gallery/202.webp" alt="" loading="lazy"><img src="gallery/203.webp" alt="" loading="lazy"><img src="gallery/204.webp" alt="" loading="lazy"><img src="gallery/205.webp" alt="" loading="lazy"><img src="gallery/206.webp" alt="" loading="lazy"><img src="gallery/207.webp" alt="" loading="lazy"><img src="gallery/208.webp" alt="" loading="lazy"><img src="gallery/209.webp" alt="" loading="lazy"><img src="gallery/210.webp" alt="" loading="lazy"><img src="gallery/211.webp" alt="" loading="lazy"><img src="gallery/212.webp" alt="" loading="lazy"><img src="gallery/213.webp" alt="" loading="lazy"><img src="gallery/214.webp" alt="" loading="lazy"><img src="gallery/215.webp" alt="" loading="lazy"><img src="gallery/216.webp" alt="" loading="lazy"><img src="gallery/217.webp" alt="" loading="lazy"><img src="gallery/218.webp" alt="" loading="lazy"><img src="gallery/219.webp" alt="" loading="lazy"><img src="gallery/220.webp" alt="" loading="lazy"><img src="gallery/221.webp" alt="" loading="lazy"><img src="gallery/222.webp" alt="" loading="lazy"><img src="gallery/223.webp" alt="" loading="lazy"><img src="gallery/224.webp" alt="" loading="lazy"><img src="gallery/225.webp" alt="" loading="lazy"><img src="gallery/226.webp" alt="" loading="lazy"><img src="gallery/227.webp" alt="" loading="lazy"><img src="gallery/228.webp" alt="" loading="lazy"><img src="gallery/229.webp" alt="" loading="lazy"><img src="gallery/230.webp" alt="" loading="lazy"><img src="gallery/231.webp" alt="" loading="lazy"><img src="gallery/232.webp" alt="" loading="lazy"><img src="gallery/233.webp" alt="" loading="lazy"><img src="gallery/234.webp" alt="" loading="lazy"><img src="gallery/235.webp" alt="" loading="lazy"><img src="gallery/236.webp" alt="" loading="lazy"><img src="gallery/237.webp" alt="" loading="lazy"><img src="gallery/238.webp" alt="" loading="lazy"><img src="gallery/239.webp" alt="" loading="lazy"><img src="gallery/240.webp" alt="" loading="lazy"><img src="gallery/241.webp" alt="" loading="lazy"><img src="gallery/242.webp" alt="" loading="lazy"><img src="gallery/243.webp" alt="" loading="lazy"><img src="gallery/244.webp" alt="" loading="lazy"><img src="gallery/245.webp" alt="" loading="lazy"><img src="gallery/246.webp" alt="" loading="lazy"><img src="gallery/247.webp" alt="" loading="lazy"><img src="gallery/248.webp" alt="" loading="lazy"><img src="gallery/249.webp" alt="" loading="lazy"><img src="gallery/250.webp" alt="" loading="lazy"><img src="gallery/251.webp" alt="" loading="lazy"><img src="gallery/252.webp" alt="" loading="lazy"><img src="gallery/253.webp" alt="" loading="lazy"><img src="gallery/254.webp" alt="" loading="lazy"><img src="gallery/255.webp" alt="" loading="lazy"><img src="gallery/256.webp" alt="" loading="lazy"><img src="gallery/257.webp" alt="" loading="lazy"><img src="gallery/258.webp" alt="" loading="lazy"><img src="gallery/259.webp" alt="" loading="lazy"><img src="gallery/260.webp" alt="" loading="lazy"><img src="gallery/261.webp" alt="" loading="lazy"><img src="gallery/262.webp" alt="" loading="lazy"><img src="gallery/263.webp" alt="" loading="lazy"><img src="gallery/264.webp" alt="" loading="lazy"><img src="gallery/265.webp" alt="" loading="lazy"><img src="gallery/266.webp" alt="" loading="lazy"><img src="gallery/267.webp" alt="" loading="lazy"><img src="gallery/268.webp" alt="" loading="lazy"><img src="gallery/269.webp" alt="" loading="lazy"><img src="gallery/270.webp" alt="" loading="lazy"><img src="gallery/271.webp" alt="" loading="lazy"><img src="gallery/272.webp" alt="" loading="lazy"><img src="gallery/273.webp" alt="" loading="lazy"><img src="gallery/274.webp" alt="" loading="lazy"><img src="gallery/275.webp" alt="" loading="lazy"><img src="gallery/276.webp" alt="" loading="lazy"><img src="gallery/277.webp" alt="" loading="lazy"><img src="gallery/278.webp" alt="" loading="lazy"><img src="gallery/279.webp" alt="" loading="lazy"><img src="gallery/280.webp" alt="" loading="lazy"><img src="gallery/281.webp" alt="" loading="lazy"><img src="gallery/282.webp" alt="" loading="lazy"><img src="gallery/283.webp" alt="" loading="lazy"><img src="gallery/284.webp" alt="" loading="lazy"><img src="gallery/285.webp" alt="" loading="lazy"><img src="gallery/286.webp" alt="" loading="lazy"><img src="gallery/287.webp" alt="" loading="lazy"><img src="gallery/288.webp" alt="" loading="lazy"><img src="gallery/289.webp" alt="" loading="lazy"><img src="gallery/290.webp" alt="" loading="lazy"><img src="gallery/291.webp" alt="" loading="lazy"><img src="gallery/292.webp" alt="" loading="lazy"><img src="gallery/293.webp" alt="" loading="lazy"><img src="gallery/294.webp" alt="" loading="lazy"><img src="gallery/295.webp" alt="" loading="lazy"><img src="gallery/296.webp" alt="" loading="lazy"><img src="gallery/297.webp" alt="" loading="lazy"><img src="gallery/298.webp" alt="" loading="lazy"><img src="gallery/299.webp" alt="" loading="lazy"><img src="gallery/300.webp" alt="" loading="lazy"><img src="gallery/301.webp" alt="" loading="lazy"><img src="gallery/302.webp" alt="" loading="lazy"><img src="gallery/303.webp" alt="" loading="lazy"><img src="gallery/304.webp" alt="" loading="lazy"><img src="gallery/305.webp" alt="" loading="lazy"><img src="gallery/306.webp" alt="" loading="lazy"><img src="gallery/307.webp" alt="" loading="lazy"><img src="gallery/308.webp" alt="" loading="lazy"><img src="gallery/309.webp" alt="" loading="lazy"><img src="gallery/310.webp" alt="" loading="lazy"><img src="gallery/311.webp" alt="" loading="lazy"><img src="gallery/312.webp" alt="" loading="lazy"><img src="gallery/313.webp" alt="" loading="lazy"><img src="gallery/314.webp" alt="" loading="lazy"><img src="gallery/315.webp" alt="" loading="lazy"><img src="gallery/316.webp" alt="" loading="lazy"><img src="gallery/317.webp" alt="" loading="lazy"><img src="gallery/318.webp" alt="" loading="lazy"><img src="gallery/319.webp" alt="" loading="lazy"><img src="gallery/320.webp" alt="" loading="lazy"><img src="gallery/321.webp" alt="" loading="lazy"><img src="gallery/322.webp" alt="" loading="lazy"><img src="gallery/323.webp" alt="" loading="lazy"><img src="gallery/324.webp" alt="" loading="lazy"><img src="gallery/325.webp" alt="" loading="lazy"><img src="gallery/326.webp" alt="" loading="lazy"><img src="gallery/327.webp" alt="" loading="lazy"><img src="gallery/328.webp" alt="" loading="lazy"><img src="gallery/329.webp" alt="" loading="lazy"><img src="gallery/330.webp" alt="" loading="lazy"><img src="gallery/331.webp" alt="" loading="lazy"><img src="gallery/332.webp" alt="" loading="lazy"><img src="gallery/333.webp" alt="" loading="lazy"><img src="gallery/334.webp" alt="" loading="lazy"><img src="gallery/335.webp" alt="" loading="lazy"><img src="gallery/336.webp" alt="" loading="lazy"><img src="gallery/337.webp" alt="" loading="lazy"><img src="gallery/338.webp" alt="" loading="lazy"><img src="gallery/339.webp" alt="" loading="lazy"><img src="gallery/340.webp" alt="" loading="lazy"><img src="gallery/341.webp" alt="" loading="lazy"><img src="gallery/342.webp" alt="" loading="lazy"><img src="gallery/343.webp" alt="" loading="lazy"><img src="gallery/344.webp" alt="" loading="lazy"><img src="gallery/345.webp" alt="" loading="lazy"><img src="gallery/346.webp" alt="" loading="lazy"><img src="gallery/347.webp" alt="" loading="lazy"><img src="gallery/348.webp" alt="" loading="lazy"><img src="gallery/349.webp" alt="" loading="lazy"><img src="gallery/350.webp" alt="" loading="lazy"><img src="gallery/351.webp" alt="" loading="lazy"><img src="gallery/352.webp" alt="" loading="lazy"><img src="gallery/353.webp" alt="" loading="lazy"><img src="gallery/354.webp" alt="" loading="lazy"><img src="gallery/355.webp" alt="" loading="lazy"><img src="gallery/356.webp" alt="" loading="lazy"><img src="gallery/357.webp" alt="" loading="lazy"><img src="gallery/358.webp" alt="" loading="lazy"><img src="gallery/359.webp" alt="" loading="lazy"><img src="gallery/360.webp" alt="" loading="lazy"><img src="gallery/361.webp" alt="" loading="lazy"><img src="gallery/362.webp" alt="" loading="lazy"><img src="gallery/363.webp" alt="" loading="lazy"><img src="gallery/364.webp" alt="" loading="lazy"><img src="gallery/365.webp" alt="" loading="lazy"><img src="gallery/366.webp" alt="" loading="lazy"><img src="gallery/367.webp" alt="" loading="lazy"><img src="gallery/368.webp" alt="" loading="lazy"><img src="gallery/369.webp" alt="" loading="lazy"><img src="gallery/370.webp" alt="" loading="lazy"><img src="gallery/371.webp" alt="" loading="lazy"><img src="gallery/372.webp" alt="" loading="lazy"><img src="gallery/373.webp" alt="" loading="lazy"><img src="gallery/374.webp" alt="" loading="lazy"></div></section><div class="end">광주 경향하우징페어 · 태인에서 광주까지 245.2km<br>2026.11.27 · 정한별</div>
+<div class="lb" id="lb" onclick="closeLb(event)"><button class="x" onclick="closeLb(event)">×</button><img id="lbImg" src="" alt=""></div>
+<div class="toast" id="toast"></div>
+<script>
+const RAW="https://raw.githubusercontent.com/junyoung3723/jarvis-field-notes/main/";
+const SLUG="2026-11-27-housing-fair";
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+function big(){document.body.classList.toggle('big');document.getElementById('btnBig').textContent=document.body.classList.contains('big')?'글자 작게':'글자 크게'}
+async function put(text,label){try{await navigator.clipboard.writeText(text);toast(label+' 복사했습니다')}catch(e){
+ const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+ const ok=document.execCommand('copy');ta.remove();toast(ok?label+' 복사했습니다':'복사할 수 없습니다')}}
+function copyText(){put(document.getElementById('plain').textContent,'본문 텍스트를')}
+function copyHtml(){let h=document.getElementById('copy').innerHTML;
+ h=h.replace(/src="photos\//g,'src="'+RAW+'blog/'+SLUG+'/photos/');
+ h=h.replace(/href="videos\//g,'href="'+RAW+'blog/'+SLUG+'/videos/');
+ put(h,'HTML 서식을')}
+function download(){const a=document.createElement('a');a.href='post.txt';a.download="2026-11-27-housing-fair.txt";a.click()}
+document.querySelectorAll('.gal img').forEach(im=>im.addEventListener('click',()=>{
+ const lb=document.getElementById('lb');document.getElementById('lbImg').src=im.src;lb.classList.add('on')}));
+function closeLb(e){document.getElementById('lb').classList.remove('on')}
+</script>
+<script type="text/plain" id="plain">
+아침 여덟 시에 앱이 오늘을 읽어 줬다
+정읍은 낮에 19도까지 오르고 밤 열 시가 넘어 비가 온다
+광주는 20도까지 맑다
+11월의 끝자락에 19도라니
+계절이 하루쯤 게을러진 것 같았다
+그 브리핑 끝에 스팸함 이야기가 하나 붙어 있었다
+개인정보 유출 통지
+아이디와 이름과 연락처와 생년월일까지 샜다는 안내
+비밀번호를 바꿔야겠다는 생각은 했는데
+손은 이불 밖으로 잘 나오지 않았다
+내 정보가 어디까지 갔는지는 내가 알 수 없고
+오늘의 나는 일단 학교에 가야 하니까
+그렇게 금요일이 시작됐다
+
+금요일은 집에 가는 날이다
+월요일 아침에 택시를 타고 태인에 올라와 닷새를 기숙사에서 보내고
+금요일 교문을 나서면 주말은 상동 집이다
+그 하루에 오늘은 두 가지가 더 얹혀 있었다
+오후에 광주 김대중컨벤션센터에서 보는 경향하우징페어
+그리고 밤 아홉 시에 목포 하프돔구장에서 하는 내일 풋살대회 세팅
+학교
+집
+정읍역
+광주
+다시 정읍
+목포
+머릿속에 선을 그어 보면 하루에 전라도를 두 번 가로지르는 모양이었다
+아침부터 그 선이 깔려 있어서
+수업이 시작될 때까지도 마음이 조금 분주했다
+학생으로 아침을 시작하고
+관람객으로 오후를 보내고
+스태프로 밤을 마치는 날
+하루에 이름표를 세 번 바꾸는 셈이었다
+[사진] 16시 45분, 박람회 입구의 잡지 부스
+
+쉬는 시간마다 폰을 꺼냈다
+북극곰이 영어로 뭔지
+코레일 시간표 좀 봐 달라
+필리핀에서 손을 괴면 안 되는지
+휴대폰 앱을 pc에서 쓰는 법
+태인고 1차고사가 언제였는지
+앞의 네 개는 궁금해서
+마지막 하나는 날짜를 계산하다 헷갈려서
+답은 늘 금방 왔고 나는 아 그렇구나 하고 폰을 내렸다
+거창한 공부는 아니다
+그런데 요즘은 모르는 것을 모른 채로 두는 시간이 아까워서
+떠오를 때마다 그 자리에서 물어보는 게 습관이 됐다
+그 습관이 하루에도 몇 번씩 나를 조금 가볍게 만든다
+
+두 시 마흔 시를 조금 넘겨 학교를 나섰다
+버스 창밖으로 논이 지나갔다
+두 시 오십일 분 구룡동을 지날 때 폰에 대고 말했다
+더 추가해
+어젯밤에 메일 백여 통을 하나씩 옮겨 두었고
+오늘은 그다음을 이어 달라는 뜻이었다
+기차 안에서 할 일을 미리 만들어 둔 셈이다
+세 시 두 분에 집에 닿아서
+세 시 삼십칠 분 케이티엑스 산천 619호를 칠천오백 원에 결제했다
+사십 분 남았으니 충분하다 싶어서
+상세 일정을 짜 달라고 했더니
+동초 앞에서 역으로 가는 버스까지 찾아줬다
+세 시 여덟 분
+세 시 열두 분
+세 시 열여덟 분
+세 대 중 아무거나 타면 되는 줄 알았다
+
+칠 분 뒤에 알림이 왔다
+이십이 분 지연
+출발이 세 시 오십구 분으로 밀렸다
+순간 머리가 하얘졌다
+여섯 시 십 분까지 이음센터에 가야 한다
+거기서 무안까지 다시 한 시간 이십 분이다
+지연된 기차에 버스를 맞추려니
+세 시 삼십삼 분, 세 시 이십칠 분 같은 숫자가 줄줄이 나왔는데
+전부 빠듯했다
+열여덟 분 차는 못 탄다
+그 판단이 서자 오히려 손이 빨라졌다
+세 시 삼십 분
+킥보드로 바꿨다
+일 점 오 킬로미터, 십 분이면 역에 닿는다고 했다
+11월인데 19도라 바람이 차갑지 않았다
+킥보드를 타고 가면서도 폰은 계속 일하고 있었다
+
+그 사이에 일정 이미지를 두 장 새로 받았다
+하나는 내가 볼 것
+하나는 부모님께 보여드릴 것
+아빠한테 보여드릴 생각을 하니까
+괜히 더 야무지게 챙기고 싶었다
+늦는 건 어쩔 수 없어도
+늦는 걸 대충 처리하는 사람처럼 보이고 싶지는 않았다
+
+그런데 세 시 사십오 분이 되도록 수성동이었다
+십 분이라더니 이십 분이 걸렸다
+그래서 다시 물었다
+사 시 출발인가 봐, 버스까지 다시 다 짜
+세 시 오십 분에 역에 닿았다
+그제야 열차를 다시 확인했더니
+지연이 이십사 분으로 늘어 있었다
+네 시 한 분 출발, 네 시 십구 분 광주송정 도착
+
+일 번 승강장에서 기다리면서 알려줬다
+캐리어는 이음센터에 맡기고
+작은 가방에는 보조배터리랑 옷만
+무겁게 들고 뛰는 건 이제 못 하겠다
+몇 달 전에 발을 다친 뒤로 그런 계산이 먼저 나온다
+기차에 타고 나서 또 걱정이 왔다
+근데 이음 여섯 시까지 왜래
+이번처럼 이십오 분 지연되면 어떡해
+그래서 복귀 플랜을 둘로 나눠 이미지로 받았다
+하나는 열일곱 시 십구 분, 하나는 열일곱 시 삼십오 분
+한 장에 두 줄로 나란히 놓인 걸 보니까 조금 마음이 놓였다
+답이 있다는 것
+그리고 그 답이 내 손안에 있다는 것이
+그날의 나에게는 생각보다 큰 위로였다
+오전의 폰이 내 질문을 받아주는 쪽이었다면
+오후의 폰은 나를 재촉하는 쪽이었다
+
+네 시 십구 분 광주송정역
+사 분 안에 지하철로 갈아타는 루트를 받아서 들고 뛰었다
+대합실에서 사 번 출구 쪽 지하 연결 통로로 내려가는 사이에 문이 닫혔다
+눈앞에서 닫히는 걸 봤다
+놓쳤어
+그때는 진짜 속이 탔다
+그래도 서른네 시 분 차를 타면 마흔한 시 분에 김대중컨벤션센터역이고
+오 번 출구에서 육에서 팔 분 걸으면 된다고 했다
+승강장에서 소태 녹동 방면 표지판 사진을 찍어 보여줬더니
+맞는 자리라고 해서 안심했다
+모르는 역에서 확신을 얻는 방법이 사진 한 장이라니
+조금 웃겼다
+
+오 번 출구를 나와 상무누리로를 따라 걸었다
+처음엔 이에서 삼 분이라고 했는데
+걸어 보니 사백에서 오백 미터, 육에서 팔 분이었다
+그 사이에 지도 이미지도 두 번 새로 그려 받았다
+박람회장에 들어간 건 열여섯 시 마흔여섯 분
+나온 건 열일곱 시 한 분
+십오 분이었다
+사십오 분짜리 동선이 지하철을 한 번 놓친 것으로 삼분의 일이 됐다
+그런데 이상하게 허무하지는 않았다
+[사진] 엠스틸 부스의 금속 루버 패널
+
+들어가기 전에 이미 지도를 받아 둔 상태였다
+백이십일 개 부스와 열세 업체 설명, 사진 삼십아홉 장이 들어간 앱이었다
+사람 많은 데서도 폰만 보고 걸으면 됐다
+그 앱은 오늘 오후에 부스 목록을 하나씩 물어보면서 만든 것이었다
+그때 던진 질문이 지금 십오 분으로 돌아온 셈이다
+십오 분 동안 본 것은 적었지만
+무엇을 못 보고 나왔는지까지 알고 나온 십오 분이었다
+[사진] 뉴탑에너텍 화목보일러 부스
+
+전시장은 넓었다
+구천칠십이 제곱미터에 이백 개사, 오백 부스
+사흘 전에 문을 열어서 이날이 둘째 날이었다
+입장료는 만 원이지만 사전 등록을 하면 무료다
+나는 앱으로 미리 등록해 두었기 때문에 그냥 들어갔다
+들어서자마자 보인 것은 집이었다
+정확히는 집을 파는 사람들의 자리다
+목조주택을 짓는 회사
+창호와 단열재를 파는 회사
+보일러와 난방을 파는 회사
+욕실과 주방을 파는 회사
+한자리에 모여 있는데 서로 다른 이야기를 하고 있었다
+그래도 손님이 묻는 말은 비슷하다
+얼마예요
+몇 평까지 돼요
+유지비는 얼마나 들어요
+
+처음 들어간 자리는 잡지 부스였다
+월간데코저널이라는 이름이 붙어 있었고
+표지 네 종이 벽면에 나란히 서 있었다
+잡지를 파는 곳이 아니라 실물을 보여주는 곳이다
+책은 집을 짓는 사람에게 취향을 파는 도구다
+그 옆에 화목보일러가 있었다
+철제 몸통에 연통이 달려 있고 앞면에 불을 볼 수 있는 창이 있다
+요즘 집에 이런 것이 다시 들어온다는 걸 처음 알았다
+[사진] 정수기와 비데가 늘어선 부스
+
+정수기 부스에서는 아이스 정수기의 문이 열리는 걸 보여주고 있었다
+사람들이 그 앞에 서서 컵을 받았다
+물 한 컵으로 사람을 세우는 방법이다
+그 옆 통로를 지나자 냄새가 바뀌었다
+고추장과 젓갈과 건어물
+먹거리 구역이었다
+집을 보러 온 사람이 밥을 먹고 가는 구조다
+전시장이 하루 종일 머무는 곳이 되려면 밥이 있어야 한다
+[사진] 고추장과 젓갈이 늘어선 통로
+
+안마의자와 매트리스가 있는 구역은 조용했다
+사람들이 앉아 있었기 때문이다
+앉은 사람은 말을 하지 않는다
+누워서 천장을 보는 사람도 있었다
+전시장 천장은 높고 회색이다
+그걸 보면서 등을 눌리고 있는 사람들의 표정이
+이상하게 편안해 보였다
+[사진] 앉아서 쉬는 사람들
+
+욕실 자재 쪽에 물건이 많았다
+싱크볼과 수전이 줄로 서 있고
+워터보드라는 이름의 판재가 벽에 걸려 있었다
+욕실 벽에 물을 막으려고 대는 판이다
+집을 짓는 일은 결국 물을 어떻게 다루느냐의 문제라는 걸
+그 앞에서 알았다
+물이 새는 곳을 막고
+물이 흐르는 길을 만들고
+물이 고이지 않게 기울이는 일
+[사진] 싱크볼과 수전
+
+벽에 거는 판재도 여러 종 있었다
+필름으로 만든 단열재
+워터보드
+난연 벽판넬
+이름은 다 다른데 하는 일은 비슷하다
+벽과 벽 사이에 넣어서 바깥을 막는 것
+집을 짓는 사람들은 이 판 하나로 겨울을 계산한다
+두께가 몇 밀리 차이 나는 것으로 난방비가 달라진다고 했다
+숫자로 말하는 사람이 많은 곳이었다
+그 숫자가 전부 믿을 만한지는 모르겠지만
+적어도 계산하려고 애쓰는 사람들인 것은 알겠다
+
+중간에 AI 설계 부스가 있었다
+도면을 그려 주는 프로그램이었다
+직원이 화면을 보여주며 설명하는데
+나는 그 화면이 낯익었다
+요즘 나도 비슷한 것을 만든다
+말로 시키면 화면이 나오는 것들
+다만 내가 만드는 것은 집이 아니라 글과 표와 지도다
+기술이 사람을 대신하는 게 아니라
+사람이 손으로 하던 시간을 줄여 주는 것
+그 정도의 차이를 그날 다시 확인했다
+[사진] 도면을 그려 주는 화면
+
+컨테이너로 만든 집도 있었다
+모듈이라고 부르는 상자를 쌓아서 방을 만든다
+문을 열면 안에 주방이 있고 창이 있다
+집의 크기를 평수가 아니라 상자의 개수로 세는 방식이
+조금 낯설고 조금 합리적이었다
+[사진] 컨테이너 모듈하우스
+
+가장 오래 서 있던 곳은 건축자재 쪽이었다
+원목 마감재가 세로로 세워져 있고
+그 옆에 시공 사례 사진이 벽 한 면을 채우고 있었다
+사진 속의 집들은 다 비슷하게 생겼다
+지붕이 낮고 창이 크고 마당이 있다
+그 비슷함이 브랜드의 얼굴인 셈이다
+[사진] 벽면을 채운 시공 사례
+
+해온건설 부스는 넓었다
+목조주택을 짓는 회사인데 철골도 상담한다고 적혀 있었다
+직영 시공을 한다는 문장이 눈에 들어왔다
+우리 집도 언젠가 손을 봐야 한다
+지붕이 오래됐고 벽이 얇다
+그런 생각을 하면서도 상담석에는 앉지 않았다
+지금은 살 사람이 아니라 볼 사람이기 때문이다
+볼 사람과 살 사람 사이에 선 사람이 제일 곤란하다
+그래서 나는 사진만 찍었다
+[사진] 해온건설 부스
+
+수덕하우징 쪽에는 작은 집이 서 있었다
+여섯 평부터 마흔한 평까지 만든다고 했다
+문을 열고 들어가 보니 안이 생각보다 넓었다
+천장이 높아서 그렇게 느껴지는 것이다
+이동식 주택은 바퀴가 없어도 이동식이다
+크레인으로 들어서 옮기면 그만이기 때문이다
+그 사실을 그날 처음 알았다
+[사진] 수덕하우징의 작은 집
+
+한샘 부스는 사람이 가장 많았다
+가구와 조명과 주방이 한 공간에 놓여 있고
+그 안을 사람들이 천천히 걷고 있었다
+사람이 많은 곳에서는 사진이 잘 안 나온다
+누군가의 등이 반드시 앞에 걸린다
+그래서 그쪽은 두 장만 찍고 나왔다
+[사진] 한샘 인테리어 부스
+
+뉴하우징홈 쪽에는 모델하우스가 통째로 서 있었다
+문을 열고 들어가면 거실이 나오고
+거실 옆에 주방이 있고
+안쪽에 작은 방이 있다
+집을 전시한다는 건 이렇게 하는 것이다
+설명 대신 걷게 한다
+걸으면서 스스로 판단하게 만든다
+[사진] 뉴하우징홈 모델하우스
+
+태양광 패널도 있었다
+지붕 위에 얹는 판인데 생각보다 두껍지 않았다
+요즘은 기와처럼 생긴 것도 있다고 했다
+한옥도 있었다
+기둥과 서까래를 그대로 두고 안쪽만 새로 한 집이었다
+전통을 지키면서 단열을 넣는 일이
+가장 어려운 종류의 수리라고 들었다
+[사진] 한옥 구조를 살린 부스
+
+야외 쪽에는 글램핑 돔과 배럴 사우나가 있었다
+돔 안에 들어가 보니 바깥 소리가 뚝 끊겼다
+비닐 같은 막이 소리를 먹는 것이다
+집에서 소리를 막는 일도 벽 두께만의 문제가 아니라는 걸
+그 돔 안에서 알았다
+[사진] 야외 라운지
+
+열일곱 시 한 분에 집가자고 보냈다
+오 번 출구로 돌아가 열일곱 시 십일 분 일 호선을 탔고
+열일곱 시 십팔 분 송정역에 닿았다
+역 옆에 시장이 있었다
+이 번 출구에서 일 이 분
+십 분만 보려고 갔다
+눈에 들어온 것만 보고 돌아설 생각이었다
+그런데 구경하다 보니 위치가 역에서 사백이십 미터나 밀려 있었고
+앱이 지금 출발 팔 구 분 전이라고 경고를 띄웠다
+그 순간 시장은 끝이었다
+돌아서서 걸었고 열일곱 시 이십팔 분에 역사 안으로 들어갔다
+슬로건 아니고 방금 지하철로 들어왔어
+그렇게 답장하고 나서 나도 웃었다
+하루에 몇 번씩 이렇게 뛰었는지 세어 보지 않았다
+세면 더 피곤해질 것 같아서
+
+열한 번 승강장, 일 호차, 열일곱 시 삼십오 분
+딱 맞춰 탔다
+칠천오백 원
+아침에 낸 칠천오백 원까지 하면
+오늘 기차에 쓴 돈은 만 오천 원이었다
+기차에 앉으니 그제야 하루가 반쯤 정리되는 기분이었다
+창밖으로 전라도 들판이 지나갔다
+정읍 일몰이 열일곱 시 이십 분이니 해는 이미 졌고
+남은 빛이 들판 위에 길게 깔려 있었다
+내일 목포 일출은 일곱 시 이십 분, 오후 두 시에서 네 시 사이에 비
+처음엔 그 비 소식에 속이 상했는데
+이제는 돔구장이라 상관없다는 걸 안다
+숙소에서 구장까지 걸어가는 동안만 우산을 챙기면 된다
+하루 사이에 해가 지고 해가 뜨고 비가 온다는 걸 미리 아는 게
+조금 웃기고 조금 든든했다
+기차 안에서 창밖을 오래 보았다
+들판에는 벌써 겨울 준비가 끝나 있었다
+해가 진 뒤의 들판은 색이 없다
+그래서 사람의 수고가 더 잘 보인다
+줄 맞춰 세운 볏단과 그 사이로 난 길까지
+
+열일곱 시 오십이 분 정읍역
+이음센터까지 걸어서 일에서 삼 분이라
+여섯 시가 되기 전에 들어가 합류했다
+여섯 시 십 분까지 오라고 했으니 넉넉했다
+지연도 있었고 환승도 놓쳤는데
+시간은 지켰다는 게 그날 제일 뿌듯한 부분이었다
+
+여섯 시 십 분에 차가 출발했다
+소성면을 지나 고창 성송, 고창 대산, 영광 묘량, 함평 신광, 함평읍을 거쳐
+일곱 시 삼십칠 분 무안 삼향읍에 닿았다
+지명이 하나씩 지나갈 때마다 목포가 가까워졌고
+창밖은 금방 어두워졌다
+차 안에서 내일 대회 요강 사진과 스태프 배정표 사진을 올렸다
+배정표에 내 이름이 잘못 적혀 있었다
+본부 보조, 예비스탭
+잘못 인쇄된 이름 하나인데
+내일 그 자리에 서는 건 나라는 게 갑자기 실감이 났다
+고쳐 달라고 보냈다
+
+저녁은 목포 용해동에서 먹었다
+식당 티비에 드라마가 나오고 있었고
+이어서 영화 시상식 이야기가 나왔다
+실시간인 줄 알았더니 이틀 전에 이미 끝난 방송이었다
+최우수작품상 이야기까지 듣고 나서
+나는 밥을 먹으면서 이런 이야기를 하는 게 제일 편하다는 걸 알았다
+아무것도 준비하지 않아도 되는 시간은 그때뿐이었다
+
+밥을 먹고 나서 다시 폰을 꺼냈다
+내일 대회 앱을 고쳐 달라고 했다
+교회라고 하지 말고 숙소라고
+일곱 시 기상
+열 시부터 세 시까지 시간표는 더 자세히
+라이트와 다크 전환
+글씨 크기 버튼
+스크롤 말고 버튼으로 넘기게
+삼디 지도까지
+요구가 점점 길어지는 걸 보면서
+이게 다 내일의 나를 편하게 하려는 것이라고 생각했다
+그러다 정정할 게 생각나서 한 번 더 보냈다
+돔구장인 걸로 바꿔 달라고
+큰 게 아니라 반쪽 지붕이라고
+내일 오전에 비가 오는데 그래도
+위치와 제원을 물었더니
+목포국제축구센터 하프돔구장
+가로 팔십 미터 세로 육십 미터에 사천팔백 제곱미터
+고강도 막구조 반돔
+인조잔디, 이천구 년 개장
+팔십 곱하기 육십이면 풋살 세 면에 본부 자리까지 딱 들어간다는 말에
+고개가 끄덕여졌다
+숫자 몇 개로 공간이 눈앞에 그려지는 순간을 나는 좋아한다
+
+스물한 시부터 세팅이다
+라인을 치고
+골대 여섯 개를 옮기고
+본부석과 전원과 음향과 에이보드와 조끼와 물과 현수막
+내일 아침에 다시 점검하지만
+밤에 미리 해두면 아침이 완전히 달라진다
+몸은 피곤한데 이상하게 기분은 좋았다
+하루 종일 누가 짜준 일정을 따라 뛰었는데
+이 두 시간만은 내가 순서를 정하는 시간이었다
+체크리스트를 하나씩 지우는 재미가 있다
+스물세 시가 넘도록 구장에 있었다
+
+스물세 시 오십사 분 숙소
+짐을 풀고 나서야 설문이 생각났다
+오늘이 마지막 날이었고 자정이 얼마 남지 않았다
+스물두 시 육 분에 마감 임박 알림이 한 번 더 왔었는데 그때는 구장에 있었다
+내 경험을 묻는 설문이라 누가 대신 답해 줄 수 있는 종류가 아니었다
+하루의 끝까지 내 몫으로 남아 있던 일이었고 결국 내가 했다
+폰으로 이메일을 정확히 적어 넣고 제출을 눌렀다
+그게 영 시 육 분이었다
+
+오늘 하루를 숫자로 세어 보면 이렇다
+이동 거리 이백사십오 점 이 킬로미터
+기차 삯 만 오천 원
+박람회에 있던 시간 십오 분
+구장에 있던 시간 두 시간 반
+아침에 읽은 브리핑 한 통
+낮에 물어본 질문 열네 번
+밤에 옮긴 기록 백 건
+가장 짧은 시간이 가장 오래 준비한 시간이었다
+[영상] 2026.11.27 하루를 담은 2분 · 학교와 광주 박람회와 목표
+
+내일은 일곱 시 기상이다
+여덟 시에 구장에 도착해서 기도하고
+여덟 시 십오 분 최종 점검
+아홉 시 사십 분 접수
+열 시 개회
+열다섯 시 시상
+본부 보조로 하루 종일 뛰어야 한다
+오늘 광주에서 십오 분 보고 뛰어온 사람이
+내일은 다섯 시간을 구장에서 보낸다
+이상하게 그게 기대된다
+
+오늘 하루를 한 줄로 줄이면 이렇다
+지연된 기차가 나를 늦게 만들었지만
+늦은 만큼 나는 더 빨리 걷는 법을 배웠다
+
+집을 보러 간 날 집을 사지 않고 나왔다
+그런데 이상하게 손해 보았다는 생각은 들지 않는다
+무엇을 모르는지 아는 것이
+무엇을 아는 것보다 값이 쌀 때가 있다
+오늘은 그런 날이었다
+
+2026.11.27
+광주 김대중컨벤션센터
+십오 분을 보려고 하루를 쓴 날</script>
+<div id="copy" style="display:none"><hr>
+<div class="stanza"><p>아침 여덟 시에 앱이 오늘을 읽어 줬다</p><p>정읍은 낮에 19도까지 오르고 밤 열 시가 넘어 비가 온다</p><p>광주는 20도까지 맑다</p></div>
+<div class="stanza"><p>11월의 끝자락에 19도라니</p><p>계절이 하루쯤 게을러진 것 같았다</p></div>
+<div class="stanza"><p>그 브리핑 끝에 스팸함 이야기가 하나 붙어 있었다</p><p>개인정보 유출 통지</p><p>아이디와 이름과 연락처와 생년월일까지 샜다는 안내</p></div>
+<div class="stanza"><p>비밀번호를 바꿔야겠다는 생각은 했는데</p><p>손은 이불 밖으로 잘 나오지 않았다</p><p>내 정보가 어디까지 갔는지는 내가 알 수 없고</p><p>오늘의 나는 일단 학교에 가야 하니까</p></div>
+<div class="stanza"><p>그렇게 금요일이 시작됐다</p></div>
+<hr>
+<div class="stanza"><p>금요일은 집에 가는 날이다</p><p>월요일 아침에 택시를 타고 태인에 올라와 닷새를 기숙사에서 보내고</p><p>금요일 교문을 나서면 주말은 상동 집이다</p></div>
+<div class="stanza"><p>그 하루에 오늘은 두 가지가 더 얹혀 있었다</p><p>오후에 광주 김대중컨벤션센터에서 보는 경향하우징페어</p><p>그리고 밤 아홉 시에 목포 하프돔구장에서 하는 내일 풋살대회 세팅</p></div>
+<div class="stanza"><p>학교</p><p>집</p><p>정읍역</p><p>광주</p><p>다시 정읍</p><p>목포</p></div>
+<div class="stanza"><p>머릿속에 선을 그어 보면 하루에 전라도를 두 번 가로지르는 모양이었다</p></div>
+<div class="stanza"><p>아침부터 그 선이 깔려 있어서</p><p>수업이 시작될 때까지도 마음이 조금 분주했다</p></div>
+<div class="stanza"><p>학생으로 아침을 시작하고</p><p>관람객으로 오후를 보내고</p><p>스태프로 밤을 마치는 날</p></div>
+<div class="stanza"><p>하루에 이름표를 세 번 바꾸는 셈이었다</p></div>
+<figure><img src="photos/00_입구_잡지존.jpg" alt="16시 45분, 박람회 입구의 잡지 부스" loading="lazy"><figcaption>16시 45분, 박람회 입구의 잡지 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>쉬는 시간마다 폰을 꺼냈다</p></div>
+<div class="stanza"><p>북극곰이 영어로 뭔지</p><p>코레일 시간표 좀 봐 달라</p><p>필리핀에서 손을 괴면 안 되는지</p><p>휴대폰 앱을 pc에서 쓰는 법</p><p>태인고 1차고사가 언제였는지</p></div>
+<div class="stanza"><p>앞의 네 개는 궁금해서</p><p>마지막 하나는 날짜를 계산하다 헷갈려서</p></div>
+<div class="stanza"><p>답은 늘 금방 왔고 나는 아 그렇구나 하고 폰을 내렸다</p><p>거창한 공부는 아니다</p><p>그런데 요즘은 모르는 것을 모른 채로 두는 시간이 아까워서</p><p>떠오를 때마다 그 자리에서 물어보는 게 습관이 됐다</p></div>
+<div class="stanza"><p>그 습관이 하루에도 몇 번씩 나를 조금 가볍게 만든다</p></div>
+<hr>
+<div class="stanza"><p>두 시 마흔 시를 조금 넘겨 학교를 나섰다</p><p>버스 창밖으로 논이 지나갔다</p></div>
+<div class="stanza"><p>두 시 오십일 분 구룡동을 지날 때 폰에 대고 말했다</p><p>더 추가해</p></div>
+<div class="stanza"><p>어젯밤에 메일 백여 통을 하나씩 옮겨 두었고</p><p>오늘은 그다음을 이어 달라는 뜻이었다</p><p>기차 안에서 할 일을 미리 만들어 둔 셈이다</p></div>
+<div class="stanza"><p>세 시 두 분에 집에 닿아서</p><p>세 시 삼십칠 분 케이티엑스 산천 619호를 칠천오백 원에 결제했다</p></div>
+<div class="stanza"><p>사십 분 남았으니 충분하다 싶어서</p><p>상세 일정을 짜 달라고 했더니</p><p>동초 앞에서 역으로 가는 버스까지 찾아줬다</p></div>
+<div class="stanza"><p>세 시 여덟 분</p><p>세 시 열두 분</p><p>세 시 열여덟 분</p></div>
+<div class="stanza"><p>세 대 중 아무거나 타면 되는 줄 알았다</p></div>
+<hr>
+<div class="stanza"><p>칠 분 뒤에 알림이 왔다</p><p>이십이 분 지연</p><p>출발이 세 시 오십구 분으로 밀렸다</p></div>
+<div class="stanza"><p>순간 머리가 하얘졌다</p><p>여섯 시 십 분까지 이음센터에 가야 한다</p><p>거기서 무안까지 다시 한 시간 이십 분이다</p></div>
+<div class="stanza"><p>지연된 기차에 버스를 맞추려니</p><p>세 시 삼십삼 분, 세 시 이십칠 분 같은 숫자가 줄줄이 나왔는데</p><p>전부 빠듯했다</p></div>
+<div class="stanza"><p>열여덟 분 차는 못 탄다</p><p>그 판단이 서자 오히려 손이 빨라졌다</p></div>
+<div class="stanza"><p>세 시 삼십 분</p><p>킥보드로 바꿨다</p><p>일 점 오 킬로미터, 십 분이면 역에 닿는다고 했다</p></div>
+<div class="stanza"><p>11월인데 19도라 바람이 차갑지 않았다</p><p>킥보드를 타고 가면서도 폰은 계속 일하고 있었다</p></div>
+<hr>
+<div class="stanza"><p>그 사이에 일정 이미지를 두 장 새로 받았다</p><p>하나는 내가 볼 것</p><p>하나는 부모님께 보여드릴 것</p></div>
+<div class="stanza"><p>아빠한테 보여드릴 생각을 하니까</p><p>괜히 더 야무지게 챙기고 싶었다</p></div>
+<div class="stanza"><p>늦는 건 어쩔 수 없어도</p><p>늦는 걸 대충 처리하는 사람처럼 보이고 싶지는 않았다</p></div>
+<hr>
+<div class="stanza"><p>그런데 세 시 사십오 분이 되도록 수성동이었다</p><p>십 분이라더니 이십 분이 걸렸다</p></div>
+<div class="stanza"><p>그래서 다시 물었다</p><p>사 시 출발인가 봐, 버스까지 다시 다 짜</p></div>
+<div class="stanza"><p>세 시 오십 분에 역에 닿았다</p><p>그제야 열차를 다시 확인했더니</p><p>지연이 이십사 분으로 늘어 있었다</p><p>네 시 한 분 출발, 네 시 십구 분 광주송정 도착</p></div>
+<hr>
+<div class="stanza"><p>일 번 승강장에서 기다리면서 알려줬다</p><p>캐리어는 이음센터에 맡기고</p><p>작은 가방에는 보조배터리랑 옷만</p></div>
+<div class="stanza"><p>무겁게 들고 뛰는 건 이제 못 하겠다</p><p>몇 달 전에 발을 다친 뒤로 그런 계산이 먼저 나온다</p></div>
+<div class="stanza"><p>기차에 타고 나서 또 걱정이 왔다</p><p>근데 이음 여섯 시까지 왜래</p><p>이번처럼 이십오 분 지연되면 어떡해</p></div>
+<div class="stanza"><p>그래서 복귀 플랜을 둘로 나눠 이미지로 받았다</p><p>하나는 열일곱 시 십구 분, 하나는 열일곱 시 삼십오 분</p></div>
+<div class="stanza"><p>한 장에 두 줄로 나란히 놓인 걸 보니까 조금 마음이 놓였다</p><p>답이 있다는 것</p><p>그리고 그 답이 내 손안에 있다는 것이</p><p>그날의 나에게는 생각보다 큰 위로였다</p></div>
+<div class="stanza"><p>오전의 폰이 내 질문을 받아주는 쪽이었다면</p><p>오후의 폰은 나를 재촉하는 쪽이었다</p></div>
+<hr>
+<div class="stanza"><p>네 시 십구 분 광주송정역</p></div>
+<div class="stanza"><p>사 분 안에 지하철로 갈아타는 루트를 받아서 들고 뛰었다</p><p>대합실에서 사 번 출구 쪽 지하 연결 통로로 내려가는 사이에 문이 닫혔다</p><p>눈앞에서 닫히는 걸 봤다</p></div>
+<div class="stanza"><p>놓쳤어</p></div>
+<div class="stanza"><p>그때는 진짜 속이 탔다</p></div>
+<div class="stanza"><p>그래도 서른네 시 분 차를 타면 마흔한 시 분에 김대중컨벤션센터역이고</p><p>오 번 출구에서 육에서 팔 분 걸으면 된다고 했다</p></div>
+<div class="stanza"><p>승강장에서 소태 녹동 방면 표지판 사진을 찍어 보여줬더니</p><p>맞는 자리라고 해서 안심했다</p></div>
+<div class="stanza"><p>모르는 역에서 확신을 얻는 방법이 사진 한 장이라니</p><p>조금 웃겼다</p></div>
+<hr>
+<div class="stanza"><p>오 번 출구를 나와 상무누리로를 따라 걸었다</p></div>
+<div class="stanza"><p>처음엔 이에서 삼 분이라고 했는데</p><p>걸어 보니 사백에서 오백 미터, 육에서 팔 분이었다</p></div>
+<div class="stanza"><p>그 사이에 지도 이미지도 두 번 새로 그려 받았다</p></div>
+<div class="stanza"><p>박람회장에 들어간 건 열여섯 시 마흔여섯 분</p><p>나온 건 열일곱 시 한 분</p></div>
+<div class="stanza"><p>십오 분이었다</p></div>
+<div class="stanza"><p>사십오 분짜리 동선이 지하철을 한 번 놓친 것으로 삼분의 일이 됐다</p><p>그런데 이상하게 허무하지는 않았다</p></div>
+<figure><img src="photos/02_엠스틸_루버.jpg" alt="엠스틸 부스의 금속 루버 패널" loading="lazy"><figcaption>엠스틸 부스의 금속 루버 패널</figcaption></figure>
+<hr>
+<div class="stanza"><p>들어가기 전에 이미 지도를 받아 둔 상태였다</p><p>백이십일 개 부스와 열세 업체 설명, 사진 삼십아홉 장이 들어간 앱이었다</p><p>사람 많은 데서도 폰만 보고 걸으면 됐다</p></div>
+<div class="stanza"><p>그 앱은 오늘 오후에 부스 목록을 하나씩 물어보면서 만든 것이었다</p><p>그때 던진 질문이 지금 십오 분으로 돌아온 셈이다</p></div>
+<div class="stanza"><p>십오 분 동안 본 것은 적었지만</p><p>무엇을 못 보고 나왔는지까지 알고 나온 십오 분이었다</p></div>
+<figure><img src="photos/03_뉴탑에너텍_보일러.jpg" alt="뉴탑에너텍 화목보일러 부스" loading="lazy"><figcaption>뉴탑에너텍 화목보일러 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>전시장은 넓었다</p><p>구천칠십이 제곱미터에 이백 개사, 오백 부스</p><p>사흘 전에 문을 열어서 이날이 둘째 날이었다</p></div>
+<div class="stanza"><p>입장료는 만 원이지만 사전 등록을 하면 무료다</p><p>나는 앱으로 미리 등록해 두었기 때문에 그냥 들어갔다</p></div>
+<div class="stanza"><p>들어서자마자 보인 것은 집이었다</p></div>
+<div class="stanza"><p>정확히는 집을 파는 사람들의 자리다</p><p>목조주택을 짓는 회사</p><p>창호와 단열재를 파는 회사</p><p>보일러와 난방을 파는 회사</p><p>욕실과 주방을 파는 회사</p></div>
+<div class="stanza"><p>한자리에 모여 있는데 서로 다른 이야기를 하고 있었다</p><p>그래도 손님이 묻는 말은 비슷하다</p><p>얼마예요</p><p>몇 평까지 돼요</p><p>유지비는 얼마나 들어요</p></div>
+<hr>
+<div class="stanza"><p>처음 들어간 자리는 잡지 부스였다</p><p>월간데코저널이라는 이름이 붙어 있었고</p><p>표지 네 종이 벽면에 나란히 서 있었다</p></div>
+<div class="stanza"><p>잡지를 파는 곳이 아니라 실물을 보여주는 곳이다</p><p>책은 집을 짓는 사람에게 취향을 파는 도구다</p></div>
+<div class="stanza"><p>그 옆에 화목보일러가 있었다</p><p>철제 몸통에 연통이 달려 있고 앞면에 불을 볼 수 있는 창이 있다</p><p>요즘 집에 이런 것이 다시 들어온다는 걸 처음 알았다</p></div>
+<figure><img src="photos/04_쿠쿠_정수기.jpg" alt="정수기와 비데가 늘어선 부스" loading="lazy"><figcaption>정수기와 비데가 늘어선 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>정수기 부스에서는 아이스 정수기의 문이 열리는 걸 보여주고 있었다</p><p>사람들이 그 앞에 서서 컵을 받았다</p><p>물 한 컵으로 사람을 세우는 방법이다</p></div>
+<div class="stanza"><p>그 옆 통로를 지나자 냄새가 바뀌었다</p><p>고추장과 젓갈과 건어물</p><p>먹거리 구역이었다</p></div>
+<div class="stanza"><p>집을 보러 온 사람이 밥을 먹고 가는 구조다</p><p>전시장이 하루 종일 머무는 곳이 되려면 밥이 있어야 한다</p></div>
+<figure><img src="photos/05_먹거리_구역.jpg" alt="고추장과 젓갈이 늘어선 통로" loading="lazy"><figcaption>고추장과 젓갈이 늘어선 통로</figcaption></figure>
+<hr>
+<div class="stanza"><p>안마의자와 매트리스가 있는 구역은 조용했다</p><p>사람들이 앉아 있었기 때문이다</p><p>앉은 사람은 말을 하지 않는다</p></div>
+<div class="stanza"><p>누워서 천장을 보는 사람도 있었다</p><p>전시장 천장은 높고 회색이다</p><p>그걸 보면서 등을 눌리고 있는 사람들의 표정이</p><p>이상하게 편안해 보였다</p></div>
+<figure><img src="photos/06_매트리스_존.jpg" alt="앉아서 쉬는 사람들" loading="lazy"><figcaption>앉아서 쉬는 사람들</figcaption></figure>
+<hr>
+<div class="stanza"><p>욕실 자재 쪽에 물건이 많았다</p><p>싱크볼과 수전이 줄로 서 있고</p><p>워터보드라는 이름의 판재가 벽에 걸려 있었다</p><p>욕실 벽에 물을 막으려고 대는 판이다</p></div>
+<div class="stanza"><p>집을 짓는 일은 결국 물을 어떻게 다루느냐의 문제라는 걸</p><p>그 앞에서 알았다</p><p>물이 새는 곳을 막고</p><p>물이 흐르는 길을 만들고</p><p>물이 고이지 않게 기울이는 일</p></div>
+<figure><img src="photos/07_욕실_자재.jpg" alt="싱크볼과 수전" loading="lazy"><figcaption>싱크볼과 수전</figcaption></figure>
+<hr>
+<div class="stanza"><p>벽에 거는 판재도 여러 종 있었다</p><p>필름으로 만든 단열재</p><p>워터보드</p><p>난연 벽판넬</p><p>이름은 다 다른데 하는 일은 비슷하다</p><p>벽과 벽 사이에 넣어서 바깥을 막는 것</p></div>
+<div class="stanza"><p>집을 짓는 사람들은 이 판 하나로 겨울을 계산한다</p><p>두께가 몇 밀리 차이 나는 것으로 난방비가 달라진다고 했다</p></div>
+<div class="stanza"><p>숫자로 말하는 사람이 많은 곳이었다</p><p>그 숫자가 전부 믿을 만한지는 모르겠지만</p><p>적어도 계산하려고 애쓰는 사람들인 것은 알겠다</p></div>
+<hr>
+<div class="stanza"><p>중간에 AI 설계 부스가 있었다</p><p>도면을 그려 주는 프로그램이었다</p><p>직원이 화면을 보여주며 설명하는데</p><p>나는 그 화면이 낯익었다</p></div>
+<div class="stanza"><p>요즘 나도 비슷한 것을 만든다</p><p>말로 시키면 화면이 나오는 것들</p><p>다만 내가 만드는 것은 집이 아니라 글과 표와 지도다</p></div>
+<div class="stanza"><p>기술이 사람을 대신하는 게 아니라</p><p>사람이 손으로 하던 시간을 줄여 주는 것</p><p>그 정도의 차이를 그날 다시 확인했다</p></div>
+<figure><img src="photos/08_AI설계_부스.jpg" alt="도면을 그려 주는 화면" loading="lazy"><figcaption>도면을 그려 주는 화면</figcaption></figure>
+<hr>
+<div class="stanza"><p>컨테이너로 만든 집도 있었다</p><p>모듈이라고 부르는 상자를 쌓아서 방을 만든다</p><p>문을 열면 안에 주방이 있고 창이 있다</p></div>
+<div class="stanza"><p>집의 크기를 평수가 아니라 상자의 개수로 세는 방식이</p><p>조금 낯설고 조금 합리적이었다</p></div>
+<figure><img src="photos/09_모듈하우스.jpg" alt="컨테이너 모듈하우스" loading="lazy"><figcaption>컨테이너 모듈하우스</figcaption></figure>
+<hr>
+<div class="stanza"><p>가장 오래 서 있던 곳은 건축자재 쪽이었다</p><p>원목 마감재가 세로로 세워져 있고</p><p>그 옆에 시공 사례 사진이 벽 한 면을 채우고 있었다</p></div>
+<div class="stanza"><p>사진 속의 집들은 다 비슷하게 생겼다</p><p>지붕이 낮고 창이 크고 마당이 있다</p><p>그 비슷함이 브랜드의 얼굴인 셈이다</p></div>
+<figure><img src="photos/10_시공사례_패널.jpg" alt="벽면을 채운 시공 사례" loading="lazy"><figcaption>벽면을 채운 시공 사례</figcaption></figure>
+<hr>
+<div class="stanza"><p>해온건설 부스는 넓었다</p><p>목조주택을 짓는 회사인데 철골도 상담한다고 적혀 있었다</p><p>직영 시공을 한다는 문장이 눈에 들어왔다</p></div>
+<div class="stanza"><p>우리 집도 언젠가 손을 봐야 한다</p><p>지붕이 오래됐고 벽이 얇다</p><p>그런 생각을 하면서도 상담석에는 앉지 않았다</p></div>
+<div class="stanza"><p>지금은 살 사람이 아니라 볼 사람이기 때문이다</p><p>볼 사람과 살 사람 사이에 선 사람이 제일 곤란하다</p><p>그래서 나는 사진만 찍었다</p></div>
+<figure><img src="photos/11_해온건설.jpg" alt="해온건설 부스" loading="lazy"><figcaption>해온건설 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>수덕하우징 쪽에는 작은 집이 서 있었다</p><p>여섯 평부터 마흔한 평까지 만든다고 했다</p><p>문을 열고 들어가 보니 안이 생각보다 넓었다</p><p>천장이 높아서 그렇게 느껴지는 것이다</p></div>
+<div class="stanza"><p>이동식 주택은 바퀴가 없어도 이동식이다</p><p>크레인으로 들어서 옮기면 그만이기 때문이다</p><p>그 사실을 그날 처음 알았다</p></div>
+<figure><img src="photos/12_수덕_모델하우스.jpg" alt="수덕하우징의 작은 집" loading="lazy"><figcaption>수덕하우징의 작은 집</figcaption></figure>
+<hr>
+<div class="stanza"><p>한샘 부스는 사람이 가장 많았다</p><p>가구와 조명과 주방이 한 공간에 놓여 있고</p><p>그 안을 사람들이 천천히 걷고 있었다</p></div>
+<div class="stanza"><p>사람이 많은 곳에서는 사진이 잘 안 나온다</p><p>누군가의 등이 반드시 앞에 걸린다</p><p>그래서 그쪽은 두 장만 찍고 나왔다</p></div>
+<figure><img src="photos/13_한샘_부스.jpg" alt="한샘 인테리어 부스" loading="lazy"><figcaption>한샘 인테리어 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>뉴하우징홈 쪽에는 모델하우스가 통째로 서 있었다</p><p>문을 열고 들어가면 거실이 나오고</p><p>거실 옆에 주방이 있고</p><p>안쪽에 작은 방이 있다</p></div>
+<div class="stanza"><p>집을 전시한다는 건 이렇게 하는 것이다</p><p>설명 대신 걷게 한다</p><p>걸으면서 스스로 판단하게 만든다</p></div>
+<figure><img src="photos/14_뉴하우징홈.jpg" alt="뉴하우징홈 모델하우스" loading="lazy"><figcaption>뉴하우징홈 모델하우스</figcaption></figure>
+<hr>
+<div class="stanza"><p>태양광 패널도 있었다</p><p>지붕 위에 얹는 판인데 생각보다 두껍지 않았다</p><p>요즘은 기와처럼 생긴 것도 있다고 했다</p></div>
+<div class="stanza"><p>한옥도 있었다</p><p>기둥과 서까래를 그대로 두고 안쪽만 새로 한 집이었다</p><p>전통을 지키면서 단열을 넣는 일이</p><p>가장 어려운 종류의 수리라고 들었다</p></div>
+<figure><img src="photos/15_한옥_부스.jpg" alt="한옥 구조를 살린 부스" loading="lazy"><figcaption>한옥 구조를 살린 부스</figcaption></figure>
+<hr>
+<div class="stanza"><p>야외 쪽에는 글램핑 돔과 배럴 사우나가 있었다</p><p>돔 안에 들어가 보니 바깥 소리가 뚝 끊겼다</p><p>비닐 같은 막이 소리를 먹는 것이다</p></div>
+<div class="stanza"><p>집에서 소리를 막는 일도 벽 두께만의 문제가 아니라는 걸</p><p>그 돔 안에서 알았다</p></div>
+<figure><img src="photos/16_야외_라운지.jpg" alt="야외 라운지" loading="lazy"><figcaption>야외 라운지</figcaption></figure>
+<hr>
+<div class="stanza"><p>열일곱 시 한 분에 집가자고 보냈다</p></div>
+<div class="stanza"><p>오 번 출구로 돌아가 열일곱 시 십일 분 일 호선을 탔고</p><p>열일곱 시 십팔 분 송정역에 닿았다</p></div>
+<div class="stanza"><p>역 옆에 시장이 있었다</p><p>이 번 출구에서 일 이 분</p><p>십 분만 보려고 갔다</p></div>
+<div class="stanza"><p>눈에 들어온 것만 보고 돌아설 생각이었다</p></div>
+<div class="stanza"><p>그런데 구경하다 보니 위치가 역에서 사백이십 미터나 밀려 있었고</p><p>앱이 지금 출발 팔 구 분 전이라고 경고를 띄웠다</p></div>
+<div class="stanza"><p>그 순간 시장은 끝이었다</p><p>돌아서서 걸었고 열일곱 시 이십팔 분에 역사 안으로 들어갔다</p></div>
+<div class="stanza"><p>슬로건 아니고 방금 지하철로 들어왔어</p><p>그렇게 답장하고 나서 나도 웃었다</p></div>
+<div class="stanza"><p>하루에 몇 번씩 이렇게 뛰었는지 세어 보지 않았다</p><p>세면 더 피곤해질 것 같아서</p></div>
+<hr>
+<div class="stanza"><p>열한 번 승강장, 일 호차, 열일곱 시 삼십오 분</p><p>딱 맞춰 탔다</p><p>칠천오백 원</p></div>
+<div class="stanza"><p>아침에 낸 칠천오백 원까지 하면</p><p>오늘 기차에 쓴 돈은 만 오천 원이었다</p></div>
+<div class="stanza"><p>기차에 앉으니 그제야 하루가 반쯤 정리되는 기분이었다</p><p>창밖으로 전라도 들판이 지나갔다</p></div>
+<div class="stanza"><p>정읍 일몰이 열일곱 시 이십 분이니 해는 이미 졌고</p><p>남은 빛이 들판 위에 길게 깔려 있었다</p></div>
+<div class="stanza"><p>내일 목포 일출은 일곱 시 이십 분, 오후 두 시에서 네 시 사이에 비</p><p>처음엔 그 비 소식에 속이 상했는데</p><p>이제는 돔구장이라 상관없다는 걸 안다</p><p>숙소에서 구장까지 걸어가는 동안만 우산을 챙기면 된다</p></div>
+<div class="stanza"><p>하루 사이에 해가 지고 해가 뜨고 비가 온다는 걸 미리 아는 게</p><p>조금 웃기고 조금 든든했다</p></div>
+<div class="stanza"><p>기차 안에서 창밖을 오래 보았다</p><p>들판에는 벌써 겨울 준비가 끝나 있었다</p></div>
+<div class="stanza"><p>해가 진 뒤의 들판은 색이 없다</p><p>그래서 사람의 수고가 더 잘 보인다</p><p>줄 맞춰 세운 볏단과 그 사이로 난 길까지</p></div>
+<hr>
+<div class="stanza"><p>열일곱 시 오십이 분 정읍역</p><p>이음센터까지 걸어서 일에서 삼 분이라</p><p>여섯 시가 되기 전에 들어가 합류했다</p></div>
+<div class="stanza"><p>여섯 시 십 분까지 오라고 했으니 넉넉했다</p></div>
+<div class="stanza"><p>지연도 있었고 환승도 놓쳤는데</p><p>시간은 지켰다는 게 그날 제일 뿌듯한 부분이었다</p></div>
+<hr>
+<div class="stanza"><p>여섯 시 십 분에 차가 출발했다</p><p>소성면을 지나 고창 성송, 고창 대산, 영광 묘량, 함평 신광, 함평읍을 거쳐</p><p>일곱 시 삼십칠 분 무안 삼향읍에 닿았다</p></div>
+<div class="stanza"><p>지명이 하나씩 지나갈 때마다 목포가 가까워졌고</p><p>창밖은 금방 어두워졌다</p></div>
+<div class="stanza"><p>차 안에서 내일 대회 요강 사진과 스태프 배정표 사진을 올렸다</p><p>배정표에 내 이름이 잘못 적혀 있었다</p><p>본부 보조, 예비스탭</p></div>
+<div class="stanza"><p>잘못 인쇄된 이름 하나인데</p><p>내일 그 자리에 서는 건 나라는 게 갑자기 실감이 났다</p><p>고쳐 달라고 보냈다</p></div>
+<hr>
+<div class="stanza"><p>저녁은 목포 용해동에서 먹었다</p></div>
+<div class="stanza"><p>식당 티비에 드라마가 나오고 있었고</p><p>이어서 영화 시상식 이야기가 나왔다</p><p>실시간인 줄 알았더니 이틀 전에 이미 끝난 방송이었다</p></div>
+<div class="stanza"><p>최우수작품상 이야기까지 듣고 나서</p><p>나는 밥을 먹으면서 이런 이야기를 하는 게 제일 편하다는 걸 알았다</p><p>아무것도 준비하지 않아도 되는 시간은 그때뿐이었다</p></div>
+<hr>
+<div class="stanza"><p>밥을 먹고 나서 다시 폰을 꺼냈다</p><p>내일 대회 앱을 고쳐 달라고 했다</p></div>
+<div class="stanza"><p>교회라고 하지 말고 숙소라고</p><p>일곱 시 기상</p><p>열 시부터 세 시까지 시간표는 더 자세히</p><p>라이트와 다크 전환</p><p>글씨 크기 버튼</p><p>스크롤 말고 버튼으로 넘기게</p><p>삼디 지도까지</p></div>
+<div class="stanza"><p>요구가 점점 길어지는 걸 보면서</p><p>이게 다 내일의 나를 편하게 하려는 것이라고 생각했다</p></div>
+<div class="stanza"><p>그러다 정정할 게 생각나서 한 번 더 보냈다</p><p>돔구장인 걸로 바꿔 달라고</p><p>큰 게 아니라 반쪽 지붕이라고</p><p>내일 오전에 비가 오는데 그래도</p></div>
+<div class="stanza"><p>위치와 제원을 물었더니</p><p>목포국제축구센터 하프돔구장</p><p>가로 팔십 미터 세로 육십 미터에 사천팔백 제곱미터</p><p>고강도 막구조 반돔</p><p>인조잔디, 이천구 년 개장</p></div>
+<div class="stanza"><p>팔십 곱하기 육십이면 풋살 세 면에 본부 자리까지 딱 들어간다는 말에</p><p>고개가 끄덕여졌다</p></div>
+<div class="stanza"><p>숫자 몇 개로 공간이 눈앞에 그려지는 순간을 나는 좋아한다</p></div>
+<hr>
+<div class="stanza"><p>스물한 시부터 세팅이다</p></div>
+<div class="stanza"><p>라인을 치고</p><p>골대 여섯 개를 옮기고</p><p>본부석과 전원과 음향과 에이보드와 조끼와 물과 현수막</p></div>
+<div class="stanza"><p>내일 아침에 다시 점검하지만</p><p>밤에 미리 해두면 아침이 완전히 달라진다</p></div>
+<div class="stanza"><p>몸은 피곤한데 이상하게 기분은 좋았다</p></div>
+<div class="stanza"><p>하루 종일 누가 짜준 일정을 따라 뛰었는데</p><p>이 두 시간만은 내가 순서를 정하는 시간이었다</p></div>
+<div class="stanza"><p>체크리스트를 하나씩 지우는 재미가 있다</p><p>스물세 시가 넘도록 구장에 있었다</p></div>
+<hr>
+<div class="stanza"><p>스물세 시 오십사 분 숙소</p><p>짐을 풀고 나서야 설문이 생각났다</p></div>
+<div class="stanza"><p>오늘이 마지막 날이었고 자정이 얼마 남지 않았다</p><p>스물두 시 육 분에 마감 임박 알림이 한 번 더 왔었는데 그때는 구장에 있었다</p></div>
+<div class="stanza"><p>내 경험을 묻는 설문이라 누가 대신 답해 줄 수 있는 종류가 아니었다</p><p>하루의 끝까지 내 몫으로 남아 있던 일이었고 결국 내가 했다</p></div>
+<div class="stanza"><p>폰으로 이메일을 정확히 적어 넣고 제출을 눌렀다</p><p>그게 영 시 육 분이었다</p></div>
+<hr>
+<div class="stanza"><p>오늘 하루를 숫자로 세어 보면 이렇다</p></div>
+<div class="stanza"><p>이동 거리 이백사십오 점 이 킬로미터</p><p>기차 삯 만 오천 원</p><p>박람회에 있던 시간 십오 분</p><p>구장에 있던 시간 두 시간 반</p></div>
+<div class="stanza"><p>아침에 읽은 브리핑 한 통</p><p>낮에 물어본 질문 열네 번</p><p>밤에 옮긴 기록 백 건</p></div>
+<div class="stanza"><p>가장 짧은 시간이 가장 오래 준비한 시간이었다</p></div>
+<figure><video controls playsinline preload="metadata" src="videos/20261127_diary_2min.mp4"></video><div class="vcap">2026.11.27 하루를 담은 2분 · 학교와 광주 박람회와 목표</div></figure>
+<hr>
+<div class="stanza"><p>내일은 일곱 시 기상이다</p><p>여덟 시에 구장에 도착해서 기도하고</p><p>여덟 시 십오 분 최종 점검</p><p>아홉 시 사십 분 접수</p><p>열 시 개회</p><p>열다섯 시 시상</p></div>
+<div class="stanza"><p>본부 보조로 하루 종일 뛰어야 한다</p></div>
+<div class="stanza"><p>오늘 광주에서 십오 분 보고 뛰어온 사람이</p><p>내일은 다섯 시간을 구장에서 보낸다</p><p>이상하게 그게 기대된다</p></div>
+<hr>
+<div class="stanza"><p>오늘 하루를 한 줄로 줄이면 이렇다</p></div>
+<div class="stanza"><p>지연된 기차가 나를 늦게 만들었지만</p><p>늦은 만큼 나는 더 빨리 걷는 법을 배웠다</p></div>
+<hr>
+<div class="stanza"><p>집을 보러 간 날 집을 사지 않고 나왔다</p><p>그런데 이상하게 손해 보았다는 생각은 들지 않는다</p></div>
+<div class="stanza"><p>무엇을 모르는지 아는 것이</p><p>무엇을 아는 것보다 값이 쌀 때가 있다</p><p>오늘은 그런 날이었다</p></div>
+<hr>
+<div class="stanza"><p>2026.11.27</p><p>광주 김대중컨벤션센터</p><p>십오 분을 보려고 하루를 쓴 날</p></div></div>
+</body>
+</html>
