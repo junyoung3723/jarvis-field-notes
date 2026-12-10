@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<title>사흘의 첫날</title>
+<style>
+:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
+--serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
+.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.bar-in .sp{flex:1}
+.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
+.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
+.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
+body.big article{font-size:19px;line-height:2.15}
+article p{margin:0;text-align:center;word-break:keep-all}
+article .stanza{margin:0 0 26px}
+article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
+figure{margin:34px 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
+figure video{width:100%;height:auto;border-radius:3px;background:#000}
+figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
+.nav a{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
+font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
+</style><script>
+function big(){document.body.classList.toggle('big')}
+function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
+function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-04-28-first-exam/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
+</script>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
+<button class="btn" onclick="big()">글자 크게</button>
+<button class="btn" onclick="copyText()">텍스트 복사</button>
+<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
+<a class="btn" href="post.txt" download>원고</a>
+</div></div>
+<header class="head">
+<div class="kicker">2026.04.28</div>
+<h1>사흘의 첫날</h1>
+<div class="sub">4월 28일 화요일 · 1차고사 3일</div>
+<div class="rule"></div>
+<div class="meta">사진 7장 · 영상 0편 · 본문 3,246자 · 약 5분</div>
+</header><article><div class="stanza"><p>4월 28일 화요일이었다</p><p>1차고사의 첫날이었다</p><p>아침 기온은 11도였고 낮에는 15도까지 올라갔다</p><p>하루 종일 흐렸고 비는 오지 않았다</p><p>바람은 하루 종일 불었다</p><p>일출은 5시 44분이고 일몰은 7시 16분이었다</p><p>낮의 길이는 13시간 32분이었다</p><p>4월의 끝은 낮이 길다</p><p>낮이 긴 날은 시험 보기에 좋다</p><p>해가 늦게 지면 하루가 아직 남아 있다고 느껴진다</p></div>
+<div class="stanza"><p>전날 오후에 체육대회가 있었다</p><p>경기에서 이기고 나서 박수를 요청받았다</p><p>선생님이 치킨을 주겠다고 했다</p><p>물을 마시러 가기 전에 시험을 잘 보라는 말을 들었다</p><p>체육대회에 꼭 나오라는 말도 같이 들었다</p><p>시험을 잘 보라는 말과 체육대회에 나오라는 말은 반대말처럼 들린다</p><p>둘 다 하라는 뜻이다</p><p>그래서 둘 다 하기로 했다</p><p>시합을 앞두고는 조심히 준비하라는 말도 있었다</p><p>준비를 조심히 하라는 말은 대개 다치지 말라는 뜻이다</p></div>
+<hr>
+<div class="stanza"><p>고사 첫날 새벽 1시 30분에 한국지리 정리를 시작했다</p><p>1시 58분에 첫 노트가 만들어졌다</p><p>30분이 안 되는 시간에 나온 노트였다</p><p>첫 주제는 지리 정보 체계와 지역 조사였다</p><p>지리 정보 체계는 재난과 재해를 예측하고 환경 변화를 파악하는 데에 쓰인다</p><p>지도에 정보를 겹쳐 놓는 방식이다</p><p>겹쳐 놓으면 보이지 않던 것이 보인다</p><p>지역 조사의 순서는 네 단계다</p><p>계획을 세우고 지리 정보를 모으고 분석하고 보고서를 쓴다</p><p>정보를 모으는 일은 실내 조사와 야외 조사로 나뉜다</p><p>실내 조사를 먼저 하는 이유는 밖에 나가기 전에 무엇을 볼지 정해야 하기 때문이다</p><p>정하지 않고 나가면 보이는 것만 보고 온다</p><p>보이는 것만 보고 오면 조사가 아니라 산책이 된다</p></div>
+<div class="stanza"><p>한반도는 주로 변성암으로 이루어져 있다</p><p>고생대에 조선 누층군이 쌓였고 그 위에 평안 누층군이 쌓였다</p><p>조선 누층군은 석회암이고 평안 누층군은 석탄이다</p><p>석회암은 물에 녹고 석탄은 탄다</p><p>같은 땅에서 서로 다른 것이 나오는 이유는 쌓인 시기가 다르기 때문이다</p><p>중생대에는 화강암이 올라왔고 공룡 발자국이 남았다</p><p>공룡 발자국은 화강암이 아니라 그 위에 쌓인 퇴적층에 남는다</p><p>발자국이 남으려면 무른 땅이 필요하다</p><p>그래서 발자국은 단단한 땅에서 나오지 않는다</p><p>신생대에는 갈탄이 만들어졌다</p></div>
+<div class="stanza"><p>한반도의 지질 구조선은 세 번의 변동을 지나 만들어졌다</p><p>송림 변동은 랴오둥 방향이고 대보 조산 운동은 중국 방향이고 불국사 변동은 경상도 방향이다</p><p>방향이 다르면 산맥의 방향도 달라진다</p><p>그래서 한반도의 산맥은 한 방향으로만 뻗어 있지 않다</p><p>신생대 제3기의 경동성 요곡 운동이 동고서저를 만들었다</p><p>동쪽이 높고 서쪽이 낮은 지형이다</p><p>동쪽이 높으니 동쪽에서 시작한 물은 서쪽으로 간다</p><p>그래서 큰 강은 대부분 서쪽으로 흐른다</p></div>
+<div class="stanza"><p>산지는 75퍼센트이고 저산성 산지가 많다</p><p>높지 않은 산이 많다는 것은 사람이 사는 땅이 그만큼 많다는 뜻이다</p><p>고위평탄면이 생겨서 그 위에서 오렌지 농업이 발달했다</p><p>높은 곳에 평평한 땅이 있으면 그 위에 무엇을 심을지 정할 수 있다</p><p>평평하지 않으면 심을 수 있는 것이 적어진다</p><p>돌산은 화강암이고 흑산은 변성암이다</p><p>설악산과 금강산과 북한산이 화강암이고 지리산과 덕유산이 변성암이다</p><p>산의 색이 다른 이유가 여기에 있다</p><p>화강암은 밝고 변성암은 어둡다</p><p>사진으로 본 산의 인상은 대개 이 차이다</p></div>
+<div class="stanza"><p>2시 9분에 두 번째 노트가 만들어졌다</p><p>백두산의 산록부는 경사가 완만하고 정상에는 천지가 있다</p><p>천지는 화구가 함몰되어 생긴 칼데라 호수다</p><p>물이 차면 칼데라 호가 되고 물이 없으면 칼데라 분지가 된다</p><p>같은 지형이 물을 담으면 호수가 되고 담지 않으면 분지가 된다</p><p>이름이 두 개인 이유는 물 때문이다</p><p>울릉도의 나리 분지도 칼데라 분지이고 그 안에 알봉이라는 이중 화산이 있다</p><p>분지 안에 다시 화산이 있는 지형은 흔하지 않다</p><p>한라산의 백록담은 칼데라 호가 아니라 화구에 빗물이 고인 화구호다</p><p>함몰해서 생긴 것과 고여서 생긴 것은 다르다</p><p>제주도에는 오름이라는 작은 기생 화산이 많다</p><p>오름은 작아서 지도에서 잘 보이지 않는다</p><p>작은 것은 지도에 안 나오고 지도에 안 나오는 것은 시험에 안 나온다</p><p>울릉도는 종 모양이고 경사가 가파르다</p></div>
+<div class="stanza"><p>2시 17분에 세 번째 노트가 만들어졌다</p><p>철원은 현무암 지대인데 한탄강 물로 논농사를 짓는다</p><p>현무암 지대는 물이 잘 빠져서 논농사가 어렵다</p><p>그런데 강물을 끌어오면 논이 된다</p><p>땅이 아니라 물이 농사를 정한다는 것을 보여 주는 사례다</p><p>용암 대지는 유동성이 큰 현무암이 열하 분출해서 만들어졌다</p><p>열하 분출은 틈으로 흘러나오는 분출이다</p><p>폭발하지 않고 흐르면 넓게 퍼진다</p><p>그래서 용암 대지는 평평하다</p><p>카르스트 지형은 석회암이 빗물과 지하수에 녹아서 생긴다</p><p>돌리네는 물이 잘 빠져서 밭농사에 쓰인다</p><p>물이 빠지는 땅에는 물을 싫어하는 작물을 심는다</p><p>석회암 동굴에는 종유석과 석순과 석주가 생긴다</p><p>천장에서 자란 것이 종유석이고 바닥에서 자란 것이 석순이고 둘이 만나면 석주가 된다</p><p>석회암 지역에는 시멘트 공업이 발달한다</p><p>석회암이 시멘트의 원료이기 때문이다</p></div>
+<div class="stanza"><p>새벽 2시가 넘어 노트를 덮었다</p><p>한 시간이 안 되는 사이에 세 개의 노트가 만들어졌다</p><p>노트를 만드는 속도와 외우는 속도는 다르다</p><p>만드는 것은 빠르고 외우는 것은 느리다</p><p>그래서 시험 전날 밤은 노트를 만드는 밤이 아니라 노트를 덮는 밤이어야 한다</p><p>그런데 나는 그날 밤에 만들었다</p><p>만들면서 읽었으니 두 번 한 셈이다</p><p>두 번 한 셈이 들은 셈은 아니다</p></div>
+<hr>
+<div class="stanza"><p>아침 7시 16분에 급식실에 앉았다</p><p>배식판에 밥과 토마토와 반찬과 국이 있었다</p><p>그 시간에 급식실은 비어 있었다</p><p>의자가 테이블 양쪽에 가지런히 놓여 있었고 불만 켜져 있었다</p><p>비어 있는 급식실은 교실보다 크게 보인다</p><p>사람이 없으면 공간이 커지는 것이 아니라 커진 것처럼 보인다</p><p>그날은 첫날이라 다들 일찍 왔을 텐데 그 시간에는 아무도 없었다</p><p>7시 16분은 이르지 않다</p><p>남들보다 조금 이른 시간은 늘 조용하다</p><p>조용한 시간에 먹은 밥은 빨리 끝난다</p><p>시끄러운 곳에서는 말을 하느라 밥이 늦게 끝난다</p></div>
+<figure><img src="media/01_아침_배식판.jpg" alt="4월 28일 7시 16분. 고사 첫날 아침 배식판." loading="lazy"><figcaption>4월 28일 7시 16분. 고사 첫날 아침 배식판.</figcaption></figure>
+<figure><img src="media/02_빈_급식실.jpg" alt="4월 28일 7시 16분. 아직 아무도 없는 급식실." loading="lazy"><figcaption>4월 28일 7시 16분. 아직 아무도 없는 급식실.</figcaption></figure>
+<div class="stanza"><p>첫날 시험은 세계사와 대수였다</p><p>세계사는 1단원과 2단원이 범위였다</p><p>인류의 출현과 문명 그리고 지역 세계의 역사다</p><p>오스트랄로피테쿠스에서 호모 사피엔스로 넘어오는 부분과 신석기 혁명과 4대 문명이 그 안에 있었다</p><p>신석기 혁명은 농사를 시작한 일이다</p><p>농사를 시작하면 한곳에 머물게 되고 머물면 마을이 생긴다</p><p>마을이 생기면 물건을 모으게 되고 모은 것은 남의 것이 된다</p><p>문명은 그렇게 시작된다</p><p>외운 것을 쓰는 시험은 손이 먼저 지친다</p><p>대수는 계산이 많다</p><p>계산은 손이 하고 나는 손을 본다</p><p>검산을 한 번 더 하면 시간이 모자라고 검산을 빼면 마음이 놓이지 않는다</p><p>그래서 절반만 검산했다</p><p>절반만 검산하는 것은 절반만 안심하는 것과 같다</p></div>
+<hr>
+<div class="stanza"><p>시험이 끝난 6시 4분에 하늘을 찍었다</p><p>구름이 물결처럼 덮여 있었다</p><p>그런 구름은 하루 종일 흐린 날의 저녁에 잘 생긴다</p><p>6시 5분에 한 장 더 찍었다</p><p>해가 지는 쪽이 노래지고 있었다</p><p>일몰은 7시 16분이었으니 그때는 아직 해가 남아 있었다</p><p>해가 남아 있는데도 하늘이 어두운 날이 있다</p><p>구름이 해를 가리면 하루가 일찍 끝난다</p><p>하늘이 어두워지는 것과 해가 지는 것은 다르다</p><p>해가 지는 것은 시간이고 어두워지는 것은 날씨다</p><p>시험도 그렇다</p><p>끝난 것과 어두워진 것은 다르다</p></div>
+<figure><img src="media/03_고사_끝난_하늘.jpg" alt="4월 28일 18시 4분. 고사 첫날이 끝난 뒤의 하늘." loading="lazy"><figcaption>4월 28일 18시 4분. 고사 첫날이 끝난 뒤의 하늘.</figcaption></figure>
+<figure><img src="media/04_해질_무렵.jpg" alt="4월 28일 18시 5분. 해가 지는 쪽이 노래지던 하늘." loading="lazy"><figcaption>4월 28일 18시 5분. 해가 지는 쪽이 노래지던 하늘.</figcaption></figure>
+<hr>
+<div class="stanza"><p>둘째 날은 문학과 화학이었다</p><p>셋째 날은 윤리와 영어였다</p><p>사흘에 여섯 과목이다</p><p>과목이 여섯이면 하루에 둘씩이다</p><p>하루에 둘은 많지 않다</p><p>많지 않은데도 사흘은 길다</p><p>아침이 세 번 오고 저녁이 세 번 오기 때문이다</p><p>시험은 과목으로 세고 기억은 아침으로 센다</p></div>
+<div class="stanza"><p>4월 30일 아침 7시 23분에 다시 배식판을 찍었다</p><p>사흘째 아침이었다</p><p>옆자리에 앉은 사람의 무릎이 사진 가장자리에 걸렸다</p><p>그날 아침 기온은 10도였고 하늘은 맑았다</p><p>사흘 중에 가장 맑은 아침이 마지막 날에 왔다</p><p>마지막 날의 날씨가 좋으면 시험이 조금 가벼워진다</p><p>가벼워지는 것은 실력이 아니라 기분이다</p><p>기분이 실력을 데리고 가는 날이 있다</p></div>
+<figure><img src="media/05_사흘째_아침.jpg" alt="4월 30일 7시 23분. 사흘째 아침 배식판." loading="lazy"><figcaption>4월 30일 7시 23분. 사흘째 아침 배식판.</figcaption></figure>
+<div class="stanza"><p>시험이 끝나고 3시 36분에 라면을 먹었다</p><p>종이 그릇에 담긴 라면이었고 국물이 빨갛았다</p><p>국물이 빨간 라면은 먹는 동안에는 좋고 먹고 나면 후회한다</p><p>후회를 알면서도 고르는 것이 있다</p><p>라면은 그런 것 중에 하나다</p></div>
+<figure><img src="media/06_라면_한_그릇.jpg" alt="4월 30일 15시 36분. 시험이 끝난 뒤의 라면." loading="lazy"><figcaption>4월 30일 15시 36분. 시험이 끝난 뒤의 라면.</figcaption></figure>
+<div class="stanza"><p>4시 41분에는 가게에 앉아 있었다</p><p>벽에 차밭 사진이 길게 이어져 붙어 있었다</p><p>계단처럼 이어진 초록 줄이 사진 안에 있었다</p><p>사진 앞에 붉은 소파가 놓여 있었다</p><p>차밭은 사진으로만 봤다</p><p>사진으로 본 것은 언제 봤다고 말할 수 없다</p><p>그래서 벽에 붙은 사진은 기억이 아니라 배경이 된다</p><p>배경은 오래 봐도 기억되지 않는다</p><p>대신 나중에 그 장소를 떠올리면 배경이 먼저 생각난다</p></div>
+<figure><img src="media/07_차밭_사진_앞.jpg" alt="4월 30일 16시 41분. 차밭 사진이 붙은 벽과 소파." loading="lazy"><figcaption>4월 30일 16시 41분. 차밭 사진이 붙은 벽과 소파.</figcaption></figure>
+<hr>
+<div class="stanza"><p>사흘 동안 시험을 봤다</p><p>첫날 아침에는 급식실이 비어 있었고 마지막 날 아침에는 옆자리에 누가 앉아 있었다</p><p>사흘은 그런 차이로 남는다</p><p>시험지에 쓴 것은 잊어도 그날 아침에 누가 옆에 있었는지는 남는다</p><p>기록은 답보다 자리를 오래 기억한다</p></div>
+<div class="stanza"><p>시험이 끝난 4월 30일 저녁에는 공연 관람이 달력에 적혀 있었다</p><p>시험 다음에 공연이 있으면 시험이 빨리 끝난 것처럼 느껴진다</p><p>끝난 일 뒤에 다른 일이 있으면 끝난 것이 분명해진다</p><p>그래서 사람들은 끝난 뒤에 약속을 잡는다</p></div>
+<div class="stanza"><p>2026.4.28</p><p>화요일</p><p>흐림</p><p>태인</p><p>11도에서 15도</p><p>1차고사 첫날</p><p>한국지리 노트 세 개를 만든 새벽</p></div></article>
+<div class="end">2026-04-28 · 태인</div>
+<div class="nav"><a href="../2026-04-26-mandalart/">← 여든한 칸</a><a href="../2026-07-01-final-exam/">1학기 2차고사 →</a></div>
+<div class="toast" id="toast"></div>
+</body></html>
