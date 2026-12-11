@@ -50,8 +50,8 @@
 문장은 지시가 아니라 조건이다.
 
 2시 40분에 그 9장으로 1분짜리 세로
-영상을 만들었다. 62.5초였다.
-3시에는 5분짜리 영상을 하나 더 만들었다. 298.4초에 여섯 챕터.
+영상을 만들었다. 1분이 조금 넘었다.
+3시에는 5분짜리 영상을 하나 더 만들었다. 여섯 챕터.
 기숙사 창가의 새벽에서 시작해 언덕에서 끝나는 영상이었다.
 
 [구분선]
@@ -122,9 +122,9 @@
 
 「2026년의 기록」 5분 https://drive.google.com/file/d/16-OsyY_ubZ_I7j7Fms_qsTfEdK_e0I0k/view
 「2027년의 청사진」 5분 https://drive.google.com/file/d/1aGlhpEB7o5IZOLXKICcXijbwCOK9oS9r/view
-「2027년을 준비하며」 4분 58초 https://drive.google.com/file/d/1dBJAYV7V_EcGn89D0FCcfm0BA0at06WV/view
-「2차고사 요약」 59.97초 https://drive.google.com/file/d/1zHDoq3PJihnnSmifmrDf7hy634Um7VMR/view
-「프롬프트 세 문장」 62.5초 https://drive.google.com/file/d/15yJIP7W3MjFCLkpt0nmvArVcoYCPlsip/view
+「2027년을 준비하며」 5분 https://drive.google.com/file/d/1dBJAYV7V_EcGn89D0FCcfm0BA0at06WV/view
+「2차고사 요약」 1분 https://drive.google.com/file/d/1zHDoq3PJihnnSmifmrDf7hy634Um7VMR/view
+「프롬프트 세 문장」 1분 https://drive.google.com/file/d/15yJIP7W3MjFCLkpt0nmvArVcoYCPlsip/view
 
 폴더째 열면 된다.
 https://drive.google.com/drive/folders/1JkZTFTEweyf2kwd32tpzxvT4KmtFWho8
