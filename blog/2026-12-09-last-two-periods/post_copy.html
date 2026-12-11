@@ -1,103 +1,28 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e9">
-<title>마지막 두 교시</title>
-<style>
-:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
---serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
-.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
-.bar-in .sp{flex:1}
-.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
-.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
-.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
-.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
-.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
-article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
-body.big article{font-size:19px;line-height:2.15}
-article p{margin:0;text-align:center;word-break:keep-all}
-article .stanza{margin:0 0 26px}
-article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
-figure{margin:34px 0;text-align:center}
-figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
-figure video{width:100%;height:auto;border-radius:3px;background:#000}
-figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
-.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
-.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
-.nav a{color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
-font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
-</style><script>
-function big(){document.body.classList.toggle('big')}
-function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
-function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-12-09-last-two-periods/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
-function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
-</script>
-</head>
-<body>
-<div class="bar"><div class="bar-in">
-<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
-<button class="btn" onclick="big()">글자 크게</button>
-<button class="btn" onclick="copyText()">텍스트 복사</button>
-<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
-<a class="btn" href="post.txt" download>원고</a>
-</div></div>
-<header class="head">
-<div class="kicker">2026.12.09</div>
-<h1>마지막 두 교시</h1>
-<div class="sub">12월 9일 수요일 · 2차고사 3일차</div>
-<div class="rule"></div>
-<div class="meta">사진 3장 · 영상 0편 · 본문 2,555자 · 약 4분</div>
-</header><article><div class="stanza"><p>비가 오는 날이었다</p><p>아침 9시의 기온은 8도였고 낮에도 10도를 넘지 않았다</p><p>강수확률은 100퍼센트였다</p><p>100퍼센트는 예보가 아니라 통보다</p></div>
-<div class="stanza"><p>일출은 7시 30분이었다</p><p>해가 뜨는 시간에 해가 없었다</p><p>비 오는 날의 아침은 밝아지는 것이 아니라 회색이 조금씩 옅어진다</p><p>옅어진 회색 아래에서 우산을 폈다</p><p>우산이 펴지는 소리는 비 오는 날에만 나는 소리다</p><p>천이 팽팽해지면서 한 번 튕긴다</p><p>그 소리를 듣고 나서야 밖으로 나갈 준비가 끝난다</p></div>
-<div class="stanza"><p>우산을 쓰고 걸으면 세상이 조금 좁아진다</p><p>좁아진 만큼 다른 것이 보인다</p><p>물이 고인 자리에 하늘이 뒤집혀 있고</p><p>뒤집힌 하늘을 피해서 걷는 발이 먼저 보인다</p><p>비 오는 날에는 사람들이 땅을 본다</p><p>땅을 보면서 걷는 사람은 대개 늦은 사람이다</p><p>늦지 않으려고 땅을 보는데 땅을 보느라 더 늦어진다</p></div>
+<div class="stanza"><p>비가 오는 날이었다.</p><p>아침 9시가 8도였고 낮에도 10도를 넘지 않았다.</p><p>강수확률은 100퍼센트였다. 100퍼센트는 예보가 아니라 통보에 가깝다.</p></div>
+<div class="stanza"><p>일출은 7시 30분이었는데 그 시간에 해가 없었다.</p><p>비 오는 날의 아침은 밝아지는 게 아니라 회색이 조금씩 옅어진다.</p><p>옅어진 회색 아래에서 우산을 폈다. 천이 팽팽해지면서</p><p>한 번 튕기는 소리는 비 오는 날에만 난다.</p></div>
 <hr>
-<div class="stanza"><p>2차고사의 3일째였다</p><p>3일 중 마지막 날이고 남은 교시는 2개였다</p><p>1교시 생명과학Ⅰ</p><p>2교시 미적분Ⅰ</p><p>사흘 동안 6과목이었다</p></div>
-<div class="stanza"><p>1일째의 교실과 3일째의 교실은 다르다</p><p>1일째에는 다들 말이 없었고 3일째에는 다들 웃었다</p><p>끝이 보이면 사람이 먼저 가벼워진다</p><p>가벼워진 사람들 사이에 앉아 있으면 나도 조금 가벼워진다</p><p>가벼운 것이 좋은 것만은 아니다</p><p>가벼우면 손이 먼저 놓는다</p><p>그래서 웃으면서도 연필은 놓지 않았다</p></div>
-<div class="stanza"><p>쉬는 시간에 창가로 갔다</p><p>창문은 열지 않았다</p><p>열면 비가 들어오고 들어온 비는 책상 위에 남는다</p><p>닫힌 창으로 비를 보는 일은 유리로 비를 만지는 일이다</p><p>만질 수 없는 것을 가까이서 보는 방법은 그것뿐이다</p></div>
-<div class="stanza"><p>1교시는 생명과학Ⅰ이었다</p><p>문제를 읽는 동안 창밖에서 비가 지붕을 두드렸다</p><p>두드리는 소리는 규칙적이지 않다</p><p>규칙적이지 않은 소리는 귀가 먼저 잡는다</p><p>귀가 잡히면 눈이 느려진다</p><p>그래서 문제를 2번 읽었다</p><p>1번은 소리를 이기려고 읽었고 2번은 문제를 읽으려고 읽었다</p><p>2번 읽고 나면 대개 답이 보인다</p><p>보이지 않을 때는 3번 읽지 않고 넘긴다</p><p>3번 읽어도 안 보이는 문제는 시간을 더 줘도 안 보인다</p></div>
-<figure><img src="media/01_비_오는_창.jpg" alt="12월 6일 저녁. 비가 오는 날의 창." loading="lazy"><figcaption>12월 6일 저녁. 비가 오는 날의 창.</figcaption></figure>
-<div class="stanza"><p>2교시는 미적분Ⅰ이었다</p><p>계산은 손이 하고 나는 손을 봤다</p><p>미적분은 답이 예쁘게 나오는지가 절반이다</p><p>예쁘게 나오면 맞았을 가능성이 높고</p><p>지저분하게 나오면 처음부터 다시 본다</p><p>돌아가는 데에 걸리는 시간이 아깝지만</p><p>지저분한 답을 그대로 두는 것이 더 아깝다</p><p>마지막 장을 넘겼을 때 종이 울리지 않아서 잠깐 기다렸다</p><p>기다리는 동안에도 비는 계속 왔다</p></div>
-<div class="stanza"><p>시험이 끝난 교실은 소리가 다르다</p><p>문제를 푸는 동안에는 종이 소리와 연필 소리뿐이다</p><p>끝나면 의자 소리와 웃음소리와 지퍼 소리가 한꺼번에 온다</p><p>그 소리들이 지나가고 나면 교실이 조금 넓어진다</p><p>넓어진 교실에 앉아 있으면 내가 어디에 있었는지 알 것 같다</p></div>
-<div class="stanza"><p>종이 울리고 시험이 끝났다</p><p>3일이 끝나는 소리는 생각보다 작았다</p><p>의자를 미는 소리가 종보다 컸고 가방 지퍼 소리가 그 뒤를 이었다</p><p>아무도 끝났다고 말하지 않았다</p><p>끝났다는 것을 말하지 않아도 아는 날이 있다</p><p>오늘이 그런 날이었다</p></div>
+<div class="stanza"><p>2차고사 3일째, 마지막 날이고 남은 교시는 2개였다.</p><p>1교시 생명과학Ⅰ, 2교시 미적분Ⅰ.</p><p>사흘 동안 6과목이었다.</p></div>
+<div class="stanza"><p>1일째 교실과 3일째 교실은 다르다.</p><p>1일째에는 다들 말이 없었고 3일째에는 다들 웃었다.</p><p>끝이 보이면 사람이 먼저 가벼워지는데 가벼우면 손이 먼저 놓는다.</p><p>그래서 웃으면서도 연필은 놓지 않았다.</p></div>
+<div class="stanza"><p>쉬는 시간에 창가로 갔다. 창문은 열지 않았다.</p><p>열면 비가 들어오고 들어온 비가 책상 위에 남는다.</p><p>닫힌 창으로 비를 보는 일은 유리로 비를 만지는 일이다.</p></div>
+<div class="stanza"><p>1교시 생명과학Ⅰ 문제를 읽는 동안 비가 지붕을 두드렸다.</p><p>규칙적이지 않은 소리는 귀가 먼저 잡고 그러면 눈이 느려진다.</p><p>그래서 문제를 두 번 읽었다.</p><p>한 번은 소리를 이기려고, 두 번은 문제를 읽으려고.</p><p>두 번 읽어도 안 보이는 문제는 세 번 읽지 않고 넘긴다.</p><p>세 번 읽어도 안 보이면 시간을 더 줘도 안 보인다.</p></div>
+<figure><img src="media/01_비_오는_창.jpg" alt="12월 6일 저녁. 비가 오는 날의 창" loading="lazy"><figcaption>12월 6일 저녁. 비가 오는 날의 창</figcaption></figure>
+<div class="stanza"><p>2교시 미적분Ⅰ은 계산이 많았다.</p><p>답이 예쁘게 나오면 맞았을 가능성이 높고 지저분하게</p><p>나오면 처음부터 다시 본다.</p><p>돌아가는 시간이 아깝지만 지저분한 답을 그대로 두는 게 더 아깝다.</p></div>
+<div class="stanza"><p>마지막 장을 넘겼을 때 종이 울리지 않아서 잠깐 기다렸다.</p><p>기다리는 동안에도 비는 계속 왔다.</p></div>
+<div class="stanza"><p>종이 울리고 시험이 끝났다.</p><p>3일이 끝나는 소리는 생각보다 작았다.</p><p>의자를 미는 소리가 종보다 컸고 가방 지퍼 소리가 그 뒤를 이었다.</p><p>아무도 끝났다고 말하지 않았다. 말하지 않아도 아는 날이 있다.</p></div>
 <hr>
-<div class="stanza"><p>오후에 앱을 열고 링크를 하나 붙여 넣었다</p><p>3시 29분이었다</p><p>스포티파이 파티 초대 링크였고 한 줄을 더 썼다</p><p>너 초대해줄게</p><p>보내고 나서 조금 웃었다</p><p>초대할 사람이 정해지지 않은 초대였다</p><p>그런 초대를 보내는 사람이 제일 즐겁다</p><p>받는 사람은 무엇을 받았는지 모르지만 보낸 사람은 안다</p></div>
-<div class="stanza"><p>4시 37분에는 다른 링크를 보냈다</p><p>사운드클라우드에 있던 22분짜리 믹셋이었다</p><p>제목이 전손달려의 폭주 믹셋이었다</p><p>폭주라는 말은 시험 끝난 오후에 어울린다</p><p>22분은 짧지 않다</p><p>짧지 않은 것을 고르는 이유는 한 번 트는 데에 마음이 들기 때문이다</p><p>짧으면 자꾸 바꾸게 되고 자꾸 바꾸면 아무것도 듣지 못한다</p></div>
-<div class="stanza"><p>믹셋을 틀어 놓고 누웠다</p><p>22분이 지나면 다시 트면 된다</p><p>다시 트는 일에는 아무 조건이 없다</p><p>돈도 시간도 필요 없고 버튼 하나면 처음으로 돌아간다</p><p>돌아갈 수 있는 것이 있는 날은 마음이 놓인다</p><p>시험은 돌아갈 수 없다</p><p>그래서 음악을 트는 손이 조금 가벼웠다</p></div>
-<div class="stanza"><p>22분이 지나 처음으로 돌아갔다</p><p>두 번째에는 처음과 다르게 들린다</p><p>처음에는 소리만 들리고 두 번째에는 사이가 들린다</p><p>사이를 듣기 시작하면 음악이 길어진다</p><p>같은 22분이 두 번째에는 30분처럼 지나간다</p></div>
-<figure><img src="media/02_안개_내린_거리.jpg" alt="12월 6일 저녁. 안개가 내려앉은 거리." loading="lazy"><figcaption>12월 6일 저녁. 안개가 내려앉은 거리.</figcaption></figure>
-<div class="stanza"><p>소리가 방을 채우면 방이 조금 커진다</p><p>커진 방에서 천장을 보고 누워 있으면</p><p>사흘 동안 머리에 있던 것들이 하나씩 내려온다</p><p>내려온 것들은 대개 문제가 아니라 장면이다</p><p>시험지의 글씨보다 창밖의 소리가 더 또렷하게 남는다</p><p>사람은 어려운 것보다 어려운 날의 날씨를 기억한다</p></div>
+<div class="stanza"><p>오후 3시 29분에 앱을 열고 링크를 하나 보냈다.</p><p>스포티파이 파티 초대 링크였고 한 줄을 더 썼다.</p><p>너 초대해줄게.</p><p>보내고 나서 조금 웃었다. 초대할 사람이 정해지지 않은 초대였다.</p></div>
+<div class="stanza"><p>4시 37분에는 다른 링크를 보냈다.</p><p>사운드클라우드에 있던 22분짜리 믹셋이었다. 제목이 폭주 믹셋이었다.</p><p>폭주라는 말은 시험 끝난 오후에 어울린다.</p><p>짧으면 자꾸 바꾸게 되고 자꾸 바꾸면 아무것도</p><p>듣지 못해서 22분을 골랐다.</p></div>
+<div class="stanza"><p>믹셋을 틀어 놓고 누웠다. 22분이 지나면 다시 트면 된다.</p><p>다시 트는 일에는 조건이 없다. 버튼 하나면 처음으로 돌아간다.</p><p>시험은 돌아갈 수 없어서 음악을 트는 손이 조금 가벼웠다.</p></div>
+<div class="stanza"><p>두 번째에는 처음과 다르게 들린다.</p><p>처음에는 소리만 들리고 두 번째에는 사이가 들린다.</p><p>같은 22분이 두 번째에는 30분처럼 지나간다.</p></div>
+<figure><img src="media/02_안개_내린_거리.jpg" alt="12월 6일 저녁. 안개가 내려앉은 거리" loading="lazy"><figcaption>12월 6일 저녁. 안개가 내려앉은 거리</figcaption></figure>
+<div class="stanza"><p>소리가 방을 채우면 방이 조금 커진다.</p><p>커진 방에서 천장을 보고 누워 있으면 사흘 동안 머리에</p><p>있던 것들이 하나씩 내려온다.</p><p>내려온 것들은 대개 문제가 아니라 장면이다.</p><p>사람은 어려운 것보다 어려운 날의 날씨를 기억한다.</p></div>
 <hr>
-<div class="stanza"><p>그날의 사진은 아직 없다</p><p>폰이 밤사이 클라우드에 올려 두는 사진이 오늘은 12월 8일 것에서 멈춰 있었다</p><p>그래서 이 글에는 사흘 전에 찍은 사진을 넣었다</p><p>어느 날 사진인지는 사진마다 적었다</p><p>사진을 다른 날 것으로 채우는 일은 처음이다</p><p>채우지 않으면 글이 비고 채우면 날짜가 틀린다</p><p>비는 쪽을 골랐고 대신 날짜를 정확히 적었다</p><p>이런 것도 기록이라고 생각한다</p><p>기록은 사실을 꾸미지 않는 데서 시작한다</p></div>
-<figure><img src="media/03_예배당_의자_위의_노트북.jpg" alt="12월 6일 오후. 예배당 의자 위에 놓인 노트북." loading="lazy"><figcaption>12월 6일 오후. 예배당 의자 위에 놓인 노트북.</figcaption></figure>
-<div class="stanza"><p>비가 그치지 않는 날은 하루가 길다</p><p>아침에도 비가 오고 저녁에도 비가 온다</p><p>같은 비가 하루 종일 오면 하루가 한 장면처럼 남는다</p><p>오늘 남은 장면은 창문이다</p><p>창문에 물이 맺히고 그 너머로 불빛이 번진다</p><p>번진 불빛은 모양이 없어서 어디가 어디인지 알 수 없다</p><p>알 수 없는 것을 오래 보면 마음이 조용해진다</p><p>조용해진 마음은 기쁘지도 슬프지도 않다</p><p>그런 마음이 필요한 날이 있다</p></div>
-<div class="stanza"><p>비 오는 날은 어둠이 일찍 온다</p><p>오늘 일몰은 5시 19분이었다</p><p>해가 지는 것은 보지 못했고 어두워진 것만 보았다</p><p>보지 못한 것도 시간이 지나면 기록이 된다</p><p>기록은 본 것만 남기는 일이 아니다</p></div>
-<div class="stanza"><p>내일도 비가 온다고 예보에 적혀 있었다</p><p>오늘보다 기온이 1도쯤 낮다고 했다</p><p>시험은 끝났고 우산은 아직 필요하다</p><p>끝난 것과 끝나지 않은 것이 같은 문장에 있으면 이상하게 마음이 놓인다</p><p>우산을 챙기는 일은 내일도 할 수 있는 일이기 때문이다</p></div>
+<div class="stanza"><p>그날의 사진은 아직 없다.</p><p>폰이 밤사이 클라우드에 올려 두는 사진이 오늘은</p><p>12월 8일 것에서 멈춰 있었다.</p><p>그래서 이 글에는 사흘 전에 찍은 사진을 넣었다.</p><p>채우지 않으면 글이 비고 채우면 날짜가 틀려서</p><p>비는 쪽을 골랐고 대신 날짜를 정확히 적었다.</p></div>
+<figure><img src="media/03_예배당_의자_위의_노트북.jpg" alt="12월 6일 오후. 예배당 의자 위에 놓인 노트북" loading="lazy"><figcaption>12월 6일 오후. 예배당 의자 위에 놓인 노트북</figcaption></figure>
+<div class="stanza"><p>비가 그치지 않는 날은 하루가 길다.</p><p>같은 비가 하루 종일 오면 하루가 한 장면처럼 남는다.</p><p>오늘 남은 장면은 창문이다. 물이 맺히고 그 너머로 불빛이 번진다.</p><p>번진 불빛은 모양이 없어서 어디가 어디인지 알 수 없다.</p></div>
+<div class="stanza"><p>오늘 일몰은 5시 19분이었다.</p><p>해가 지는 것은 보지 못했고 어두워진 것만 보았다.</p></div>
 <hr>
-<div class="stanza"><p>3일 동안 6과목을 봤다</p><p>1일째는 독서와 작문과 물리학Ⅰ이었고</p><p>2일째는 정치와 영어Ⅱ였고</p><p>오늘은 생명과학Ⅰ과 미적분Ⅰ이었다</p><p>숫자로 세면 6과목이고 3일이다</p><p>숫자로 세지 않으면 사흘이다</p><p>사흘은 숫자보다 길다</p></div>
-<div class="stanza"><p>사흘 동안 아침이 서로 닮았다</p><p>같은 시간에 일어나 같은 우산을 들고 같은 길을 걸었다</p><p>닮은 아침이 반복되면 하루가 하루처럼 느껴지지 않는다</p><p>그래서 시험 기간은 짧고도 길다</p><p>지나고 나면 짧고 지나는 동안에는 길다</p></div>
-<div class="stanza"><p>사흘 동안 같은 자리에 앉아 있었고</p><p>사흘 동안 같은 창밖에서 비가 왔다</p><p>비가 사흘 내내 왔는지는 모르겠다</p><p>적어도 오늘은 종일 왔다</p><p>오늘을 적어 두면 사흘 중 하루는 정확해진다</p><p>기록이 정확해지는 방식은 대개 이렇다</p></div>
-<div class="stanza"><p>시험이 끝난 날의 저녁은 비어 있다</p><p>비어 있는 것을 채우지 않고 두는 연습을 오늘 했다</p><p>오후에 아무것도 하지 않은 시간이 있었다</p><p>그 시간에 한 일은 음악을 트는 것과 창밖을 보는 것뿐이다</p><p>그 두 가지로 오후가 지나갔다</p><p>지나간 것을 아깝다고 생각하지 않았다</p><p>아까운 것과 값진 것은 다르다</p></div>
-<div class="stanza"><p>우산을 세워 두고 방에 들어왔다</p><p>젖은 우산은 문 옆에서 물을 떨어뜨린다</p><p>그 물이 마를 때까지 오늘이 방에 남아 있는 셈이다</p><p>내일 아침에 우산을 들면 오늘의 비가 조금 묻어 있다</p></div>
-<div class="stanza"><p>2026.12.9</p><p>수요일</p><p>비가 종일 온 날</p><p>정읍 태인</p><p>8도에서 10도</p><p>2차고사 3일차, 마지막 날</p></div></article>
-<div class="end">2026-12-09 · 태인</div>
-<div class="nav"><a href="../2026-12-07-exam2-ai/">← 1교시 전에 만든 4장</a><a href="../2026-12-10/">아홉 장과 다섯 편 →</a></div>
-<div class="toast" id="toast"></div>
-</body></html>
+<div class="stanza"><p>3일 동안 6과목을 봤다.</p><p>1일째는 독서와 작문과 물리학, 2일째는 정치와 영어Ⅱ,</p><p>오늘은 생명과학Ⅰ과 미적분Ⅰ.</p><p>숫자로 세면 6과목이고 3일인데 숫자로 세지 않으면 사흘이다.</p><p>사흘은 숫자보다 길다.</p></div>
+<div class="stanza"><p>사흘 동안 아침이 서로 닮았다.</p><p>같은 시간에 일어나 같은 우산을 들고 같은 길을 걸었다.</p><p>닮은 아침이 반복되면 하루가 하루처럼 느껴지지 않는다.</p></div>
+<div class="stanza"><p>시험이 끝난 날의 저녁은 비어 있다.</p><p>비어 있는 것을 채우지 않고 두는 연습을 오늘 했다.</p><p>오후에 한 일은 음악을 트는 것과 창밖을 보는 것뿐이다.</p></div>
+<div class="stanza"><p>우산을 세워 두고 방에 들어왔다.</p><p>젖은 우산은 문 옆에서 물을 떨어뜨린다.</p><p>그 물이 마를 때까지 오늘이 방에 남아 있는 셈이다.</p><p>내일 아침에 우산을 들면 오늘의 비가 조금 묻어 있다.</p></div>

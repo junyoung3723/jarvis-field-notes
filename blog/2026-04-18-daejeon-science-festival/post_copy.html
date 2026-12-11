@@ -1,85 +1,15 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e9">
-<title>로봇 두 대와 시동 거는 법</title>
-<style>
-:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
---serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
-.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
-.bar-in .sp{flex:1}
-.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
-.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
-.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
-.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
-.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
-article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
-body.big article{font-size:19px;line-height:2.15}
-article p{margin:0;text-align:center;word-break:keep-all}
-article .stanza{margin:0 0 26px}
-article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
-figure{margin:34px 0;text-align:center}
-figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
-figure video{width:100%;height:auto;border-radius:3px;background:#000}
-figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
-.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
-.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
-.nav a{color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
-font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
-</style><script>
-function big(){document.body.classList.toggle('big')}
-function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
-function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-04-18-daejeon-science-festival/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
-function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
-</script>
-</head>
-<body>
-<div class="bar"><div class="bar-in">
-<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
-<button class="btn" onclick="big()">글자 크게</button>
-<button class="btn" onclick="copyText()">텍스트 복사</button>
-<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
-<a class="btn" href="post.txt" download>원고</a>
-</div></div>
-<header class="head">
-<div class="kicker">2026.04.18</div>
-<h1>로봇 두 대와 시동 거는 법</h1>
-<div class="sub">4월 18일 토요일 · 대전 · 드론 교육</div>
-<div class="rule"></div>
-<div class="meta">사진 4장 · 영상 0편 · 본문 1,519자 · 약 3분</div>
-</header><article><div class="stanza"><p>4월 18일 토요일이었다</p><p>대전의 아침은 10도였고 낮에는 26도까지 올라갔다</p><p>일출은 5시 53분이었고 일몰은 19시 6분이었다</p><p>낮의 강수확률은 0퍼센트였고 하늘은 반쯤 구름이었다</p><p>4월 중순의 26도는 여름의 예고다</p><p>아침 10도와 낮 26도 사이에 16도가 있었다</p><p>옷을 하나 걸치는 것으로는 감당이 안 되는 차이다</p></div>
-<div class="stanza"><p>11시 35분에 전시장 안에 있었다</p><p>벽에 대전의 산업을 숫자로 적은 패널이 붙어 있었다</p><p>바이오헬스 산업 상장사 64개 중 26개가 대전에 있었다</p><p>비율로는 40퍼센트가 넘었다</p><p>반도체 기업은 388개였고 소재부품장비 국가연구인프라의 40퍼센트가 대전에 있었다</p><p>국방산업 기업은 250여 개, 종사자 6,363명, 매출 15,946억 원이었다</p><p>연구개발 과제 수와 연구개발비는 10년간 1위였다</p><p>과제는 3,459건이었고 비용은 19조 541억 원이었다</p><p>양자과학기술분야 연구개발 참여기업은 12개였다</p><p>숫자는 도시를 설명하는 가장 짧은 문장이다</p><p>단위가 다른 숫자를 한 줄에 놓으면 비교가 안 된다</p><p>388개와 6,363명은 같은 패널에 있었지만 재는 것이 달랐다</p><p>짧은 문장은 읽기 쉽고 외우기는 어렵다</p><p>패널을 다 읽고 나서도 남은 것은 하나였다</p><p>이 도시는 작은 것을 만드는 도시라는 것</p><p>큰 것 하나보다 작은 것 여럿을 만드는 쪽이 숫자가 많아진다</p><p>숫자가 많으면 고장도 많고 고치는 일도 많다</p><p>그래서 연구소가 기업 옆에 있고 대학이 연구소 옆에 있다</p></div>
-<figure><img src="media/01_산업_패널.jpg" alt="4월 18일 11시 35분. 대전의 산업 현황을 숫자로 적은 전시 패널." loading="lazy"><figcaption>4월 18일 11시 35분. 대전의 산업 현황을 숫자로 적은 전시 패널.</figcaption></figure>
-<div class="stanza"><p>같은 시각 바닥에는 로봇 두 대가 놓여 있었다</p><p>한 대는 보라색 몸통에 궤도를 두른 모양이었고 다른 한 대는 흰 몸통에 바퀴가 네 개였다</p><p>둘 다 손으로 만든 흔적이 있었다</p><p>나사가 보이고 선이 밖으로 나와 있었다</p><p>완성된 기계보다 만들어지는 중인 기계가 더 많은 것을 말한다</p><p>완성된 것은 감춰야 할 것이 적고 만들어지는 중인 것은 감추지 못한다</p></div>
-<figure><img src="media/02_로봇_두_대.jpg" alt="4월 18일 11시 35분. 바닥에 놓인 교육용 로봇 두 대." loading="lazy"><figcaption>4월 18일 11시 35분. 바닥에 놓인 교육용 로봇 두 대.</figcaption></figure>
-<div class="stanza"><p>11시 40분부터 드론 수업이 시작됐다</p><p>4분 8초짜리 기록이 남았다</p><p>드론을 돌려 불빛이 자기 쪽을 향하게 해야 조종한 대로 움직인다고 했다</p><p>불빛은 드론이 어디를 앞으로 여기는지 알려 주는 표시였다</p><p>시동은 조종기를 안쪽으로 모으거나 Y자로 만들면 걸린다</p><p>한 번 더 Y자를 만들면 꺼진다</p><p>추락하면 다시 시동을 걸어야 한다</p><p>프로펠러가 도는 동안에는 절대 잡으면 안 된다고 했다</p><p>마지막에는 사람들이 하나씩 조작 시험을 봤다</p><p>배운 것 중 여럿은 하지 말라는 것이었다</p><p>하지 말라는 것을 먼저 배우는 것이 기계를 다루는 순서다</p><p>기계는 잘하는 것보다 다치지 않는 것이 먼저다</p><p>4분 8초는 248초였다</p><p>248초 동안 시동과 회전과 손의 위치를 말했다</p><p>짧은 수업은 하는 일이 적어서 짧은 것이 아니다</p><p>하지 말라는 것을 말하는 데 시간이 걸린다</p><p>시험을 봤다는 사실만 기록에 남았고 결과는 적혀 있지 않다</p></div>
+<div class="stanza"><p>4월 18일 토요일. 대전 아침은 10도였고 낮에는 26도까지 올라갔다.</p><p>일출 5시 53분, 일몰 19시 6분.</p><p>하늘은 반쯤 구름이었고 낮 강수확률은 0퍼센트였다.</p><p>아침 10도와 낮 26도 사이에 16도가 있었다.</p><p>옷 하나 걸치는 걸로는 감당이 안 되는 차이다.</p></div>
+<div class="stanza"><p>11시 35분에 전시장 안에 있었다.</p><p>벽에 대전 산업을 숫자로 적은 패널이 붙어 있었다.</p><p>바이오헬스 상장사 64개 중 26개가 대전에 있었고</p><p>반도체 기업은 388개였다.</p><p>국방산업 기업은 250여 개, 종사자 6,363명, 매출 1조 5,946억 원.</p><p>연구개발 과제는 3,459건이고 비용은 19조 541억 원이었다.</p></div>
+<div class="stanza"><p>숫자는 도시를 설명하는 가장 짧은 문장이다.</p><p>다 읽고 나서 남은 건 하나였다.</p><p>이 도시는 작은 걸 만드는 도시라는 것.</p></div>
+<figure><img src="media/01_산업_패널.jpg" alt="11시 35분, 대전의 산업 현황을 숫자로 적은 전시 패널" loading="lazy"><figcaption>11시 35분, 대전의 산업 현황을 숫자로 적은 전시 패널</figcaption></figure>
+<div class="stanza"><p>같은 시각 바닥에 로봇 2대가 놓여 있었다.</p><p>한 대는 보라색 몸통에 궤도를 두르고 있었고</p><p>다른 한 대는 흰 몸통에 바퀴가 4개였다.</p><p>둘 다 나사가 보이고 선이 밖으로 나와 있었다.</p><p>만들어지는 중인 기계는 감추지 못한다.</p></div>
+<figure><img src="media/02_로봇_두_대.jpg" alt="11시 35분, 바닥에 놓인 교육용 로봇 2대" loading="lazy"><figcaption>11시 35분, 바닥에 놓인 교육용 로봇 2대</figcaption></figure>
+<div class="stanza"><p>11시 40분부터 드론 수업이 시작됐다.</p><p>4분 8초짜리 기록이 남았다.</p><p>드론을 돌려 불빛이 자기 쪽을 향하게 해야 조종한 대로 움직인다고 했다.</p><p>시동은 조종기를 안쪽으로 모으거나 Y자로 만들면 걸린다.</p><p>한 번 더 Y자를 만들면 꺼진다.</p><p>추락하면 다시 시동을 걸어야 한다.</p><p>프로펠러가 도는 동안에는 절대 잡으면 안 된다고 했다.</p></div>
+<div class="stanza"><p>마지막에 다들 하나씩 조작 시험을 봤다.</p><p>배운 것 중 여럿이 하지 말라는 것이었다.</p><p>기계는 잘하는 것보다 다치지 않는 게 먼저다.</p><p>4분 8초는 248초였고 그동안 시동과 회전과 손 위치를 말했다.</p></div>
 <hr>
-<div class="stanza"><p>14시 52분에 밖으로 나왔다</p><p>노란 천막이 줄지어 서 있었고 그 아래에 푸드트럭이 있었다</p><p>천막에는 먹거리 구역이라고 적혀 있었다</p><p>천막 끝에는 맥주 광고가 서 있었고 메뉴 사진 아래에 가격이 적혀 있었다</p><p>사람은 많았지만 소리는 크지 않았다</p><p>낮의 축제는 밤의 축제보다 조용하다</p><p>빛이 없으면 소리도 덜 모인다</p><p>낮에는 사람의 얼굴이 다 보이고 밤에는 목소리만 남는다</p></div>
-<figure><img src="media/03_푸드트럭_거리.jpg" alt="4월 18일 14시 52분. 노란 천막과 푸드트럭이 늘어선 거리." loading="lazy"><figcaption>4월 18일 14시 52분. 노란 천막과 푸드트럭이 늘어선 거리.</figcaption></figure>
-<div class="stanza"><p>14시 59분에 늦은 점심을 먹었다</p><p>새우튀김 세 마리가 올라간 덮밥이었고 옆에 리플릿을 폈다</p><p>리플릿에는 4.17~4.18이라고 적혀 있었다</p><p>행사는 이틀이었고 그날이 마지막 날이었다</p><p>마지막 날에 가면 남는 것은 안내판과 사람의 수다</p><p>첫날에 가면 남는 것은 준비하는 사람의 얼굴이다</p></div>
-<figure><img src="media/04_덮밥과_리플릿.jpg" alt="4월 18일 14시 59분. 새우튀김 덮밥과 4.17~4.18이 적힌 리플릿." loading="lazy"><figcaption>4월 18일 14시 59분. 새우튀김 덮밥과 4.17~4.18이 적힌 리플릿.</figcaption></figure>
-<div class="stanza"><p>19시에 대전의 기온은 22도였다</p><p>해는 19시 6분에 졌다</p><p>낮에 본 패널과 로봇과 드론은 하루 안에 있었다</p><p>전시장 밖은 햇빛이 강했고 안은 서늘했다</p><p>같은 하루에 두 온도가 있었다</p><p>문을 건너는 데 옷을 바꿀 만큼의 차이는 아니었다</p><p>그래도 문을 건널 때마다 온도가 달라지는 것을 느꼈다</p><p>하루에 세 가지를 배우면 세 가지 중 하나만 남는다</p><p>남는 것은 직접 만져 본 그 하나다</p></div>
-<div class="stanza"><p>사진 네 장에는 얼굴이 크게 나온 사람이 없다</p><p>전시장 사람들은 뒤에서 찍혔거나 아주 멀리 있다</p><p>사진에 남은 것은 숫자와 기계와 음식이다</p><p>사람이 빠진 사진은 장소를 설명하고 사람이 있는 사진은 하루를 설명한다</p></div>
-<div class="stanza"><p>4월 18일 토요일</p><p>반쯤 구름</p><p>대전</p><p>10도에서 26도</p><p>로봇 두 대</p><p>시동은 Y자</p></div></article>
-<div class="end">2026-04-18 · 대전</div>
-<div class="nav"><a href="../2026-04-08-flower-hill-drone/">← 꽃이 핀 언덕, 여섯 시 반</a><a href="../2026-04-26-mandalart/">여든한 칸 →</a></div>
-<div class="toast" id="toast"></div>
-</body></html>
+<div class="stanza"><p>2시 52분에 밖으로 나왔다.</p><p>노란 천막이 줄지어 서 있고 그 아래에 푸드트럭이 있었다.</p><p>사람은 많았는데 소리는 크지 않았다.</p><p>낮의 축제는 밤의 축제보다 조용하다.</p></div>
+<figure><img src="media/03_푸드트럭_거리.jpg" alt="14시 52분, 노란 천막과 푸드트럭이 늘어선 거리" loading="lazy"><figcaption>14시 52분, 노란 천막과 푸드트럭이 늘어선 거리</figcaption></figure>
+<div class="stanza"><p>2시 59분에 늦은 점심을 먹었다.</p><p>새우튀김 3마리가 올라간 덮밥이었고 옆에 리플릿을 폈다.</p><p>리플릿에 4.17~4.18이라고 적혀 있었다.</p><p>행사는 이틀이었고 그날이 마지막 날이었다.</p><p>마지막 날에 가면 남는 건 안내판과 사람 수다.</p></div>
+<figure><img src="media/04_덮밥과_리플릿.jpg" alt="14시 59분, 새우튀김 덮밥과 4.17~4.18이 적힌 리플릿" loading="lazy"><figcaption>14시 59분, 새우튀김 덮밥과 4.17~4.18이 적힌 리플릿</figcaption></figure>
+<div class="stanza"><p>7시에 기온이 22도였다. 해는 7시 6분에 졌다.</p><p>전시장 밖은 햇빛이 강했고 안은 서늘했다.</p><p>문을 건널 때마다 온도가 달라지는 게 느껴졌다.</p></div>
+<div class="stanza"><p>하루에 세 가지를 배우면 그중 하나만 남는다.</p><p>남는 건 직접 만져 본 그 하나다.</p></div>

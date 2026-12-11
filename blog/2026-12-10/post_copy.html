@@ -1,120 +1,44 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e9">
-<title>아홉 장과 다섯 편</title>
-<style>
-:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
---serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
-.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
-.bar-in .sp{flex:1}
-.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
-.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
-.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
-.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
-.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
-article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
-body.big article{font-size:19px;line-height:2.15}
-article p{margin:0;text-align:center;word-break:keep-all}
-article .stanza{margin:0 0 26px}
-article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
-figure{margin:34px 0;text-align:center}
-figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
-figure video{width:100%;height:auto;border-radius:3px;background:#000}
-figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
-.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
-.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
-.nav a{color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
-font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
-</style><script>
-function big(){document.body.classList.toggle('big')}
-function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
-function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-12-10/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
-function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
-</script>
-</head>
-<div class="bar"><div class="bar-in">
-<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
-<button class="btn" onclick="big()">글자 크게</button>
-<button class="btn" onclick="copyText()">텍스트 복사</button>
-<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
-<a class="btn" href="post.txt" download>원고</a>
-</div></div>
-<header class="head">
-<div class="kicker">2026.12.10</div>
-<h1>아홉 장과 다섯 편</h1>
-<div class="sub">12월 10일 목요일 · 시험이 끝난 다음 날</div>
-<div class="rule"></div>
-<div class="meta">사진 7장 · 영상 5편(드라이브) · 본문 2,598자 · 약 4분</div>
-</header><article><div class="stanza"><p>시험이 끝난 다음 날이었다</p><p>비는 그치지 않았다</p><p>어제와 같은 세기로 오는 비는 어제의 연장이 아니라 오늘의 날씨다</p><p>기온은 어제보다 조금 낮았다</p><p>6도에서 9도 사이였다</p></div>
-<div class="stanza"><p>하루가 이상하게 비어 있었다</p><p>시험이라는 것이 하루를 잡아먹고 가면 그 자리가 그대로 남는다</p><p>빈 자리에 아무것도 넣지 않으면 하루가 흔들린다</p><p>그래서 밤에 앉았다</p><p>앉아서 세기 시작했다</p></div>
+<div class="stanza"><p>시험이 끝난 다음 날이었다. 비는 그치지 않았다.</p><p>어제와 같은 세기로 오는 비는 어제의 연장이 아니라 오늘의 날씨다.</p><p>기온은 어제보다 조금 낮아서 6도에서 9도 사이였다.</p></div>
+<div class="stanza"><p>하루가 이상하게 비어 있었다.</p><p>시험이라는 게 하루를 잡아먹고 가면 그 자리가 그대로 남는다.</p><p>빈 자리에 아무것도 넣지 않으면 하루가 흔들려서 밤에 앉았다.</p></div>
 <hr>
-<div class="stanza"><p>0시 30분에 표 하나를 열었다</p><p>2027년을 준비하는 표였다</p><p>수능까지 344일</p><p>2027년 11월 18일 목요일</p><p>그 숫자가 화면 맨 위에 박혀 있었다</p></div>
-<div class="stanza"><p>표에는 여섯 구간이 있었다</p><p>지금부터 12월 28일까지는 회복과 마무리</p><p>12월 29일부터 겨울방학이 시작된다</p><p>3월부터 6월은 고3의 1학기</p><p>7월과 8월은 여름방학</p><p>9월부터 11월은 수시와 수능</p><p>그리고 결과와 정시</p></div>
-<div class="stanza"><p>구간을 나누면 1년이 여섯 칸이 된다</p><p>여섯 칸은 견딜 만하다</p><p>1년은 견디기 어렵지만 여섯 칸은 세어 볼 수 있다</p></div>
-<div class="stanza"><p>2028학년도 수능은 판이 다르다</p><p>국어와 수학의 선택과목이 없어지고</p><p>탐구는 통합사회와 통합과학이 모두 필수가 된다</p><p>이과라도 사회를 봐야 하고</p><p>내신은 5등급제라 3학년 1학기가 마지막 조각이 된다</p><p>이런 것을 미리 알아 두면 두려움이 조금 줄어든다</p><p>두려움은 대개 모르는 것의 다른 이름이다</p></div>
-<div class="stanza"><p>겨울방학 우선순위를 일곱 개 적었다</p><p>그중 끝낸 것은 없었다</p><p>0/7</p><p>숫자로 보면 형편없지만 숫자로 보지 않으면 시작도 못 한다</p></div>
+<div class="stanza"><p>0시 30분에 표 하나를 열었다. 2027년을 준비하는 표였다.</p><p>수능까지 344일, 2027년 11월 18일 목요일.</p><p>그 숫자가 화면 맨 위에 박혀 있었다.</p></div>
+<div class="stanza"><p>표에는 여섯 구간이 있었다.</p><p>지금부터 12월 28일까지는 회복과 마무리, 12월 29일부터 겨울방학,</p><p>3월부터 6월은 고3 1학기, 7월과 8월은 여름방학,</p><p>9월부터 11월은 수시와 수능, 그리고 결과와 정시.</p></div>
+<div class="stanza"><p>1년이 여섯 칸이 되면 견딜 만해진다.</p><p>1년은 견디기 어렵지만 여섯 칸은 세어 볼 수 있다.</p></div>
+<div class="stanza"><p>2028학년도 수능은 판이 다르다.</p><p>국어와 수학의 선택과목이 없어지고 탐구는 통합사회와</p><p>통합과학이 둘 다 필수가 된다.</p><p>이과라도 사회를 봐야 하고 내신은 5등급제라</p><p>3학년 1학기가 마지막 조각이 된다.</p><p>미리 알아 두면 두려움이 조금 줄어든다.</p><p>두려움은 대개 모르는 것의 다른 이름이다.</p></div>
+<div class="stanza"><p>겨울방학 우선순위를 일곱 개 적었다. 그중 끝낸 것은 없었다. 0/7.</p><p>숫자로 보면 형편없지만 숫자로 보지 않으면 시작도 못 한다.</p></div>
 <hr>
-<div class="stanza"><p>2시에 문장 세 개를 붙여 넣었다</p><p>영어로 된 긴 문장이었다</p><p>첫 문장은 노란 우산을 쓴 여자아이와 커다란 북극곰이 눈 내리는 소나무 숲을 걷는 그림이었다</p><p>둘째는 비 오는 밤의 편의점을 손바닥만 한 입방체로 잘라 낸 그림이었다</p><p>셋째는 일출의 해녀를 85밀리 렌즈로 찍은 인물 사진이었다</p></div>
-<div class="stanza"><p>같은 문장을 세 번씩 넣었다</p><p>세 번 넣으면 세 장이 온다</p><p>아홉 장이 왔다</p></div>
-<div class="stanza"><p>한 문장에서 세 장이 나오면 그 문장이 얼마나 느슨한지 알게 된다</p><p>느슨한 문장도 세 번 넣으면 조건이 된다</p><p>스타일과 질감, 구도와 재질, 카메라와 조명</p><p>그 세 가지만 적혀 있으면 나머지는 비워도 된다</p></div>
-<figure><img src="media/02_수채화_프롬프트.jpg" alt="첫 번째 문장으로 나온 세 장 중 하나. 수채화와 색연필, 종이 질감, 파랑과 앰버." loading="lazy"><figcaption>첫 번째 문장으로 나온 세 장 중 하나. 수채화와 색연필, 종이 질감, 파랑과 앰버.</figcaption></figure>
-<figure><img src="media/03_아이소메트릭_프롬프트.jpg" alt="두 번째 문장으로 나온 세 장 중 하나. 비 오는 밤의 편의점을 큐브로 잘라 냈다." loading="lazy"><figcaption>두 번째 문장으로 나온 세 장 중 하나. 비 오는 밤의 편의점을 큐브로 잘라 냈다.</figcaption></figure>
-<figure><img src="media/04_인물_프롬프트.jpg" alt="세 번째 문장으로 나온 세 장 중 하나. 85밀리, 골든 림 라이트, 피부 디테일." loading="lazy"><figcaption>세 번째 문장으로 나온 세 장 중 하나. 85밀리, 골든 림 라이트, 피부 디테일.</figcaption></figure>
-<div class="stanza"><p>사진 세 장을 나란히 놓고 보면 같은 문장이 서로 다른 방으로 들어간 것이 보인다</p><p>문장은 지시가 아니라 조건이다</p><p>조건을 세우는 일은 그림을 그리는 일보다 먼저 온다</p></div>
+<div class="stanza"><p>2시에 문장 세 개를 붙여 넣었다.</p><p>노란 우산을 쓴 여자아이와 커다란 북극곰이 눈 내리는</p><p>소나무 숲을 걷는 그림,</p><p>비 오는 밤의 편의점을 손바닥만 한 입방체로 잘라 낸 그림,</p><p>일출의 해녀를 85밀리 렌즈로 찍은 인물 사진.</p></div>
+<div class="stanza"><p>같은 문장을 세 번씩 넣으면 세 장이 온다. 아홉 장이 왔다.</p><p>한 문장에서 세 장이 나오면 그 문장이 얼마나 느슨한지 알게 된다.</p><p>스타일과 질감, 구도와 재질, 카메라와 조명.</p><p>세 가지만 적혀 있으면 나머지는 비워도 된다.</p></div>
+<figure><img src="media/02_수채화_프롬프트.jpg" alt="첫 번째 문장으로 나온 세 장 중 하나. 수채화와 색연필, 종이 질감" loading="lazy"><figcaption>첫 번째 문장으로 나온 세 장 중 하나. 수채화와 색연필, 종이 질감</figcaption></figure>
+<figure><img src="media/03_아이소메트릭_프롬프트.jpg" alt="두 번째 문장으로 나온 세 장 중 하나. 비 오는 밤의 편의점을 큐브로 잘라 냈다" loading="lazy"><figcaption>두 번째 문장으로 나온 세 장 중 하나. 비 오는 밤의 편의점을 큐브로 잘라 냈다</figcaption></figure>
+<figure><img src="media/04_인물_프롬프트.jpg" alt="세 번째 문장으로 나온 세 장 중 하나. 85밀리, 골든 림 라이트" loading="lazy"><figcaption>세 번째 문장으로 나온 세 장 중 하나. 85밀리, 골든 림 라이트</figcaption></figure>
+<div class="stanza"><p>같은 문장이 서로 다른 방으로 들어간 게 보인다.</p><p>문장은 지시가 아니라 조건이다.</p></div>
+<div class="stanza"><p>2시 40분에 그 아홉 장으로 1분짜리 세로</p><p>영상을 만들었다. 62.5초였다.</p><p>3시에는 5분짜리 영상을 하나 더 만들었다. 298.4초에 여섯 챕터.</p><p>기숙사 창가의 새벽에서 시작해 언덕에서 끝나는 영상이었다.</p></div>
 <hr>
-<div class="stanza"><p>2시 40분에 그 아홉 장으로 1분짜리 세로 영상을 만들었다</p><p>62.5초였다</p><p>3 프롬프트에서 9 이미지로</p><p>공식은 세 칸이었다</p><p>스타일과 피사체와 상황, 그리고 빛과 카메라</p></div>
-<div class="stanza"><p>3시에는 5분짜리 영상을 하나 더 만들었다</p><p>298.4초</p><p>여섯 챕터</p><p>기숙사 창가의 새벽에서 시작해 언덕에서 끝나는 영상이었다</p><p>제목은 2027년을 준비하며</p></div>
+<div class="stanza"><p>4시 28분과 4시 29분에 4K 영상 두 편이 끝났다.</p><p>3840×2160, 각각 300초.</p><p>하나는 2026년의 기록이고 하나는 2027년의 청사진이었다.</p><p>두 편에 48개의 장면이 들어갔다.</p></div>
+<div class="stanza"><p>4K 한 편을 만드는 데 251크레딧이 들었다.</p><p>그림 43장을 만들었고 월간 크레딧 10,610을 썼다.</p></div>
+<div class="stanza"><p>같은 사람이 계속 나오게 하려면 기준컷이 한 장 필요하다.</p><p>짧게 다듬은 흑발과 짙은 눈썹, 네이비 후드 집업과 회색 라운드 티,</p><p>검정 슬랙스에 흰 운동화. 그렇게 생긴 사람이 48번 등장한다.</p></div>
+<figure><img src="media/01_2026년의_기록_한_장면.jpg" alt="4K 영상 「2026년의 기록」의 한 장면. 사진이 아니라 생성된 그림이다" loading="lazy"><figcaption>4K 영상 「2026년의 기록」의 한 장면. 사진이 아니라 생성된 그림이다</figcaption></figure>
+<figure><img src="media/05_2027년의_청사진_한_장면.jpg" alt="4K 영상 「2027년의 청사진」의 한 장면. 같은 기준컷에서 나온 같은 얼굴이다" loading="lazy"><figcaption>4K 영상 「2027년의 청사진」의 한 장면. 같은 기준컷에서 나온 같은 얼굴이다</figcaption></figure>
+<div class="stanza"><p>영상 속의 얼굴은 내 얼굴이 아니다. 내 얼굴을 닮게 만든 그림이다.</p><p>사진과 그림을 섞으면 기록이 흐려져서 어디까지가 그림인지 적어 둔다.</p></div>
 <hr>
-<div class="stanza"><p>4시 28분과 4시 29분에 4K 영상 두 편이 끝났다</p><p>3840×2160, 각각 300초</p><p>하나는 2026년의 기록이고 하나는 2027년의 청사진이었다</p><p>두 편에 48개의 장면이 들어갔다</p></div>
-<div class="stanza"><p>4K 한 장을 만드는 데 251크레딧이 들었다</p><p>43장의 그림을 만들었고 월간 크레딧 10,610을 썼다</p><p>숫자는 남겨 두어야 나중에 셀 수 있다</p></div>
-<div class="stanza"><p>같은 사람이 계속 나오게 하려면 기준컷이 한 장 필요하다</p><p>그 한 장을 모든 장면에 참조로 붙였다</p><p>짧게 다듬은 흑발과 짙은 눈썹, 네이비 후드 집업과 회색 라운드 티, 검정 슬랙스에 흰 운동화</p><p>그렇게 생긴 사람이 48번 등장한다</p></div>
-<figure><img src="media/01_2026년의_기록_한_장면.jpg" alt="4K 영상 「2026년의 기록」의 한 장면. 사진이 아니라 생성된 그림이다. 새벽 4시 28분에 완성했다." loading="lazy"><figcaption>4K 영상 「2026년의 기록」의 한 장면. 사진이 아니라 생성된 그림이다. 새벽 4시 28분에 완성했다.</figcaption></figure>
-<figure><img src="media/05_2027년의_청사진_한_장면.jpg" alt="4K 영상 「2027년의 청사진」의 한 장면. 같은 기준컷에서 나온 같은 얼굴이다." loading="lazy"><figcaption>4K 영상 「2027년의 청사진」의 한 장면. 같은 기준컷에서 나온 같은 얼굴이다.</figcaption></figure>
-<div class="stanza"><p>영상 속의 얼굴은 내 얼굴이 아니다</p><p>내 얼굴을 닮게 만든 그림이다</p><p>사진과 그림을 섞으면 기록이 흐려진다</p><p>그래서 어디까지가 그림인지 적어 둔다</p></div>
-<div class="stanza"><p>기록에도 기준컷이 필요하다</p><p>무엇을 기준으로 삼았는지 적어 두면 나중에 흔들리지 않는다</p></div>
+<div class="stanza"><p>6시 24분에 어제의 지도를 만들었다.</p><p>어제 하루 동안 위치가 몇 번 찍혔는지 세는 일이었다.</p><p>기록은 240행이었고 그중 새 좌표는 30번이었다.</p><p>행정동은 처음부터 끝까지 태인면 하나였고 확인된 이동은 0건이었다.</p></div>
+<div class="stanza"><p>30번 모두 학교를 중심으로 반경 400미터 안이었고</p><p>가장 먼 값도 364미터였다.</p><p>그 값조차 위성사진에서는 밭이었고 소수점 일곱 자리까지 똑같았다.</p><p>사람이 서 있는 자리라면 그렇게 겹치지 않는다.</p></div>
+<figure><img src="media/06_위치지도_12월9일.jpg" alt="12월 9일 위치 기록. 새 좌표 30개가 모두 학교 반경 400미터 안이었다" loading="lazy"><figcaption>12월 9일 위치 기록. 새 좌표 30개가 모두 학교 반경 400미터 안이었다</figcaption></figure>
+<div class="stanza"><p>시험 두 교시 사이가 비어 있었다.</p><p>8시 22분부터 13시 53분까지</p><p>5시간 31분 동안 좌표가 찍히지 않았다.</p><p>기록이 없다고 없었던 것은 아니다.</p><p>그 시간에 나는 시험을 봤고 점심을 먹었다.</p></div>
 <hr>
-<div class="stanza"><p>6시 24분에 어제의 지도를 만들었다</p><p>어제 하루 동안 위치가 몇 번 찍혔는지 세는 일이었다</p><p>기록은 240행이었고 그중 새 좌표는 30번이었다</p><p>행정동은 처음부터 끝까지 태인면 하나였다</p><p>확인된 이동은 0건</p></div>
-<div class="stanza"><p>30번 모두 학교를 중심으로 반경 400미터 안이었다</p><p>가장 먼 값도 364미터였다</p><p>그 값조차 위성사진에서는 밭이었고 소수점 일곱 자리까지 똑같았다</p><p>사람이 서 있는 자리라면 그렇게 겹치지 않는다</p><p>그래서 이동으로 세지 않았다</p></div>
-<figure><img src="media/06_위치지도_12월9일.jpg" alt="12월 9일 위치 기록. 새 좌표 30개가 모두 태인고 반경 400미터 안에 있었고, 확인된 외부 이동은 0건이었다." loading="lazy"><figcaption>12월 9일 위치 기록. 새 좌표 30개가 모두 태인고 반경 400미터 안에 있었고, 확인된 외부 이동은 0건이었다.</figcaption></figure>
-<div class="stanza"><p>시험 두 교시 사이가 비어 있었다</p><p>8시 22분부터 13시 53분까지 5시간 31분</p><p>그동안 좌표가 새로 찍히지 않았다</p><p>기록이 없다고 없었던 것은 아니다</p><p>그 시간에 나는 시험을 봤고 점심을 먹었다</p><p>기록의 빈칸은 대개 기록되지 않은 시간이 아니라 기록할 것이 없던 시간이다</p></div>
+<div class="stanza"><p>8시에 일어났다. 4시에 자고 8시에 일어났으니 세 시간 반 남짓이었다.</p><p>그날 아침 사감 선생님께 혼났다.</p><p>선생님은 빨리 움직이는 것도 훈련이고 늦는 것이 특권은 아니라고 하셨다.</p><p>맞는 말은 기분이 상해도 남는다.</p></div>
 <hr>
-<div class="stanza"><p>8시에 일어났다</p><p>4시에 자고 8시에 일어났으니 세 시간 반 남짓이었다</p><p>그날 아침 사감 선생님께 혼났다</p><p>선생님은 빨리 움직이는 것도 훈련이고 늦는 것이 특권은 아니라고 하셨다</p><p>맞는 말이었다</p><p>맞는 말은 기분이 상해도 남는다</p></div>
+<div class="stanza"><p>저녁을 먹고 표를 하나 더 그렸다.</p><p>17시 4분부터 다음 날 7시까지 13시간 56분이었다.</p><p>저녁은 5겹 돈까스였고 귤은 두 개에서 세 개 먹었다.</p></div>
+<div class="stanza"><p>식사와 휴식 51분, 양치와 준비 10분,</p><p>야자 1교시 1시간 25분, 15분 쉬고</p><p>야자 2교시 1시간 25분, 30분 마무리, 20분 기숙사 복귀와 샤워,</p><p>22시 취침에 5시 기상으로 7시간 수면,</p><p>40분 운동, 1시간 아침 공부, 20분 등교.</p></div>
+<div class="stanza"><p>4시간 20분에 7시간, 40분,</p><p>1시간 56분을 더하면 13시간 56분이었다.</p></div>
+<figure><img src="media/07_타임테이블.jpg" alt="12월 10일 밤부터 11일 아침까지. 공부 4시간 20분, 수면 7시간, 운동 40분" loading="lazy"><figcaption>12월 10일 밤부터 11일 아침까지. 공부 4시간 20분, 수면 7시간, 운동 40분</figcaption></figure>
+<div class="stanza"><p>표를 그리는 이유는 시간을 아끼기 위해서가 아니라 세기 위해서다.</p><p>세지 않으면 사라지고 세면 남는다.</p></div>
 <hr>
-<div class="stanza"><p>저녁을 먹고 표를 하나 더 그렸다</p><p>17시 4분부터 다음 날 7시까지</p><p>13시간 56분이었다</p></div>
-<div class="stanza"><p>저녁은 5겹 돈까스였다</p><p>귤은 두 개에서 세 개</p><p>식사와 휴식 51분</p><p>양치와 준비 10분</p><p>야자 1교시 1시간 25분</p><p>15분 쉬고</p><p>야자 2교시 1시간 25분</p><p>30분 마무리</p><p>20분 기숙사 복귀와 샤워</p><p>22시 취침, 5시 기상</p><p>7시간 수면</p><p>40분 운동</p><p>1시간 아침 공부</p><p>20분 등교</p></div>
-<div class="stanza"><p>합계를 적었다</p><p>4시간 20분 + 7시간 + 40분 + 1시간 56분 = 13시간 56분</p><p>검산이 맞아야 표를 믿는다</p></div>
-<figure><img src="media/07_타임테이블.jpg" alt="12월 10일 밤부터 11일 아침까지. 공부 4시간 20분, 수면 7시간, 운동 40분." loading="lazy"><figcaption>12월 10일 밤부터 11일 아침까지. 공부 4시간 20분, 수면 7시간, 운동 40분.</figcaption></figure>
-<div class="stanza"><p>표를 그리는 이유는 시간을 아끼기 위해서가 아니다</p><p>시간을 세기 위해서다</p><p>세지 않으면 사라지고 세면 남는다</p><p>하루에 한 줄씩 남기면 1년이 365줄이 된다</p></div>
+<div class="stanza"><p>이 밤에 만든 것과 어제 만든 것을 모아 드라이브에 올렸다.</p><p>폴더에는 파일이 21개, 216.7메가바이트가 들어갔다.</p><p>영상 일곱 편과 그림 아홉 장, 지도 두 장과 표 하나였다.</p></div>
+<div class="stanza"><p>「2026년의 기록」 5분 https://drive.google.com/file/d/16-OsyY_ubZ_I7j7Fms_qsTfEdK_e0I0k/view</p><p>「2027년의 청사진」 5분 https://drive.google.com/file/d/1aGlhpEB7o5IZOLXKICcXijbwCOK9oS9r/view</p><p>「2027년을 준비하며」 4분 58초 https://drive.google.com/file/d/1dBJAYV7V_EcGn89D0FCcfm0BA0at06WV/view</p><p>「2차고사 요약」 59.97초 https://drive.google.com/file/d/1zHDoq3PJihnnSmifmrDf7hy634Um7VMR/view</p><p>「프롬프트 세 문장」 62.5초 https://drive.google.com/file/d/15yJIP7W3MjFCLkpt0nmvArVcoYCPlsip/view</p></div>
+<div class="stanza"><p>폴더째 열면 된다.</p><p>https://drive.google.com/drive/folders/1JkZTFTEweyf2kwd32tpzxvT4KmtFWho8</p></div>
 <hr>
-<div class="stanza"><p>이 밤에 만든 것과 어제 만든 것을 함께 모아 드라이브에 올렸다</p><p>폴더에는 파일이 21개, 216.7메가바이트가 들어갔다</p><p>영상 일곱 편과 그림 아홉 장, 지도 두 장과 표 하나였다</p></div>
-<div class="stanza"><p>영상은 드라이브에 있다</p><p><a href="https://drive.google.com/file/d/16-OsyY_ubZ_I7j7Fms_qsTfEdK_e0I0k/view">「2026년의 기록」 5분</a></p><p><a href="https://drive.google.com/file/d/1aGlhpEB7o5IZOLXKICcXijbwCOK9oS9r/view">「2027년의 청사진」 5분</a></p><p><a href="https://drive.google.com/file/d/1dBJAYV7V_EcGn89D0FCcfm0BA0at06WV/view">「2027년을 준비하며」 4분 58초</a></p><p><a href="https://drive.google.com/file/d/1zHDoq3PJihnnSmifmrDf7hy634Um7VMR/view">「2차고사 요약」 59.97초</a></p><p><a href="https://drive.google.com/file/d/15yJIP7W3MjFCLkpt0nmvArVcoYCPlsip/view">「프롬프트 세 문장」 62.5초</a></p></div>
-<div class="stanza"><p>폴더째 열면 된다</p><p><a href="https://drive.google.com/drive/folders/1JkZTFTEweyf2kwd32tpzxvT4KmtFWho8">2026-12-09~10 제작 영상·이미지</a></p></div>
-<hr>
-<div class="stanza"><p>시험이 끝난 다음 날에 한 일은 만드는 일이었다</p><p>만든 것을 세는 일은 밤에 했다</p><p>세는 일은 재미가 없고 만드는 일은 재미가 있다</p><p>그런데 세지 않으면 만든 것이 남지 않는다</p></div>
-<div class="stanza"><p>비는 하루 종일 왔다</p><p>어제의 비와 오늘의 비가 같은 세기로 왔다</p><p>어제는 시험을 봤고 오늘은 파일을 만들었다</p><p>같은 비 아래에서 다른 하루가 지나갔다</p></div>
-<div class="stanza"><p>내일도 비가 온다면 우산을 들고 나가야 한다</p><p>그리고 저녁에는 다시 표를 그릴 것이다</p><p>표 위에 없는 시간은 하루에 얼마 되지 않는다</p><p>그 얼마를 남기는 일이 요즘 내가 하는 공부다</p></div>
-<div class="stanza"><p>2026.12.10</p><p>목요일</p><p>비가 오고 기온이 6도에서 9도 사이였던 날</p><p>정읍 태인</p><p>시험이 끝난 다음 날</p><p>드라이브에 올린 파일 21개</p></div>
-</article>
-<div class="end">2026-12-10 · 태인</div>
-<div class="nav"><a href="../2026-12-09-last-two-periods/">← 마지막 두 교시</a><a href="../2026-12-11/">아홉 시간과 초록불 →</a></div>
-<div class="toast" id="toast"></div>
-</body></html>
+<div class="stanza"><p>시험이 끝난 다음 날에 한 일은 만드는 일이었고</p><p>만든 것을 세는 일은 밤에 했다.</p><p>세는 일은 재미없고 만드는 일은 재미있다.</p><p>그런데 세지 않으면 만든 것이 남지 않는다.</p></div>
+<div class="stanza"><p>비는 하루 종일 왔다. 어제는 시험을 봤고 오늘은 파일을 만들었다.</p><p>같은 비 아래에서 다른 하루가 지나갔다.</p></div>
+<div class="stanza"><p>내일도 비가 온다면 우산을 들고 나가야 한다.</p><p>그리고 저녁에는 다시 표를 그릴 것이다.</p></div>

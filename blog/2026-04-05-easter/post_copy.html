@@ -1,100 +1,26 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e9">
-<title>부활절과 생일이 겹친 날</title>
-<style>
-:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
---serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
-.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
-.bar-in .sp{flex:1}
-.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
-.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
-.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
-.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
-.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
-article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
-body.big article{font-size:19px;line-height:2.15}
-article p{margin:0;text-align:center;word-break:keep-all}
-article .stanza{margin:0 0 26px}
-article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
-figure{margin:34px 0;text-align:center}
-figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
-figure video{width:100%;height:auto;border-radius:3px;background:#000}
-figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
-.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
-.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
-.nav a{color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
-font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
-</style><script>
-function big(){document.body.classList.toggle('big')}
-function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
-function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-04-05-easter/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
-function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
-</script>
-</head>
-<body>
-<div class="bar"><div class="bar-in">
-<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
-<button class="btn" onclick="big()">글자 크게</button>
-<button class="btn" onclick="copyText()">텍스트 복사</button>
-<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
-<a class="btn" href="post.txt" download>원고</a>
-</div></div>
-<header class="head">
-<div class="kicker">2026.04.05</div>
-<h1>부활절과 생일이 겹친 날</h1>
-<div class="sub">4월 5일 일요일 · 부활절 · 냉장고를 바꾼 날</div>
-<div class="rule"></div>
-<div class="meta">사진 3장 · 영상 0편 · 본문 2,038자 · 약 3분</div>
-</header><article><div class="stanza"><p>4월 5일은 부활절이었다</p><p>아침 기온은 7도였고 낮에는 18도까지 올라갔다</p><p>하루의 폭이 11도였다</p><p>하늘은 대체로 맑았고 강수확률은 하루 종일 0퍼센트였다</p><p>일출은 6시 14분이고 일몰은 6시 57분이었다</p><p>낮의 길이는 12시간 43분이었다</p><p>전날 밤에는 비가 세차게 왔다</p><p>4월 4일은 강수확률이 100퍼센트였고 낮에는 비가 세차게 왔다</p><p>하루 만에 하늘이 완전히 바뀌었다</p><p>부활절은 그 바뀐 하늘에서 시작됐다</p></div>
-<div class="stanza"><p>아침에 예배를 보러 갔다</p><p>부활절은 부활을 확인하는 날이 아니라 부활을 믿기로 하는 날이다</p><p>확인은 한 번이면 끝나고 믿음은 해마다 다시 해야 한다</p><p>그래서 이 날이 매년 돌아온다</p></div>
-<div class="stanza"><p>예배가 끝나고 밖으로 나오면 빛이 다르다</p><p>한 시간 넘게 앉아 있었기 때문이다</p><p>빛이 밝아진 것이 아니라 눈이 어두운 곳에 오래 있었기 때문이다</p><p>그래서 부활절의 인상은 대개 예배당이 아니라 문 밖에서 정해진다</p></div>
-<div class="stanza"><p>집에 돌아오니 생일이 둘이었다</p><p>아버지 생일이었고 같은 날 생일인 사람이 하나 더 있었다</p><p>그 집에서는 원래부터 겹치는 날이었다</p><p>거기에 부활절까지 겹쳐서 겹침이 셋이 됐다</p><p>생일이 겹치면 인사가 세 번 오고 상은 한 번 차린다</p><p>받는 사람은 둘인데 기억하는 사람은 하나다</p><p>그런 날은 집이 조금 시끄럽다</p></div>
+<div class="stanza"><p>4월 5일은 부활절이었다.</p><p>아침은 7도였고 낮에는 18도까지 올라갔다.</p><p>하늘이 대체로 맑았고 강수확률은 하루 종일 0퍼센트였다.</p><p>일출 6시 14분, 일몰 18시 57분. 낮의 길이가 12시간 43분이었다.</p></div>
+<div class="stanza"><p>전날 밤에는 비가 세차게 왔다.</p><p>하루 만에 하늘이 완전히 바뀌었다.</p><p>부활절은 그 바뀐 하늘에서 시작됐다.</p></div>
+<div class="stanza"><p>아침에 예배를 보러 갔다.</p></div>
+<div class="stanza"><p>예배가 끝나고 밖으로 나오면 빛이 다르게 보인다.</p><p>빛이 밝아진 게 아니라 한 시간 넘게 어두운 곳에 앉아 있었던 거다.</p></div>
+<div class="stanza"><p>집에 돌아오니 생일이 둘이었다.</p><p>아버지 생일이었고 같은 날 생일인 사람이 하나 더 있었다.</p><p>원래부터 겹치는 날이었는데 부활절까지 겹쳐서 세 개가 됐다.</p><p>인사는 세 번 오고 상은 한 번 차린다.</p><p>그런 날은 집이 조금 시끄럽다.</p></div>
 <hr>
-<div class="stanza"><p>오후 4시 52분에 마당에 냉장고가 나와 있었다</p><p>헌 냉장고였다</p><p>문을 열어 둔 채로 세워 두었고 선반은 빼서 옆에 세웠다</p><p>문짝이 하나 떨어져 옆에 서 있었다</p><p>냉장고를 버릴 때는 문을 떼야 한다</p><p>안에 들어가면 갇힐 수 있기 때문이다</p><p>사람이 들어갈 만한 크기의 물건에는 늘 그런 규칙이 붙는다</p></div>
-<div class="stanza"><p>큰 것이 하나 나가고 큰 것이 하나 들어오는 날은 집의 무게가 잠깐 바뀐다</p><p>오래된 냉장고는 소리가 크다</p><p>새 냉장고는 소리가 작아서 처음 며칠은 뭔가 고장 난 것처럼 느껴진다</p><p>조용한 것이 정상이 되는 데에도 시간이 걸린다</p></div>
-<div class="stanza"><p>옆에는 박스가 쌓여 있었고 자전거가 세워져 있었다</p><p>창고 셔터에는 분필로 차라는 글자가 하나 적혀 있었다</p><p>분필로 쓴 글씨는 비가 오면 지워진다</p><p>그래서 그 글씨는 매번 다시 써야 한다</p></div>
-<div class="stanza"><p>냉장고를 버리는 일은 냉장고를 사는 일보다 오래 걸린다</p><p>사는 일은 돈을 내면 끝나지만 버리는 일은 사람이 와서 가져가야 끝난다</p><p>가져가는 사람이 오기 전까지 냉장고는 마당에 서 있다</p><p>기능을 잃은 물건은 모양만 남는다</p></div>
-<figure><img src="media/01_마당에_내놓은_냉장고.jpg" alt="4월 5일 16시 52분. 마당에 내놓은 헌 냉장고와 선반." loading="lazy"><figcaption>4월 5일 16시 52분. 마당에 내놓은 헌 냉장고와 선반.</figcaption></figure>
-<div class="stanza"><p>4시 54분에는 테라스의 책장을 비우고 있었다</p><p>책을 빼서 상자에 넣고 상자를 마당으로 내놓았다</p><p>책장 한 칸이 비면 방의 소리가 달라진다</p><p>책은 소리를 잡아 두는 물건이다</p><p>책등이 빽빽한 곳에서는 발소리도 짧게 끝난다</p></div>
-<div class="stanza"><p>상자에 책을 넣을 때는 순서가 있다</p><p>큰 책을 먼저 넣고 작은 책을 나중에 넣는다</p><p>반대로 넣으면 상자가 남는다</p><p>그래서 정리하는 사람의 손버릇이 상자의 모양으로 남는다</p></div>
-<div class="stanza"><p>뒤로는 산이 보였고 하늘은 파랬다</p><p>산의 능선이 두 겹으로 겹쳐 보였다</p><p>가까운 산은 진하고 먼 산은 옅다</p><p>그날은 비가 그친 다음이라 공기가 맑았다</p><p>맑은 공기에서는 먼 산이 더 멀게 보인다</p></div>
-<figure><img src="media/02_비우던_책장.jpg" alt="4월 5일 16시 54분. 책장을 비우고 상자를 내놓던 오후." loading="lazy"><figcaption>4월 5일 16시 54분. 책장을 비우고 상자를 내놓던 오후.</figcaption></figure>
-<div class="stanza"><p>상자를 마당에 내놓으면 마당이 잠깐 창고가 된다</p><p>집에서 물건이 나오는 날에만 마당이 창고처럼 보인다</p><p>내일이면 마당은 다시 마당이 된다</p><p>마당은 원래 있던 것으로 돌아가는 데에 시간이 걸리지 않는다</p><p>사람만 시간이 걸린다</p></div>
-<div class="stanza"><p>저녁 6시의 기온은 16도였고 밤 9시에는 12도였다</p><p>해가 지는 6시 57분을 지나자 온도가 떨어졌다</p><p>봄의 저녁은 하루 중 가장 빨리 식는 시간이다</p><p>옷을 하나 더 걸치지 않으면 어깨가 먼저 안다</p></div>
+<div class="stanza"><p>오후 4시 52분에 마당에 헌 냉장고가 나와 있었다.</p><p>문을 열어 둔 채로 세워 두고 선반은 빼서 옆에 세웠다.</p><p>문짝이 하나 떨어져 있었다.</p><p>냉장고를 버릴 때는 문을 떼야 한다.</p><p>안에 들어가면 갇힐 수 있으니까.</p></div>
+<figure><img src="media/01_마당에_내놓은_냉장고.jpg" alt="16시 52분, 마당에 내놓은 헌 냉장고와 선반" loading="lazy"><figcaption>16시 52분, 마당에 내놓은 헌 냉장고와 선반</figcaption></figure>
+<div class="stanza"><p>오래된 냉장고는 소리가 크다.</p><p>새 냉장고는 소리가 작아서 처음 며칠은 고장 난 것처럼 느껴진다.</p><p>조용한 게 정상이 되는 데에도 시간이 걸린다.</p></div>
+<div class="stanza"><p>옆에는 박스가 쌓여 있었고 자전거가 서 있었다.</p><p>창고 셔터에 분필로 뭐라고 적혀 있었는데 비가 오면 지워질 글씨였다.</p></div>
+<div class="stanza"><p>냉장고를 버리는 건 사는 것보다 오래 걸린다.</p><p>사는 건 돈을 내면 끝나는데 버리는 건 누가 와서 가져가야 끝난다.</p><p>그때까지 냉장고는 마당에 서 있다.</p></div>
+<div class="stanza"><p>4시 54분에는 테라스 책장을 비우고 있었다.</p><p>책을 빼서 상자에 넣고 상자를 마당으로 냈다.</p><p>책장 한 칸이 비니까 방의 소리가 달라졌다.</p><p>책등이 빽빽한 곳에서는 발소리도 짧게 끝난다.</p></div>
+<div class="stanza"><p>책은 큰 것부터 넣었다.</p><p>반대로 넣으면 상자가 남는다.</p></div>
+<div class="stanza"><p>뒤로 산이 보였고 하늘은 파랬다.</p><p>능선이 두 겹으로 겹쳐 보였는데 가까운 산이 진하고 먼 산이 옅었다.</p><p>비가 그친 다음이라 공기가 맑았다.</p></div>
+<figure><img src="media/02_비우던_책장.jpg" alt="16시 54분, 책장을 비우고 상자를 내놓던 오후" loading="lazy"><figcaption>16시 54분, 책장을 비우고 상자를 내놓던 오후</figcaption></figure>
+<div class="stanza"><p>상자를 마당에 내놓으면 마당이 잠깐 창고처럼 보인다.</p><p>내일이면 다시 마당이 된다.</p></div>
+<div class="stanza"><p>저녁 6시는 16도였고 밤 9시에는 12도였다.</p><p>해가 지고 나서 온도가 떨어졌다.</p><p>봄 저녁은 하루 중 제일 빨리 식는다.</p></div>
 <hr>
-<div class="stanza"><p>저녁에는 공연을 보러 갔다</p><p>4월 4일이 첫 공연이고 4월 11일이 마지막 공연이었다</p><p>그 사이의 두 번째 공연이 그날이었다</p><p>가운데를 보면 앞을 모르고 뒤를 모른다</p><p>앞을 모르는 채로 보는 공연은 처음부터 시작되는 것처럼 느껴진다</p><p>그래서 가운데 공연이 가장 낯설고 가장 오래 남는다</p><p>처음과 끝을 다 보면 이야기가 닫힌다</p><p>가운데만 보면 이야기가 열린 채로 남는다</p></div>
-<div class="stanza"><p>공연장에 가는 길과 오는 길은 다르다</p><p>가는 길에는 아직 소리가 없다</p><p>오는 길에는 소리가 남아 있다</p></div>
-<div class="stanza"><p>공연이 끝나면 사람들이 한꺼번에 나온다</p><p>나오는 사람들의 말은 대개 노래가 아니라 자리 이야기다</p><p>어디에 앉았고 누구를 만났고 무엇이 보였는지</p><p>음악은 귀로 듣고 공연은 자리로 기억한다</p></div>
-<div class="stanza"><p>밤 9시 57분에 마지막 사진을 찍었다</p><p>무대 트러스가 서 있었고 화물차가 그 옆에 서 있었다</p><p>사람은 보이지 않았고 불만 켜져 있었다</p><p>바닥은 붉은색이었고 옆으로 잔디가 이어져 있었다</p><p>표지판에 천천히 다섯이라고 적혀 있었다</p><p>사람이 다니는 길에 차가 들어오면 속도를 정해야 한다</p><p>정해야 하는 이유는 늘 같다</p></div>
-<figure><img src="media/03_밤의_야외무대.jpg" alt="4월 5일 21시 57분. 트러스와 화물차가 남은 야외무대." loading="lazy"><figcaption>4월 5일 21시 57분. 트러스와 화물차가 남은 야외무대.</figcaption></figure>
-<div class="stanza"><p>공연이 끝난 자리는 공연이 시작되기 전보다 조용하다</p><p>소리를 내는 장치가 그대로 있는데 소리만 없기 때문이다</p><p>그 상태를 보러 사람들이 다시 모이는 일은 없다</p><p>장치는 다음 공연을 위해 다시 세워진다</p></div>
+<div class="stanza"><p>저녁에는 공연을 보러 갔다.</p><p>4월 4일이 첫 공연, 4월 11일이 마지막 공연이었고 그날이 두 번째였다.</p><p>가운데를 보면 앞을 모르고 뒤를 모른다.</p><p>그래서 가운데 공연이 제일 낯설고 오래 남는다.</p></div>
+<div class="stanza"><p>공연이 끝나면 사람들이 한꺼번에 나온다.</p><p>나오는 사람들 말은 노래가 아니라 자리 이야기다.</p><p>어디에 앉았고 무엇이 보였는지.</p></div>
+<div class="stanza"><p>밤 9시 57분에 마지막 사진을 찍었다.</p><p>무대 트러스가 서 있고 화물차가 그 옆에 서 있었다.</p><p>사람은 안 보이고 불만 켜져 있었다.</p><p>바닥은 붉은색이었고 옆으로 잔디가 이어졌다.</p><p>표지판에 천천히 다섯이라고 적혀 있었다.</p></div>
+<figure><img src="media/03_밤의_야외무대.jpg" alt="21시 57분, 트러스와 화물차가 남은 야외무대" loading="lazy"><figcaption>21시 57분, 트러스와 화물차가 남은 야외무대</figcaption></figure>
+<div class="stanza"><p>공연이 끝난 자리는 시작 전보다 조용하다.</p><p>소리를 내는 장치가 그대로 있는데 소리만 없어서 그렇다.</p></div>
 <hr>
-<div class="stanza"><p>낮의 사진 두 장은 4시 52분과 4시 54분이다</p><p>2분 차이에 불과하다</p><p>2분 사이에 무엇을 했는지는 사진에 없다</p><p>사진 사이의 시간은 늘 비어 있다</p><p>비어 있는 시간을 채우는 것이 기록이다</p></div>
-<div class="stanza"><p>밤의 사진 한 장은 9시 57분이다</p><p>세 장을 나란히 놓으면 낮과 밤이 한 글에 들어온다</p><p>한 글에 낮과 밤이 같이 있으면 하루가 두 쪽으로 나뉜다</p></div>
-<div class="stanza"><p>하루에 네 가지가 있었다</p><p>부활절과 생일 둘과 냉장고와 공연이다</p><p>네 가지는 서로 상관이 없다</p><p>상관없는 일이 하루에 모이면 하루가 길어진다</p><p>긴 하루는 기억이 잘 남지 않는다</p><p>기억에 남는 것은 하루의 사건이 아니라 하루의 중간이다</p><p>그날의 중간은 마당이었다</p><p>마당에 선 냉장고와 상자와 자전거가 그날의 중간이다</p></div>
-<div class="stanza"><p>생일이 지나고 부활절이 지나면 4월은 조금 비어 보인다</p><p>비어 보이는 것은 큰일이 지나갔기 때문이다</p><p>큰일이 지나간 자리에 남는 것은 대개 물건이다</p><p>그날 남은 것은 마당의 냉장고였다</p></div>
-<div class="stanza"><p>2026.4.5</p><p>일요일</p><p>맑음</p><p>정읍</p><p>7도에서 18도</p><p>부활절</p><p>생일 둘</p><p>냉장고를 바꾼 날</p></div></article>
-<div class="end">2026-04-05 · 정읍</div>
-<div class="nav"><a href="../2026-04-04-cherry-blossom-rain/">← 비 갠 뒤의 꽃</a><a href="../2026-04-08-flower-hill-drone/">꽃이 핀 언덕, 여섯 시 반 →</a></div>
-<div class="toast" id="toast"></div>
-</body></html>
+<div class="stanza"><p>낮 사진 두 장은 16시 52분과 16시 54분이다.</p><p>2분 차이다. 그 2분 동안 뭘 했는지는 사진에 없다.</p></div>
+<div class="stanza"><p>하루에 네 가지가 있었다.</p><p>부활절, 생일 둘, 냉장고, 공연.</p><p>서로 상관없는 일이 하루에 모이면 하루가 길어진다.</p><p>그날 기억에 남는 건 마당이었다.</p><p>마당에 선 냉장고와 상자와 자전거.</p></div>

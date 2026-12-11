@@ -1,107 +1,26 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e9">
-<title>영하 여덟 도의 대구</title>
-<style>
-:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
---serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
-.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
-.bar-in .sp{flex:1}
-.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
-.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
-.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
-.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
-.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
-article{min-width:0;max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
-body.big article{font-size:19px;line-height:2.15}
-article p{margin:0;text-align:center;word-break:keep-all}
-article .stanza{margin:0 0 26px}
-article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
-figure{margin:34px 0;text-align:center}
-figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
-figure video{width:100%;height:auto;border-radius:3px;background:#000}
-figure.photo img{max-width:min(100%,520px)}
-figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
-.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
-.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
-.nav a{color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
-font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
-</style><script>
-function big(){document.body.classList.toggle('big')}
-function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
-function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-01-30-daegu/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
-function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
-</script>
-</head>
-<body>
-<div class="bar"><div class="bar-in">
-<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
-<button class="btn" onclick="big()">글자 크게</button>
-<button class="btn" onclick="copyText()">텍스트 복사</button>
-<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
-<a class="btn" href="post.txt" download>원고</a>
-</div></div>
-<header class="head">
-<div class="kicker">2026.01.30</div>
-<h1>영하 여덟 도의 대구</h1>
-<div class="sub">1월 30일 금요일 · 대구과학관 · DGIST · 이월드</div>
-<div class="rule"></div>
-<div class="meta">표지 그림 1장 · 실제 사진 3장 · 본문 1,797자 · 약 3분</div>
-</header><article><div class="stanza"><p>대구에 내린 아침의 기온은 영하 8도였다</p><p>낮 최고 기온은 1도였다</p><p>하루 종일 영하에서 영상으로 넘어가지 않은 날이다</p><p>강수확률은 0퍼센트였고 바람은 약했다</p><p>추위는 바람이 없을 때 견딜 만해진다</p><p>견딜 만한 추위가 여행하기 좋은 추위다</p></div>
-<div class="stanza"><p>일출은 7시 28분이었고 일몰은 17시 50분이었다</p><p>해가 떠 있는 시간이 열 시간이 조금 넘는다</p><p>그 열 시간에 세 곳을 넣기로 했다</p><p>세 곳은 서로 다른 종류의 방이었다</p></div>
-<div class="stanza"><p>가는 기차는 창가 자리였다</p><p>겨울 기차의 창은 김 서림이 잘 앉는다</p><p>손으로 닦으면 잠깐 보이고 다시 흐려진다</p><p>보이는 시간이 짧으면 보는 것에 집중하게 된다</p></div>
-<div class="stanza"><p>역에 일찍 도착했다</p><p>겨울 아침의 역사는 사람이 적고 온도가 낮다</p><p>대합실 의자는 차갑다</p><p>차가운 의자에 앉아 있으면</p><p>기차를 기다리는 시간이 실제보다 길어진다</p></div>
-<div class="stanza">
-<p>대구에 내리면 공기가 다르다</p><p>분지라서 바람이 덜하고 대신 공기가 무겁다</p><p>무거운 공기는 겨울에 오히려 따뜻하게 느껴진다</p><p>같은 기온이라도 공기의 무게가 다르면 다른 날씨다</p></div>
-<figure class="photo"><img src="media/02-대구-아침-도심.jpg" alt="아침의 대구 도심." loading="lazy"><figcaption>1월 30일 아침 8시 10분, 대구. 그날 아침 기온은 영하 8도였다.</figcaption></figure>
-<figure><img src="media/01-겨울-놀이공원-입구.jpg" alt="겨울철 놀이공원 입구의 조명. 글의 장면으로 만든 그림." loading="lazy"><figcaption>겨울 놀이공원의 입구. 사진이 아니라 그날의 기온으로 만든 그림이다.</figcaption></figure>
+<div class="stanza"><p>대구에 내린 아침 기온은 영하 8도였고 낮 최고도 1도였다.</p><p>하루 종일 영하에서 영상으로 넘어가지 않았다.</p><p>바람이 약해서 그나마 견딜 만했다.</p></div>
+<div class="stanza"><p>일출이 7시 28분, 일몰이 17시 50분이었다.</p><p>해가 떠 있는 10시간 조금 넘는 시간에 세 곳을 넣기로 했다.</p></div>
+<div class="stanza"><p>기차는 창가 자리였다.</p><p>겨울 기차 창은 김 서림이 잘 앉는다.</p><p>손으로 닦으면 잠깐 보이고 다시 흐려진다.</p></div>
+<div class="stanza"><p>역에는 일찍 도착했다.</p><p>겨울 아침 대합실 의자는 차갑다.</p><p>차가운 의자에 앉아 있으면 기다리는 시간이 실제보다 길어진다.</p></div>
+<figure><img src="media/02-대구-아침-도심.jpg" alt="아침 8시 10분, 대구. 이날 아침은 영하 8도였다" loading="lazy"><figcaption>아침 8시 10분, 대구. 이날 아침은 영하 8도였다</figcaption></figure>
+<figure><img src="media/01-겨울-놀이공원-입구.jpg" alt="겨울 놀이공원 입구. 그날 기온으로 만든 그림이다" loading="lazy"><figcaption>겨울 놀이공원 입구. 그날 기온으로 만든 그림이다</figcaption></figure>
+<div class="stanza"><p>역 앞에는 사람이 많았다.</p><p>아침인데도 사람이 많은 역은 대개 큰 도시다.</p></div>
+<div class="stanza"><p>대구는 분지라 바람이 덜하고 공기가 무겁다.</p><p>같은 기온이라도 공기에 무게가 있으면 다른 날씨가 된다.</p></div>
+<figure><video controls playsinline preload="metadata" src="media/05-대구-상공.mp4"></video><figcaption>오전 10시 21분, 대구 상공을 짧게 찍었다</figcaption></figure>
+<figure><img src="media/03-대구-낮-도심.jpg" alt="오전 10시 35분, 대구" loading="lazy"><figcaption>오전 10시 35분, 대구</figcaption></figure>
+<div class="stanza"><p>과학관은 조용했다.</p><p>말소리는 적고 아이들만 뛰어다녔다.</p><p>오래 서 있던 자리는 빛 전시였다.</p><p>프리즘을 지난 빛이 벽에 색을 만들었다.</p><p>빛은 원래 색이 없는데 벽에서는 색이 됐다.</p></div>
+<div class="stanza"><p>아이들은 설명을 안 읽고 만지고 갔다.</p><p>어른은 만지기 전에 읽는 법을 배운 쪽이라 조금 덜 신난다.</p></div>
+<div class="stanza"><p>한쪽에서 해설하는 사람이 있었는데 듣는 사람은 적었다.</p><p>전시관은 읽는 곳이 아니라 걷는 곳이다.</p></div>
 <hr>
-<div class="stanza">
-<p>역 앞에는 사람이 많았다</p><p>아침인데도 사람이 많은 역은 대개 큰 도시다</p><p>사람의 수로 도시의 크기를 짐작하는 일은 정확하지 않지만 빠르다</p></div>
-<figure class="photo"><img src="media/03-대구-낮-도심.jpg" alt="낮의 대구." loading="lazy"><figcaption>1월 30일 오전 10시 35분, 대구.</figcaption></figure>
-<div class="stanza"><p>과학관은 조용한 곳이다</p><p>사람들이 말을 크게 하지 않고 아이들만 뛴다</p><p>전시된 것들은 대개 오래된 질문을 모양으로 만든 것이다</p><p>빛은 왜 꺾이는가, 물체는 왜 뜨는가</p><p>질문이 모양이 되면 만질 수 있게 된다</p><p>만질 수 있게 된 질문은 조금 덜 무섭다</p></div>
-<div class="stanza"><p>과학관에서 오래 서 있던 자리는 빛에 관한 전시였다</p><p>프리즘을 지나간 빛이 벽에 색을 만들었다</p><p>빛은 원래 색이 없는데 색이 된다</p><p>없는 것이 생기는 것을 보는 일은 늘 조금 이상하다</p></div>
-<div class="stanza"><p>과학관에는 아이들이 많았다</p><p>아이들은 설명을 읽지 않고 만지고 간다</p><p>읽지 않고 만지는 것이 대개 먼저다</p><p>어른이 되는 일은 만지기 전에 읽는 일을 배우는 것이다</p><p>그래서 어른은 아이보다 조금 덜 신난다</p></div>
-<div class="stanza"><p>해설하는 사람이 한쪽에서 이야기하고 있었다</p><p>설명을 듣는 사람은 적었다</p><p>설명은 대개 읽을 수 있게 적혀 있지만 읽히지는 않는다</p><p>읽는 일보다 보는 일이 먼저인 곳이 전시관이다</p></div>
+<div class="stanza"><p>오후에는 달성 쪽으로 갔다.</p><p>DGIST는 도시 밖에 있었다.</p><p>넓은 땅 위에 서 있는 건물은 사람을 작게 만든다.</p></div>
+<div class="stanza"><p>연구소에서 오래 본 건 복도였다.</p><p>양쪽으로 문이 있고 문마다 번호가 붙어 있었다.</p><p>문 너머는 보이지 않았고 소리도 없었다.</p></div>
+<div class="stanza"><p>택시를 타고 나오는데 기사님이 올해 대구 겨울은 덜 춥다고 했다.</p><p>확인할 수 없는 얘기인데 기억에는 남는다.</p></div>
 <hr>
-<div class="stanza"><p>과학관 입구에는 안내판이 컸다</p><p>안내판을 읽는 사람보다 지나가는 사람이 많았다</p><p>읽지 않고 지나가도 볼 수 있게 만들어 놓은 곳이 과학관이다</p><p>그래서 과학관은 읽는 곳이 아니라 걷는 곳이다</p></div>
-<div class="stanza"><p>오후에는 달성 쪽으로 갔다</p><p>DGIST는 도시 밖에 있었다</p><p>연구소가 도시 밖에 있는 이유는 대개 넓은 땅이 필요해서다</p><p>넓은 땅 위의 건물은 사람을 작게 만든다</p><p>작아진 사람은 오히려 결정을 잘 내린다</p></div>
-<div class="stanza"><p>연구소에서 본 것은 사람이 아니라 복도였다</p><p>긴 복도 양쪽으로 문이 있었고 문에는 번호가 붙어 있었다</p><p>저 문 안에서 무엇을 하는지 알 수 없었다</p><p>알 수 없는 일을 하는 사람들이 모여 있는 곳이 학교 다음에 오는 곳이다</p><p>그래서 그 복도가 기억에 남았다</p></div>
-<div class="stanza"><p>복도에는 소리가 없었다</p><p>연구하는 방은 문이 두껍다</p><p>두꺼운 문은 소리를 막는 대신 안에서 무엇을 하는지 감춘다</p><p>감춰진 것을 보러 오는 사람은 대개 지원자다</p></div>
-<div class="stanza"><p>연구소 안내를 받아 몇 개의 문을 지났다</p><p>문 너머는 보이지 않았고 그래서 더 조용했다</p><p>보이지 않는 것이 조용한 이유는 대개 그 안에 사람이 있기 때문이다</p><p>사람이 있는 방은 소리를 밖으로 내보내지 않는다</p></div>
-<hr>
-<div class="stanza"><p>연구소에서 밖으로 나오니 해가 낮았다</p><p>겨울 오후의 해는 각도가 낮아서 그림자가 길다</p><p>긴 그림자를 보면 하루가 얼마나 남았는지 알 수 있다</p><p>그림자의 길이가 시계보다 정확할 때가 있다</p></div>
-<div class="stanza"><p>돌아가는 길에 택시를 탔다</p><p>택시 기사는 대구의 겨울이 올해는 덜 춥다고 했다</p><p>그런 이야기는 대개 확인할 수 없지만 기억에는 남는다</p><p>확인할 수 없는 것도 대화에는 필요하다</p></div>
-<div class="stanza">
-<p>저녁에는 이월드에 갔다</p><p>겨울 놀이공원은 사람이 적다</p><p>사람이 적으면 기구를 기다리지 않아도 되고</p><p>기다리지 않아도 되면 이상하게 덜 신난다</p><p>기다림이 재미의 절반이라는 말이 사실인 것 같다</p></div>
-<figure class="photo"><img src="media/04-이월드-밤.jpg" alt="밤의 대구." loading="lazy"><figcaption>1월 30일 저녁 6시 8분, 놀이공원으로 가는 길의 대구.</figcaption></figure>
-<div class="stanza"><p>밤의 놀이공원은 조명으로 하늘을 흉내 낸다</p><p>회전하는 기구 위에서 보면 대구의 불이 낮게 깔려 있다</p><p>도시의 불은 별보다 가깝고 별보다 많다</p><p>그 불을 보면서도 사람은 별을 생각한다</p><p>가까운 것을 보며 먼 것을 생각하는 것이 사람이다</p></div>
-<div class="stanza"><p>놀이공원을 나올 때는 발이 시렸다</p><p>오래 서 있으면 발부터 시려온다</p><p>몸은 아래에서부터 추위를 안다</p><p>그래서 겨울에는 앉기보다 걷는 편이 낫다</p></div>
-<hr>
-<div class="stanza"><p>돌아오는 기차는 늦은 편이었다</p><p>역에서 기다리는 동안 손난로를 꺼냈다</p><p>손난로는 한 번 흔들면 다시 따뜻해진다</p><p>반복해서 따뜻해지는 물건은 겨울에만 필요하다</p></div>
-<div class="stanza"><p>돌아오는 기차에서 잠이 들었다</p><p>잠에서 깨니 창밖이 달라져 있었다</p><p>자기 전과 후의 풍경이 다르면</p><p>그 사이의 시간은 사라진 것 같다</p><p>사라진 시간을 몸이 대신 기억한다</p></div>
-<div class="stanza"><p>하루에 세 종류의 장소를 지나면 하루가 세 번 끝난 것처럼 느껴진다</p><p>과학관에서 한 번, 연구소에서 한 번, 놀이공원에서 한 번</p><p>그래서 기차를 탈 때는 이미 하루가 다한 기분이었다</p><p>기차 안은 따뜻했다</p><p>추운 날의 기차는 방보다 방 같다</p></div>
-<div class="stanza"><p>정읍에 닿았을 때 기온은 다시 영하로 내려가 있었다</p><p>하루 동안 영하와 영상 사이를 오간 사람은</p><p>겨울을 조금 더 정확히 알게 된다</p><p>겨울은 하루의 기온이 아니라 하루의 폭으로 기억된다</p></div></article>
-<div class="end">2026.01.30 · 대구<br>글의 장면은 그날 달력의 시각과 날씨 기록으로 다시 만들었습니다<br>사진은 그날 테라박스에 남아 있던 실제 촬영본입니다.</div>
-<div class="nav"><a href="../2026-01-14-imshil-camp/">← 사흘 밤</a><a href="../2026-02-11-jeonju-fireworks/">불꽃이 지고 나서 →</a></div>
-<div class="toast" id="toast"></div>
-</body></html>
+<div class="stanza"><p>저녁에는 이월드에 갔다.</p><p>겨울 놀이공원은 사람이 적다.</p><p>기다리지 않아도 되니까 이상하게 덜 신났다.</p><p>기다림이 재미의 절반이라는 말이 맞는 것 같다.</p></div>
+<figure><img src="media/04-이월드-밤.jpg" alt="저녁 6시 8분, 놀이공원으로 가는 길의 대구" loading="lazy"><figcaption>저녁 6시 8분, 놀이공원으로 가는 길의 대구</figcaption></figure>
+<div class="stanza"><p>기구 위에서 보니까 대구 불이 낮게 깔려 있었다.</p><p>도시 불은 별보다 가깝고 별보다 많다.</p></div>
+<div class="stanza"><p>나올 때는 발이 시렸다.</p><p>오래 서 있으면 발부터 시려온다.</p><p>겨울에는 앉기보다 걷는 게 낫다.</p></div>
+<div class="stanza"><p>돌아오는 기차는 늦은 편이었다.</p><p>역에서 기다리는 동안 손난로를 꺼냈다.</p><p>한 번 흔들면 다시 따뜻해지는 물건이다.</p></div>
+<div class="stanza"><p>기차에서 잠이 들었는데 깨 보니 창밖이 달라져 있었다.</p><p>자기 전과 후의 풍경이 다르면 그 사이 시간이 사라진 것 같다.</p></div>
+<div class="stanza"><p>하루에 세 종류의 장소를 지나면 하루가 세 번 끝난 것 같다.</p><p>과학관에서 한 번, 연구소에서 한 번, 놀이공원에서 한 번.</p><p>기차를 탈 때는 이미 하루가 다한 기분이었다.</p></div>
+<div class="stanza"><p>정읍에 닿았을 때 기온은 다시 영하로 내려가 있었다.</p><p>하루 동안 영하와 영상을 오간 날이라 겨울이 어떻게 생긴 건지 조금은 알 것 같았다.</p></div>
