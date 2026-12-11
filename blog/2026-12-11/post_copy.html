@@ -1,93 +1,33 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f2e9">
-<title>아홉 시간과 초록불</title>
-<style>
-:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
---serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
-.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
-.bar-in .sp{flex:1}
-.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
-.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
-.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
-.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
-.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
-article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
-body.big article{font-size:19px;line-height:2.15}
-article p{margin:0;text-align:center;word-break:keep-all}
-article .stanza{margin:0 0 26px}
-article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
-figure{margin:34px 0;text-align:center}
-figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
-figure video{width:100%;height:auto;border-radius:3px;background:#000}
-figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
-.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
-.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
-.nav a{color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
-font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
-</style><script>
-function big(){document.body.classList.toggle('big')}
-function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
-function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-12-11/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
-function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
-</script>
-</head>
-<div class="bar"><div class="bar-in">
-<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
-<button class="btn" onclick="big()">글자 크게</button>
-<button class="btn" onclick="copyText()">텍스트 복사</button>
-<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
-<a class="btn" href="post.txt" download>원고</a>
-</div></div>
-<header class="head">
-<div class="kicker">2026.12.11</div>
-<h1>아홉 시간과 초록불</h1>
-<div class="sub">12월 11일 금요일 · 하교한 날</div>
-<div class="rule"></div>
-<div class="meta">사진 5장 · 영상 0편 · 본문 1,548자 · 약 3분</div>
-</header><article>
-<div class="stanza"><p>어제는 열 시 두 분에 잤다</p><p>오늘은 일곱 시 두 분에 일어났다</p><p>손목의 기계가 9시간이라고 적어 두었다</p><p>재워 주는 사람이 없어도 잠은 잰다</p><p>어제 세 시간 반을 자고 아침에 혼났던 사람이 하루 만에 아홉 시간을 잤으니, 잠은 의지보다 순서의 문제인 것 같다</p><p>일찍 누우면 아홉 시간이 오고, 늦게 누우면 세 시간이 온다</p><p>잠은 밀린 만큼이 아니라 잔 만큼 남는다</p></div>
-<figure><img src="media/01_수면_9시간.jpg" alt="오후 10시 2분부터 오전 7시 2분까지. 손목에 남은 9시간." loading="lazy"><figcaption>오후 10시 2분부터 오전 7시 2분까지. 손목에 남은 9시간.</figcaption></figure>
-<div class="stanza"><p>금요일이었다</p><p>수업이 끝나고 집으로 돌아왔다</p><p>닷새를 학교에서 보내고 이틀을 집에서 보내는 주가 다시 돌아온 것이다</p><p>가방을 내려놓고 신발을 벗고 한동안 아무것도 하지 않았다</p><p>집의 공기는 학교의 공기와 다르다</p><p>같은 흐린 날인데도 창밖의 소리가 다르게 들린다</p><p>책상 위에는 어제 쓰던 것들이 그대로 있었다</p><p>노트북을 펼치면 그 위에 오늘의 것이 얹힌다</p></div>
+<div class="stanza"><p>어제는 4시 27분에 자서 8시 8분에 겨우 일어났다.</p><p>3시간 반 자고 간 날이라 오전 수업이 하나도 안 들어왔다.</p></div>
+<div class="stanza"><p>점심시간에 기숙사 가서 눕자마자 그대로 잤고,</p><p>결국 사감 쌤한테 혼났다.</p><p>당분간 일과시간에는 기숙사 출입도 못 한다.</p></div>
+<div class="stanza"><p>그래서 어젯밤엔 진짜 일찍 자자고 마음먹었다.</p><p>10시 2분에 누웠다.</p></div>
+<figure><img src="media/01_수면_9시간.jpg" alt="어제 10시 2분부터 오늘 7시 2분까지 찍힌 수면 기록" loading="lazy"><figcaption>어제 10시 2분부터 오늘 7시 2분까지 찍힌 수면 기록</figcaption></figure>
+<div class="stanza"><p>아침에 워치 기록을 보니까 7시 2분에 일어났고,</p><p>수면이 9시간으로 찍혀 있었다.</p></div>
+<div class="stanza"><p>이 숫자는 올해 들어 처음 본 것 같다.</p></div>
+<div class="stanza"><p>1시 전에 자고 8시 전에 일어나는 걸 목표로 잡아 둔 지 오래인데,</p><p>지킨 날은 그렇게 많지 않다.</p><p>어제는 지켰다.</p><p>9시간 자고 나니까 하루가 평소보다 길게 느껴졌다.</p></div>
+<div class="stanza"><p>오늘은 하루 종일 흐렸고 기온은 4도에서 9도 사이였다.</p><p>금요일이라 학교 끝나고 바로 집으로 왔다.</p><p>6시 24분에 도착해서 가방만 내려놓고 한참 아무것도 안 하고 있었다.</p></div>
+<div class="stanza"><p>월요일부터 금요일까지는 기숙사에서 지내고 주말에만 집에 온다.</p><p>1년 넘게 다녀도 집 책상에 앉는 순간이 제일 좋다.</p></div>
+<div class="stanza"><p>저녁 먹고 7시 반쯤부터 올해 블로그 글을 정리했다.</p></div>
+<div class="stanza"><p>기준은 하나로 잡았다.</p><p>실제 사진이 3장 이상인 글만 남기는 거다.</p><p>2장짜리는 아무리 길게 써도 기록이 아니라 그냥 글 같아서,</p><p>사진이 모자란 3편은 목록에서 내렸다.</p><p>지운 건 아니고 원문은 따로 보관해 뒀다.</p></div>
+<div class="stanza"><p>한 편씩 열어서 사진이 3장인지 2장인지만 봤는데도</p><p>기준을 정해 두니까 판단이 빨랐다.</p><p>정리하고 나니까 글 수가 44편으로 맞았다.</p><p>정리 전에는 47편이었으니까 3편이 빠진 셈이다.</p><p>올해 쓴 글 중에 사진을 제대로 남긴 날이 생각보다 적었다.</p></div>
+<div class="stanza"><p>같은 저장소에서 같이 작업하는 쪽은</p><p>맡은 글 20편에 사진을 채워 넣었다고 했다.</p><p>오늘 하루에만 목록이 꽤 달라졌다.</p><p>여럿이 나눠 쓰는 저장소라서</p><p>오늘 날짜 출석체크 이슈도 하나 새로 열었다.</p></div>
 <hr>
-<div class="stanza"><p>저녁 여덟 시가 넘어 책상 위에 노트북 두 대를 펼쳤다</p><p>왼쪽과 오른쪽, 같은 흰색 그램 두 대다</p><p>한 대는 화면을 보내고 한 대는 화면을 받는다</p><p>보내는 쪽에는 HDMI 포트가 있고 받는 쪽에는 USB 포트가 있다</p><p>그 사이를 이어 주는 것이 캡처보드다</p><p>모니터처럼 보이지만 모니터가 아니고, 카메라처럼 잡히지만 카메라가 아니다</p></div>
-<div class="stanza"><p>HDMI 선을 캡처보드에 물리고, 캡처보드에서 나온 USB 선을 왼쪽 그램에 꽂았다</p><p>선은 두 개였고 그 사이에 손바닥만 한 상자가 하나 있었다</p><p>선이 두 개뿐인데도 책상은 금방 어질러졌다</p><p>어제 정리해 둔 순서가 있어서 오늘은 연결이 금방 끝났다</p><p>아는 것과 모르는 것의 차이는 시간으로 나타난다</p></div>
-<figure><img src="media/03_HDMI_선.jpg" alt="HDMI 선을 노트북에 꽂았다. 화면 신호는 이 선을 타고 나간다." loading="lazy"><figcaption>HDMI 선을 노트북에 꽂았다. 화면 신호는 이 선을 타고 나간다.</figcaption></figure>
-<figure><img src="media/04_캡처보드_USB.jpg" alt="캡처보드에서 나온 USB-C 선. 이 선 하나로 오른쪽 화면이 왼쪽으로 건너온다." loading="lazy"><figcaption>캡처보드에서 나온 USB-C 선. 이 선 하나로 오른쪽 화면이 왼쪽으로 건너온다.</figcaption></figure>
-<div class="stanza"><p>설정의 장치 목록을 열었다</p><p>페어링된 것들 사이에 USB3. 0 capture가 새로 앉아 있었고 옆에 작은 초록불이 켜져 있었다</p><p>초록불은 오래 봐도 질리지 않는다</p><p>연결이 됐다는 말을 기계가 스스로 하는 방식이 저 불빛이다</p><p>사람은 말로 확인하고 기계는 불빛으로 확인한다</p></div>
-<figure><img src="media/02_장치_인식.jpg" alt="장치 목록 맨 아래 USB3. 0 capture, 왼쪽에 초록불. 카메라로 인식됐다는 뜻이다." loading="lazy"><figcaption>장치 목록 맨 아래 USB3. 0 capture, 왼쪽에 초록불. 카메라로 인식됐다는 뜻이다.</figcaption></figure>
-<div class="stanza"><p>카메라 앱을 켜고 입력을 바꿨다</p><p>오른쪽 그램의 화면이 왼쪽 그램 안으로 들어왔다</p><p>코드가 떠 있는 화면이었다</p><p>초록색 글자가 빽빽한 화면을 두 대에서 동시에 봤다</p><p>한쪽은 원본이고 한쪽은 사본인데 눈으로는 구별이 되지 않았다</p><p>화면은 넘어왔지만 마우스는 넘어오지 않았다</p><p>캡처보드는 화면과 소리만 보낸다</p><p>무엇을 하든 원래 기계에서 해야 한다</p><p>넘어온 화면은 볼 수는 있어도 만질 수는 없다</p></div>
-<figure><img src="media/05_넘어온_화면.jpg" alt="넘어온 화면. 오른쪽 그램에 떠 있던 코드가 왼쪽 그램에 그대로 보인다." loading="lazy"><figcaption>넘어온 화면. 오른쪽 그램에 떠 있던 코드가 왼쪽 그램에 그대로 보인다.</figcaption></figure>
-<div class="stanza"><p>문제는 그다음이었다</p><p>카메라 앱에는 전체화면이 없다</p><p>최대화를 눌러도 위쪽 바와 촬영 버튼이 남는다</p><p>화면을 보려고 켠 앱이 화면을 가리는 셈이다</p><p>전체화면이라는 말은 원래 화면 전체를 쓴다는 뜻인데, 그 앱에서는 창을 키우는 것이 전부였다</p></div>
-<div class="stanza"><p>그래서 브라우저에서 여는 파일을 하나 만들어 달라고 했다</p><p>크롬에서 열고 F11을 누르면 테두리가 전부 사라지는 파일이었다</p><p>메일로 받아서 왼쪽 그램에서 열었다</p><p>버튼 하나 없이 화면이 유리창처럼 꽉 찼다</p><p>이제 두 번째 화면은 진짜 두 번째 화면이 됐다</p><p>필요한 것은 앱이 아니라 창을 지우는 방법이었다</p></div>
+<div class="stanza"><p>8시 반부터는 어제 하려다 만 캡처보드 작업을 이어서 했다.</p><p>어제는 캡처보드가 뭘 하는 건지 몰라서</p><p>선만 꽂아 보고 사진만 찍어 둔 상태였다.</p></div>
+<div class="stanza"><p>그램 2대를 책상에 나란히 놓으니까 책상이 꽉 찼다.</p><p>하는 일은 오른쪽 그램 화면을 왼쪽 그램으로 넘기는 거다.</p><p>한쪽에는 작업 창, 다른 쪽에는 보면서 참고할 화면을 띄우려는 거다.</p></div>
+<div class="stanza"><p>오늘은 순서를 알고 있어서 연결은 5분도 안 걸렸다.</p><p>선 꽂는 순서만 알면 되는 일이었다.</p></div>
+<div class="stanza"><p>방법은 간단하다.</p><p>오른쪽 그램 HDMI 포트에 선을 꽂고,</p><p>그 선을 캡처보드에 연결한다.</p><p>캡처보드에서 나온 USB-C 선을 왼쪽 그램에 꽂으면 끝이다.</p></div>
+<figure><img src="media/03_HDMI_선.jpg" alt="오른쪽 그램 HDMI 포트에 선 꽂은 모습" loading="lazy"><figcaption>오른쪽 그램 HDMI 포트에 선 꽂은 모습</figcaption></figure>
+<figure><img src="media/04_캡처보드_USB.jpg" alt="캡처보드에서 나온 USB-C 선을 왼쪽 그램에 연결" loading="lazy"><figcaption>캡처보드에서 나온 USB-C 선을 왼쪽 그램에 연결</figcaption></figure>
+<div class="stanza"><p>선이 2개에 손바닥만 한 상자 하나인데도 책상은 금방 지저분해진다.</p><p>선이 책상 위를 가로질러서 마우스 움직일 자리도 줄었다.</p><p>노트북 2대를 놓으니까 팔 놓을 자리가 없어서 자세도 자꾸 이상해졌다.</p></div>
+<div class="stanza"><p>설정에 들어가서 장치 목록을 보니까</p><p>USB3. 0 capture가 새로 떠 있고 옆에 초록불이 들어와 있었다.</p></div>
+<figure><img src="media/02_장치_인식.jpg" alt="장치 목록에 뜬 USB3. 0 capture, 옆에 초록불" loading="lazy"><figcaption>장치 목록에 뜬 USB3. 0 capture, 옆에 초록불</figcaption></figure>
+<div class="stanza"><p>윈도우 기본 카메라 앱을 켜고 카메라 전환 버튼을 누르니까</p><p>오른쪽 화면이 왼쪽으로 그대로 넘어왔다.</p><p>코드 창이 떠 있는 화면이었는데,</p><p>2대에서 같은 화면을 동시에 보고 있으니까 신기했다.</p></div>
+<figure><img src="media/05_넘어온_화면.jpg" alt="카메라 앱으로 넘어온 오른쪽 노트북 화면" loading="lazy"><figcaption>카메라 앱으로 넘어온 오른쪽 노트북 화면</figcaption></figure>
 <hr>
-<div class="stanza"><p>그 사이에 하루의 기록도 정리했다</p><p>올해 기록 44편이 목록에 섰다</p><p>기준은 하나였다</p><p>실제 사진이 세 장 이상인가</p><p>두 장짜리는 기록이 아니라 글이다</p><p>사진이 빠지면 그날이 글이 되고, 글이 되면 나중에 믿을 수 없다</p><p>참을 수 있는 기준은 취향이 아니라 셀 수 있는 것이어야 한다</p><p>그래서 세 편은 목록에서 내리고 기록으로만 남겼다</p><p>내린 글도 지운 것은 아니다</p><p>목록에 세우지 않았을 뿐 파일은 그대로 있다</p></div>
-<div class="stanza"><p>여럿이 나눠 쓰는 작업이라 출석부도 하나 열었다</p><p>오늘의 출석은 이슈 번호 하나로 남았다</p><p>사람이 늘어나면 기록도 같이 늘어난다</p><p>혼자 쓰는 기록은 내가 기억하는 것까지이고, 같이 쓰는 기록은 서로가 확인한 것까지다</p><p>목록은 하루에 한 칸씩 늘어난다</p><p>한 칸이 모자라면 목록 전체가 조금씩 흔들린다</p></div>
-<hr>
-<div class="stanza"><p>밤 열한 시가 넘었다</p><p>책상에는 노트북 두 대와 선 두 개와 작은 상자가 남아 있다</p><p>아홉 시간을 자고도 하루는 길었고, 화면은 잘 넘어왔다</p><p>오늘 한 일을 세어 보면 잠 아홉 시간, 하교, 선 두 개 연결, 파일 하나, 기록 마흔네 편 정리다</p><p>세어 놓으면 내일의 내가 오늘을 의심하지 않는다</p></div>
-<div class="stanza"><p>초록불이 좋은 이유는 물어보지 않아도 된다는 것이다</p><p>켜지면 켜졌다고 말하고, 꺼지면 꺼졌다고 말한다</p><p>말로 다 하지 않아도 연결됐다는 것을 아는 것</p><p>사람 사이에도 그런 불빛이 하나쯤 있으면 좋겠다고 생각했다</p></div>
-<div class="stanza"><p>2026.12.11</p><p>금요일</p><p>흐리고 기온이 4도에서 9도 사이였던 날</p><p>하교한 날</p><p>노트북 두 대, 선 두 개, 초록불 하나</p></div>
-</article>
-<div class="end">2026-12-11 · 정읍</div>
-<div class="nav"><a href="../2026-12-10/">← 아홉 장과 다섯 편</a><a href="../index.html">기록 목록 →</a></div>
-<div class="toast" id="toast"></div>
-</body></html>
+<div class="stanza"><p>문제는 그다음이었다.</p><p>화면은 잘 넘어오는데 카메라 앱에는 전체화면 기능이 없다.</p><p>최대화를 눌러도 위쪽 바랑 촬영 버튼이 계속 남아 있어서,</p><p>화면을 보려고 켠 앱이 오히려 화면을 가리는 꼴이었다.</p></div>
+<div class="stanza"><p>버튼 하나 때문에 화면을 못 채우는 게 계속 신경 쓰였다.</p><p>그래서 브라우저에서 열면 테두리 없이 꽉 차는 HTML 파일을 하나 받았다.</p><p>설치할 것도 없고 파일 하나뿐이었다.</p></div>
+<div class="stanza"><p>지메일로 보내 달라고 해서 왼쪽 그램에서 열고 F11을 눌렀더니</p><p>버튼 하나 없이 화면이 꽉 찼다.</p><p>이제야 두 번째 화면이 진짜 두 번째 화면이 됐다.</p><p>창 크기 맞추느라 마우스 잡고 있던 시간이 아까웠다.</p></div>
+<div class="stanza"><p>브라우저 파일을 열기 전에 카메라 앱은 꼭 닫아야 한다.</p><p>같은 장치를 두 군데서 잡고 있으면 화면이 안 뜨기 때문에</p><p>순서를 바꿔서 열었다.</p></div>
+<div class="stanza"><p>대신 캡처보드는 화면이랑 소리만 넘어온다.</p><p>마우스나 키보드는 원래 노트북에서 따로 움직여야 한다.</p><p>넘어온 화면은 볼 수는 있어도 만질 수는 없다.</p></div>
+<div class="stanza"><p>지금 11시가 넘었는데 책상에는 아직 노트북 2대가 켜져 있다.</p></div>
+<div class="stanza"><p>내일은 토요일이라 학교는 안 간다.</p><p>이 화면으로 뭐 할 수 있는지 좀 더 해 보고,</p><p>오늘은 진짜 1시 전에 잘 거다.</p></div>
