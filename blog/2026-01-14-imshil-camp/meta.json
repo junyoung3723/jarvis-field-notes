@@ -1,25 +1,25 @@
 {
   "dir": "2026-01-14-imshil-camp",
   "date": "2026-01-14",
-  "title": "사흘 밤",
+  "title": "3박",
   "subtitle": "1월 14일 수요일부터 17일 토요일 · 임실 이음 겨울 캠프",
   "cover": "media/03-캠프-저녁-노을.jpg",
-  "excerpt": "수요일부터 토요일까지 임실에서 3박 4일을 보냈다. 아침은 영하 6도였고 사흘 내내 비가 오지 않았다. 돌아오는 날 차 안에서 요일을 두 번 확인했다.",
+  "excerpt": "수요일부터 토요일까지 임실에서 3박 4일을 보냈다. 아침은 -6도였고 3일 내내 비가 오지 않았다. 돌아오는 날 차 안에서 요일을 2번 확인했다.",
   "tags": [
     "캠프",
     "겨울",
     "이음",
     "2026-01"
   ],
-  "reading": "약 3분",
-  "chars_nospace": 1212,
-  "chars_total": 1671,
+  "reading": "약 2분",
+  "chars_nospace": 1135,
+  "chars_total": 1594,
   "images": 3,
   "videos": 0,
-  "num": "30",
+  "num": "03",
   "place": "임실",
-  "minutes": 3,
+  "minutes": 2,
   "photos": 3,
-  "chars": 1671,
-  "nospace": 1212
+  "chars": 1594,
+  "nospace": 1135
 }

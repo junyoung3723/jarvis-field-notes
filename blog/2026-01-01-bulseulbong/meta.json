@@ -4,7 +4,7 @@
   "title": "가장 늦게 뜨는 해",
   "subtitle": "1월 1일 목요일 · 내장산 불출봉 · 일출 7시 41분",
   "cover": "media/03-일출-능선.jpg",
-  "excerpt": "새해 첫날 내장산에 올랐다. 영하 7도였고 7시 41분에 해가 떴다. 내려와서는 인사 글 3통을 쓰고 계획표를 한 장 만들었다.",
+  "excerpt": "새해 첫날 내장산에 올랐다. -7도였고 7시 41분에 해가 떴다. 내려와서는 인사 글 3통을 쓰고 계획표를 1장 만들었다.",
   "tags": [
     "새해",
     "내장산",
@@ -12,15 +12,15 @@
     "드론",
     "2026-01"
   ],
-  "reading": "약 3분",
-  "chars_nospace": 1298,
-  "chars_total": 1803,
+  "reading": "약 2분",
+  "chars_nospace": 1244,
+  "chars_total": 1749,
   "images": 3,
   "videos": 0,
-  "num": "28",
+  "num": "01",
   "place": "정읍",
-  "minutes": 3,
+  "minutes": 2,
   "photos": 3,
-  "chars": 1803,
-  "nospace": 1298
+  "chars": 1749,
+  "nospace": 1244
 }

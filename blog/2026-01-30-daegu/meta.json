@@ -1,25 +1,25 @@
 {
   "dir": "2026-01-30-daegu",
   "date": "2026-01-30",
-  "title": "영하 8도의 대구",
+  "title": "-8도의 대구",
   "subtitle": "1월 30일 금요일 · 대구과학관 · DGIST · 이월드",
-  "cover": "media/01-겨울-놀이공원-입구.jpg",
-  "excerpt": "1월 30일 대구는 아침 영하 8도, 낮에도 1도였다. 과학관과 DGIST와 이월드를 하루에 지났다. 기차를 탈 때는 이미 하루가 다 끝난 기분이었다.",
+  "cover": "media/02-대구-아침-도심.jpg",
+  "excerpt": "1월 30일 대구는 아침 -8도, 낮에도 1도였다. 과학관과 DGIST와 이월드를 하루에 지났다. 기차를 탈 때는 이미 하루가 다 끝난 기분이었다.",
   "tags": [
     "대구",
     "과학관",
     "DGIST",
     "2026-01"
   ],
-  "reading": "약 3분",
-  "chars_nospace": 1020,
-  "chars_total": 1405,
-  "images": 4,
+  "reading": "약 1분",
+  "chars_nospace": 927,
+  "chars_total": 1312,
+  "images": 3,
   "videos": 1,
-  "num": "31",
+  "num": "04",
   "place": "대구",
-  "minutes": 3,
-  "photos": 4,
-  "chars": 1405,
-  "nospace": 1020
+  "minutes": 1,
+  "photos": 3,
+  "chars": 1312,
+  "nospace": 927
 }
