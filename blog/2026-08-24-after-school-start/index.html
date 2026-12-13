@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<title>방과후가 붙은 날의 새벽</title>
+<style>
+:root{--paper:#f6f2e9;--paper2:#fffdf7;--ink:#1f2220;--muted:#767871;--line:#d9d3c4;--accent:#2f4a63;
+--serif:'Noto Serif KR',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 55%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:30;background:rgba(246,242,233,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;font-family:var(--sans);font-size:12.5px;flex-wrap:wrap}
+.bar-in .home{font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.bar-in .sp{flex:1}
+.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.head{max-width:760px;margin:0 auto;padding:52px 22px 10px;text-align:center}
+.kicker{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(23px,4.2vw,32px);line-height:1.45;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:13.5px;color:var(--muted);font-family:var(--sans);margin-bottom:6px}
+.rule{width:44px;height:1px;background:var(--ink);margin:26px auto;opacity:.5}
+.meta{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em}
+article{max-width:720px;margin:0 auto;padding:6px 22px 40px;font-size:17px;line-height:2.05}
+body.big article{font-size:19px;line-height:2.15}
+article p{margin:0;text-align:center;word-break:keep-all}
+article .stanza{margin:0 0 26px}
+article hr{border:0;border-top:1px solid var(--line);width:64px;margin:34px auto}
+figure{margin:34px 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:zoom-in}
+figure video{width:100%;height:auto;border-radius:3px;background:#000}
+figcaption{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+.end{max-width:720px;margin:10px auto 0;padding:0 22px 70px;font-family:var(--sans);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.nav{max-width:720px;margin:0 auto 60px;padding:0 22px;display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:12.5px}
+.nav a{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(31,34,32,.92);color:#fff;
+font-family:var(--sans);font-size:12.5px;padding:10px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.22s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){article{font-size:16px;line-height:2}.head{padding-top:34px}}
+</style><script>
+function big(){document.body.classList.toggle('big')}
+function copyText(){navigator.clipboard.writeText(document.querySelector('article').innerText).then(()=>toast('텍스트를 복사했습니다'))}
+function copyHtml(){var el=document.querySelector('article');var base='https://junyoung3723.github.io/jarvis-field-notes/blog/2026-08-24-after-school-start/';var h=el.innerHTML.replace(/src="(?!https?:)([^"]+)"/g,function(m,p){return 'src="'+base+p.replace(/^\.\//,'')+'"';}).replace(/href="(?!https?:)([^"]+)"/g,function(m,p){return 'href="'+base+p.replace(/^\.\//,'')+'"';});navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(function(){toast('서식을 복사했습니다')}).catch(function(){toast('서식 복사가 막혔습니다')});}
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
+</script>
+</head>
+<div class="bar"><div class="bar-in">
+<a class="home" href="../index.html">← 기록</a><span class="sp"></span>
+<button class="btn" onclick="big()">글자 크게</button>
+<button class="btn" onclick="copyText()">텍스트 복사</button>
+<button class="btn dark" onclick="copyHtml()">HTML 서식 복사</button>
+<a class="btn" href="post.txt" download>원고</a>
+</div></div>
+<header class="head">
+<div class="kicker">2026.08.24</div>
+<h1>방과후가 붙은 날의 새벽</h1>
+<div class="sub">8월 24일 월요일 · 물리 세 시간</div>
+<div class="rule"></div>
+<div class="meta">사진 4장 · 영상 0편 · 본문 1,190자 · 약 2분</div>
+</header><article>
+<div class="stanza"><p>8월 24일 월요일.</p><p>자정이 지나서도 책상에 앉아 있었다.</p></div>
+<div class="stanza"><p>노트 한 장을 펼쳐 놓고 글씨를 채웠다.</p><p>새 학기 첫 주라 정리할 종이가 많았다.</p></div>
+<div class="stanza"><p>펜을 바꾸면 글씨 진하기가 달라진다.</p><p>단을 나누지 않고 왼쪽부터 순서대로 적었다.</p></div>
+<div class="stanza"><p>한 장을 다 쓰고 나면 손목이 조금 아프다.</p><p>그래도 다음 장을 또 펼쳤다.</p></div>
+<figure><img src="media/01_새벽_불빛.jpg" alt="2시 29분, 방 안에 남아 있던 불빛" loading="lazy"><figcaption>2시 29분, 방 안에 남아 있던 불빛</figcaption></figure>
+<div class="stanza"><p>새벽 2시 29분에 방이 어두워졌다.</p><p>책상 위 한 곳만 빛을 받아 하얗게 떠 있었다.</p></div>
+<div class="stanza"><p>빛 밖으로 나가면 다시 어둡다.</p><p>방 안에는 아직 낮의 열기가 남아 있었다.</p><p>벽에 손을 대면 미지근했다.</p></div>
+<div class="stanza"><p>그 시간까지 깨어 있으면</p><p>다음 날을 위해 미리 하루를 당긴 것 같은</p><p>기분이 든다.</p><p>실제로는 아무것도 당겨지지 않는다.</p></div>
+<hr>
+<div class="stanza"><p>아침에 학교에 갔다.</p><p>그날부터 방과후가 시작됐다.</p></div>
+<div class="stanza"><p>여름방학이 끝나고 두 번째 주였다.</p><p>그전에는 수업이 끝나면 바로 나가면 됐다.</p><p>이 주부터는 세 시간이 더 붙었다.</p></div>
+<div class="stanza"><p>복도는 매일 같은 냄새가 난다.</p><p>계단을 올라가면 교실이 있고</p><p>창가 자리에는 볕이 먼저 들어온다.</p></div>
+<figure><img src="media/02_간식.jpg" alt="8시 27분, 아침에 챙긴 과자" loading="lazy"><figcaption>8시 27분, 아침에 챙긴 과자</figcaption></figure>
+<div class="stanza"><p>아침에 간식으로 낱개 과자를 하나 챙겼다.</p><p>비닐에 든 과자였고</p><p>겉면에 파란 글씨가 찍혀 있었다.</p></div>
+<div class="stanza"><p>달력에는 세 줄이 나란히 적혀 있었다.</p><p>3D프린터 설치, 생명과학 방과후 첫 시간,</p><p>물리학 첫 시간.</p></div>
+<div class="stanza"><p>물리는 세 시간을 연달아 했다.</p><p>2교시와 3교시 사이에 갔다 와서</p><p>다시 앉아야 했다.</p></div>
+<hr>
+<figure><img src="media/03_책상.jpg" alt="18시 42분, 노트북을 켜 둔 책상" loading="lazy"><figcaption>18시 42분, 노트북을 켜 둔 책상</figcaption></figure>
+<div class="stanza"><p>집에 돌아왔다.</p><p>책상 위에 노트북을 켜 두고 화면을 봤다.</p></div>
+<div class="stanza"><p>방 안이 어두워서 화면 빛이 책상에만 떨어졌다.</p><p>책상 왼쪽에 책 두 권이 쌓여 있었다.</p></div>
+<div class="stanza"><p>화면에서는 새 학기 계획을 설명하는 중이었다.</p><p>소리를 조금 키웠다가 다시 줄였다.</p></div>
+<div class="stanza"><p>해가 진 뒤에 다시 앉았다.</p><p>수업에서 받은 종이를 옆에 두고 옮겨 적었다.</p></div>
+<figure><img src="media/04_노트.jpg" alt="20시 11분, 옮겨 적은 노트" loading="lazy"><figcaption>20시 11분, 옮겨 적은 노트</figcaption></figure>
+<div class="stanza"><p>글씨가 작아서 한 줄에 많이 들어간다.</p><p>노트를 펼치면 두 면이 한눈에 들어온다.</p><p>왼쪽은 지난 시간 정리, 오른쪽은 오늘 정리다.</p></div>
+<div class="stanza"><p>같은 과목인데 단원이 다르면 색을 바꿔 쓴다.</p><p>펜을 하나만 쓰면 나중에 찾기 어렵다.</p></div>
+<div class="stanza"><p>방법이 생긴다는 것은</p><p>다시 읽을 사람이 생기는 일이다.</p><p>지금은 내가 그 사람이다.</p></div>
+<div class="stanza"><p>3D프린터는 교실 구석에 놓여 있었다.</p><p>설치하는 동안 선을 여러 개 꽂았고</p><p>소리는 크지 않았다.</p></div>
+<hr>
+<div class="stanza"><p>방과후가 붙은 날은 하루가 두 배로 길다.</p><p>아침에 나가서 밤에 돌아오고,</p><p>돌아와서 또 앉는다.</p></div>
+<div class="stanza"><p>3D프린터는 오늘 설치만 하고 만져 보지는 못했다.</p><p>다음 시간에 써 볼 수 있을 것 같다.</p></div>
+<div class="stanza"><p>그날 찍은 사진은 열다섯 장이다.</p><p>가장 이른 것이 0시 49분,</p><p>가장 늦은 것이 20시 11분이다.</p></div>
+<div class="stanza"><p>한밤중 사진과 밤 사진이 대부분이고</p><p>낮 사진은 세 장뿐이다.</p><p>그래서 그날은 어두운 사진만 남았다.</p></div>
+<div class="stanza"><p>내일은 화요일이다.</p><p>세 시간을 들은 날은 노트가 빨리 준다.</p></div>
+<div class="stanza"><p>노트를 덮고 시계를 봤다.</p><p>10시가 넘어 있었다.</p><p>자정까지 한 시간 남짓이라 그 안에 마저 쓰기로 했다.</p></div>
+<div class="stanza"><p>이 시간대는 조용해서 좋다.</p><p>낮에는 들리지 않던 냉장고 소리도 들린다.</p></div>
+<div class="stanza"><p>아침에 다시 일어나면 방과후가 또 기다린다.</p><p>노트를 펴는 일은 계속된다.</p></div>
+</article>
+<div class="end">2026-08-24 · 정읍 · 준0(기록)</div>
+<div class="nav"><a href="../2026-08-17-thailand-mission/">← 선교 모임이 있던 여름 월요일</a><a href="../2026-09-05-jeonju-night/">토요일 하루에 세 가지 일정 →</a></div>
+<div class="toast" id="toast"></div>
+</body></html>
